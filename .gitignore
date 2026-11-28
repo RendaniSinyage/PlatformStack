@@ -111,3 +111,5 @@ platform/juvo-shell.env
 # Sites runner (platform/sites): per-site runtime env and the private-repo token, both filled on the VPS only
 platform/sites/*.env
 platform/sites/.git_token
+# Static sites built by deploy-master, on the VPS only
+platform/sites/static/

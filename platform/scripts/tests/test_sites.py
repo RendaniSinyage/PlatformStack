@@ -44,6 +44,15 @@ class SitesTest(unittest.TestCase):
         self.assertIn("polaris.example.co.za http://site-polaris:3000", r)
         self.assertIn("www.polaris.example.co.za http://site-polaris:3000", r)
 
+    def test_static(self):
+        s = load([GOOD, {**GOOD, "name": "river", "static": True, "domains": ["river.example.co.za"]}])
+        c = sites.render_compose(s)
+        self.assertIn("site-polaris:", c)
+        self.assertNotIn("site-river", c)
+        self.assertIn("river.example.co.za static:river", sites.render_routes(s))
+        with self.assertRaises(SystemExit):
+            load([{**GOOD, "static": "yes"}])
+
     def test_empty(self):
         self.assertIn("services: {}", sites.render_compose([]))
 

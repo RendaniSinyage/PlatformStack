@@ -200,39 +200,6 @@ services:
       resources:
         limits:
           memory: 512m
-  site-southriver:
-    build:
-      context: ./juvo-shell
-      args:
-        SHELL_REPO: "https://github.com/RokctAI/southriver-web"
-        SHELL_REF: "main"
-        NEXT_PUBLIC_SITE_URL: "https://southriver.cortexagency.co"
-      secrets:
-        - git_token
-        # Build-time env (NEXT_PUBLIC_* are inlined by Next.js), written by deploy-master
-        # from Occultation's website block (platform/scripts/site_env.py).
-        - source: site_env_southriver
-          target: site_env
-    image: "rokct/site-southriver:main"
-    pull_policy: build
-    # Started by deploy-master after the hub, one build at a time; a failed site never fails the hub.
-    profiles: ["sites"]
-    restart: unless-stopped
-    env_file:
-      - path: ./sites/southriver.env
-        required: false
-    environment:
-      - NODE_ENV=production
-      - PORT=3000
-      - HOSTNAME=0.0.0.0
-    networks:
-      rokct_tenants:
-        aliases:
-          - site-southriver
-    deploy:
-      resources:
-        limits:
-          memory: 512m
 secrets:
   git_token:
     # Optional: a token that can read private site repos, put on the VPS by deploy-master.
@@ -249,5 +216,3 @@ secrets:
     file: ./sites/sticks.env
   site_env_polaris:
     file: ./sites/polaris.env
-  site_env_southriver:
-    file: ./sites/southriver.env
