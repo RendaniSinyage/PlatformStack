@@ -123,6 +123,8 @@ services:
     volumes:
       - ./pulsar/ingress/entrypoint.sh:/rokct/entrypoint.sh:ro
       - ./sites/routes:/rokct/routes:ro
+      # Static sites (sites.json "static": true), built in CI by deploy-master: <name>/<en|af>.
+      - ./sites/static:/srv/sites:ro
       - /etc/nginx/conf.d:/etc/nginx/conf.d
       - /etc/letsencrypt:/etc/letsencrypt:ro
       - /var/www/acme:/var/www/acme:ro

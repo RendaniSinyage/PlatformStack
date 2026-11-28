@@ -734,6 +734,28 @@ jobs:
               | $SSH "$SSH_USER@$SSH_HOST" "umask 077; cat > /home/frappe/PlatformStack/platform/site-conf.env.tmp && mv /home/frappe/PlatformStack/platform/site-conf.env.tmp /home/frappe/PlatformStack/platform/site-conf.env"
             echo "✅ Hub site-config keys (gateways, OVH) copied (values not shown)"
           fi
+          # Static sites (sites.json "static": true): built here on the GitHub runner, never on the VPS
+          # (the site repo's scripts/static-build.sh: out/en and out/af), then shipped as files. The live
+          # copy is swapped in one move and the previous one kept as .old-<name>. A failed site is a warning.
+          mkdir -p "$GITHUB_WORKSPACE/static-out"
+          python3 platform/scripts/sites.py --static-list | while read -r S_NAME S_REPO S_REF S_URL; do
+            if (
+              set -e
+              d=$(mktemp -d)
+              git -C "$d" init -q
+              git -C "$d" fetch -q --depth 1 "$S_REPO" "$S_REF"
+              git -C "$d" checkout -q FETCH_HEAD
+              cd "$d"
+              npm ci --no-audit --no-fund >/dev/null
+              NEXT_PUBLIC_SITE_URL="$S_URL" bash scripts/static-build.sh >/dev/null
+              tar -C out -czf "$GITHUB_WORKSPACE/static-out/$S_NAME.tgz" .
+            ); then
+              $SSH "$SSH_USER@$SSH_HOST" "set -e; s=/home/frappe/PlatformStack/platform/sites/static; mkdir -p \$s/.new-$S_NAME && tar -xz -C \$s/.new-$S_NAME && rm -rf \$s/.old-$S_NAME && if [ -d \$s/$S_NAME ]; then mv \$s/$S_NAME \$s/.old-$S_NAME; fi && mv \$s/.new-$S_NAME \$s/$S_NAME" < "$GITHUB_WORKSPACE/static-out/$S_NAME.tgz"
+              echo "✅ Static site $S_NAME shipped"
+            else
+              echo "::warning title=Static site::$S_NAME failed to build; the live copy is unchanged."
+            fi
+          done
           # Next.js sites (platform/sites, PlatformStack sites runner): ship the generated compose, the route list
           # and the ingress scripts that read it, so a site added in sites.json goes live on this deploy.
           tar -C platform -cz docker-compose.yml docker-compose.sites.yml sites/sites.json sites/routes \

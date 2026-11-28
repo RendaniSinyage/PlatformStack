@@ -34,3 +34,10 @@ Runtime env per site: `platform/sites/<name>.env` on the VPS (gitignored). Priva
 ## Not done yet
 Sites run all the time; there is no stop-when-idle. At about 150-250 MB per site, 9 sites
 fit on an 8 GB VPS beside the hub. Start-on-demand is the next step if many more sites come.
+
+## Static sites (no Node server)
+Set `"static": true` on a site whose repo has `scripts/static-build.sh` (South River first).
+deploy-master builds it on the GitHub runner (never on the VPS) into one copy per language,
+ships the files to `platform/sites/static/<name>/{en,af}`, and rokct-ingress serves them from
+disk, picking the copy from the `rk-lang` cookie (English when unset). No container runs for
+it; the previous copy is kept as `.old-<name>`. Measured: nginx serving the site uses about 5 MB.
