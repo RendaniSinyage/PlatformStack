@@ -72,13 +72,13 @@ render_sites() {
     live="/etc/letsencrypt/live/$dom"
     # Docker DNS at request time, so a stopped or missing site never stops nginx from starting.
     case "$up" in
-      static:*)
-        proxy="    root /srv/sites/${up#static:}/\$site_lang;
+    static:*)
+      proxy="    root /srv/sites/${up#static:}/\$site_lang;
     location / { try_files \$uri \$uri/ \$uri/index.html =404; }
     error_page 404 /404.html;"
-        ;;
-      *)
-    proxy="    resolver 127.0.0.11 valid=30s;
+      ;;
+    *)
+      proxy="    resolver 127.0.0.11 valid=30s;
     set \$site_up $up;
     location / {
         proxy_pass \$site_up;
@@ -88,7 +88,7 @@ render_sites() {
         proxy_set_header X-Forwarded-Proto \$scheme;
         proxy_buffering off;
     }"
-        ;;
+      ;;
     esac
     acme="    location ^~ /.well-known/acme-challenge/ { root $WEBROOT; }"
     if [ -f "$live/fullchain.pem" ] && [ -f "$live/privkey.pem" ]; then
