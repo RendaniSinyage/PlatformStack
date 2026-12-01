@@ -63,9 +63,7 @@ print("PASS credits wallet is on" if b.get("ok") else "FAIL credits wallet is of
 sys.exit(0 if b.get("ok") else 1)
 PY
 # Enrolled once the hub answers the tenant's packs call (over the hub's signed channel).
-enrolled=""
-for _ in $(seq 1 36); do
-  if python3 - "$WORK/run/pulsar.sock" "$WORK/engine_secret" <<'PY'
+cat >"$WORK/packs_ready.py" <<'PY'
 import http.client, json, socket, sys
 class C(http.client.HTTPConnection):
     def connect(self):
@@ -74,7 +72,9 @@ c = C("localhost")
 c.request("POST", "/credits/packs", "{}", {"Authorization": "Bearer " + open(sys.argv[2]).read().strip()})
 sys.exit(0 if json.loads(c.getresponse().read()).get("packs") else 1)
 PY
-  then
+enrolled=""
+for _ in $(seq 1 36); do
+  if python3 "$WORK/packs_ready.py" "$WORK/run/pulsar.sock" "$WORK/engine_secret"; then
     enrolled=1
     break
   fi
