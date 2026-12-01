@@ -9,7 +9,6 @@ services:
     environment:
       PULSAR_SITE: tenant1.localhost
       IGNITION_SITE: tenant1.localhost
-      PULSAR_SITE_CONFIG: /srv/pulsar/sites/tenant1.localhost/site_config.json
       STICKS_PULSAR_SOCKET: /srv/pulsar/run/pulsar.sock
       STICKS_ENGINE_SECRET_FILE: /run/secrets/engine_secret
       # The plan's grant (credits_wallet.settings): on, and large enough for every step of the reused tests.
