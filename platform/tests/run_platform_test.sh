@@ -15,6 +15,8 @@ umask 022
 rand >"$WORK/engine_secret"
 mkdir -p "$WORK/run" && chmod 0777 "$WORK/run"
 export PLATFORM_TEST_SECRET_FILE="$WORK/engine_secret" PLATFORM_TEST_RUN_DIR="$WORK/run"
+PLATFORM_TEST_HUB_TOKEN="$(rand)"
+export PLATFORM_TEST_HUB_TOKEN
 export PULSAR_DB_ROOT_PASSWORD="$(rand)" PULSAR_HUB_ADMIN_PASSWORD="$(rand)" PULSAR_TENANT_ADMIN_PASSWORD="$(rand)"
 compose() { docker compose -p platform-test -f "$PLATFORM/docker-compose.pulsar.yml" -f "$HERE/docker-compose.platform-test.yml" "$@"; }
 cleanup() {
@@ -24,19 +26,32 @@ cleanup() {
 trap cleanup EXIT
 
 compose up -d postgres hub tenant >/dev/null
-health() { docker inspect -f '{{.State.Health.Status}}' "$(compose ps -q tenant)"; }
+health() { docker inspect -f '{{.State.Health.Status}}' "$(compose ps -q "$1")"; }
 for _ in $(seq 1 60); do
-  [ "$(health)" = healthy ] && [ -S "$WORK/run/pulsar.sock" ] && break
+  [ "$(health tenant)" = healthy ] && [ "$(health hub)" = healthy ] && [ -S "$WORK/run/pulsar.sock" ] && break
   sleep 5
 done
-if [ "$(health)" != healthy ] || [ ! -S "$WORK/run/pulsar.sock" ]; then
-  echo "FAIL tenant not healthy or engine socket not served"
+if [ "$(health tenant)" != healthy ] || [ "$(health hub)" != healthy ] || [ ! -S "$WORK/run/pulsar.sock" ]; then
+  echo "FAIL hub or tenant not healthy, or engine socket not served"
   compose ps --format '{{.Service}} {{.State}} {{.Status}}'
   exit 1
 fi
 # The socket is 0660 for the pulsar user in the container; the runner's tests are another user.
 compose exec -T -u root tenant chmod 0666 /srv/pulsar/run/pulsar.sock
 echo "PASS stack is up (platform postgres, hub, tenant with the engine socket)"
+
+# The tenant enrols with the hub the production way: a one-time token from the hub, in the tenant's site config; the
+# tenant's hub beat (every minute) enrols and then pulls its settings.
+export PLATFORM_TEST_HUB_URL="http://127.0.0.1:${PULSAR_HUB_PORT:-8100}"
+ENROL_TOKEN="$(python3 "$HERE/hub_api.py" token)"
+compose exec -T -e ENROL_TOKEN="$ENROL_TOKEN" tenant python - <<'PY'
+import json, os
+path = "/srv/pulsar/sites/tenant1.localhost/site_config.json"
+conf = json.load(open(path))
+conf["hub_enrolment_token"] = os.environ["ENROL_TOKEN"]
+json.dump(conf, open(path + ".tmp", "w"), indent=1)
+os.replace(path + ".tmp", path)
+PY
 # The wallet must be on, or the reused tests would pass against an unmetered Pulsar.
 python3 - "$WORK/run/pulsar.sock" "$WORK/engine_secret" <<'PY'
 import http.client, json, socket, sys
@@ -49,6 +64,34 @@ b = json.loads(c.getresponse().read())
 print("PASS credits wallet is on" if b.get("ok") else "FAIL credits wallet is off")
 sys.exit(0 if b.get("ok") else 1)
 PY
+# Enrolled once the hub answers the tenant's packs call (over the hub's signed channel).
+cat >"$WORK/packs_ready.py" <<'PY'
+import http.client, json, socket, sys
+class C(http.client.HTTPConnection):
+    def connect(self):
+        self.sock = socket.socket(socket.AF_UNIX); self.sock.settimeout(10); self.sock.connect(sys.argv[1])
+c = C("localhost")
+c.request("POST", "/credits/packs", "{}", {"Authorization": "Bearer " + open(sys.argv[2]).read().strip()})
+sys.exit(0 if json.loads(c.getresponse().read()).get("packs") else 1)
+PY
+enrolled=""
+for _ in $(seq 1 36); do
+  if python3 "$WORK/packs_ready.py" "$WORK/run/pulsar.sock" "$WORK/engine_secret"; then
+    enrolled=1
+    break
+  fi
+  sleep 5
+done
+[ -n "$enrolled" ] || {
+  echo "FAIL tenant did not enrol with the hub"
+  exit 1
+}
+echo "PASS tenant enrolled with the hub (packs come from the hub)"
+printf '#!/bin/sh\nexec python3 %s mark-paid "$1"\n' "$HERE/hub_api.py" >"$WORK/mark_paid"
+chmod +x "$WORK/mark_paid"
 
-STICKS_E2E_PULSAR_SOCKET="$WORK/run/pulsar.sock" STICKS_E2E_ENGINE_SECRET="$(cat "$WORK/engine_secret")" \
-  python "$STICKS_SERVER/scripts/build_engine.py" --workdir "$WORK/engine" --only e2e-steps
+export STICKS_E2E_PULSAR_SOCKET="$WORK/run/pulsar.sock"
+STICKS_E2E_ENGINE_SECRET="$(cat "$WORK/engine_secret")"
+export STICKS_E2E_ENGINE_SECRET
+export STICKS_E2E_MARK_PAID="$WORK/mark_paid"
+python "$STICKS_SERVER/scripts/build_engine.py" --workdir "$WORK/engine" --only e2e-steps

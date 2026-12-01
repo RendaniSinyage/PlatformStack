@@ -5,6 +5,18 @@ services:
   postgres:
     image: ${PULSAR_DB_IMAGE:-rpanel-db:local}
 
+  # The hub sells one pack on the web (PayFast) and in the app (Play). Test fixtures, not credentials: CI never reaches
+  # PayFast or Play; the platform test marks a web order paid itself (hub_api.py mark-paid).
+  hub:
+    environment:
+      IGNITION_API_TOKEN: ${PLATFORM_TEST_HUB_TOKEN:?set PLATFORM_TEST_HUB_TOKEN}
+      PLAY_CREDIT_PACKS: '{"credits_500": 500}'
+      PAYFAST_CREDIT_PACK_PRICES: '{"credits_500": "49.00"}'
+      PAYFAST_MERCHANT_ID: "10000100"
+      PAYFAST_MERCHANT_KEY: platform-test-key
+      PAYFAST_PASS_PHRASE: platform-test-phrase
+      PAYFAST_SANDBOX: "1"
+
   tenant:
     environment:
       PULSAR_SITE: tenant1.localhost
@@ -13,7 +25,7 @@ services:
       STICKS_ENGINE_SECRET_FILE: /run/secrets/engine_secret
       # The plan's grant (credits_wallet.settings): on, and large enough for every step of the reused tests. Set as a
       # JSON number through PULSAR_SITE_EXTRA: PULSAR_CONF_* writes strings, which the wallet ignores (it stays off).
-      PULSAR_SITE_EXTRA: '{"app_role": "tenant", "credits_per_cycle": 100000}'
+      PULSAR_SITE_EXTRA: '{"app_role": "tenant", "credits_per_cycle": 100000, "hub_url": "http://hub:8000"}'
     secrets: [engine_secret]
     # The engine socket's folder, shared with the runner where sticks-server's own tests run.
     volumes: [tenant-data:/srv/pulsar, "${PLATFORM_TEST_RUN_DIR:?set PLATFORM_TEST_RUN_DIR}:/srv/pulsar/run"]
