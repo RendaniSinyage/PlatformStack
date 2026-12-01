@@ -74,14 +74,20 @@ c = C("localhost")
 c.request("POST", "/credits/packs", "{}", {"Authorization": "Bearer " + open(sys.argv[2]).read().strip()})
 sys.exit(0 if json.loads(c.getresponse().read()).get("packs") else 1)
 PY
-  then enrolled=1; break; fi
+  then
+    enrolled=1
+    break
+  fi
   sleep 5
 done
-[ -n "$enrolled" ] || { echo "FAIL tenant did not enrol with the hub"; exit 1; }
+[ -n "$enrolled" ] || {
+  echo "FAIL tenant did not enrol with the hub"
+  exit 1
+}
 echo "PASS tenant enrolled with the hub (packs come from the hub)"
 printf '#!/bin/sh\nexec python3 %s mark-paid "$1"\n' "$HERE/hub_api.py" >"$WORK/mark_paid"
 chmod +x "$WORK/mark_paid"
 
 STICKS_E2E_PULSAR_SOCKET="$WORK/run/pulsar.sock" STICKS_E2E_ENGINE_SECRET="$(cat "$WORK/engine_secret")" \
-  STICKS_E2E_MARK_PAID="$WORK/mark_paid" \
+STICKS_E2E_MARK_PAID="$WORK/mark_paid" \
   python "$STICKS_SERVER/scripts/build_engine.py" --workdir "$WORK/engine" --only e2e-steps
