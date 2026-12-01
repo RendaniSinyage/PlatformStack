@@ -100,7 +100,7 @@ jobs:
       # The platform layer: each repo tests itself against stand-ins; here the same tests run against the built images.
       - name: Checkout sticks-server tests
         env:
-          STICKS_E2E_REF: 3286c12044380b57c574487c7dbd282f82c84ce0  # sticks-server#130; move to main once merged
+          STICKS_E2E_REF: bae937e24bde5f8fc0967f1a7215d28d75bfb6ae  # sticks-server#130; move to main once merged
         run: |
           set -eu
           git init -q sticks-tests
