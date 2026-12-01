@@ -9,6 +9,10 @@ on:
       - 'platform/scripts/build_pulsar_images.sh'
       - '.github/workflows/build.yml'
       - '.github/workflows/pulsar-images-check.yml'
+      - 'platform/tests/**'
+      - 'platform/postgres.Dockerfile'
+      - 'platform/scripts/db_upgrade_entrypoint.sh'
+      - 'platform/docker-compose.pulsar.yml'
 
 permissions:
   contents: read
@@ -42,7 +46,7 @@ jobs:
       - name: Build Sticks engine (pinned)
         env:
           GIT_TOKEN: ${{ secrets.MONOREPO_PAT || github.token }}
-          STICKS_SERVER_REF: da72af18c5ad74ffbe32bbd5b9c4b3fb007ebbb4
+          STICKS_SERVER_REF: 08945b02bbd3cf563db8a62a683b7261513deb92
         run: |
           set -eu
           git init -q sticks-server
@@ -81,3 +85,23 @@ jobs:
           file: pulsar-stage/Dockerfile
           target: pulsar-hub
           push: false
+          load: true
+          tags: pulsar-hub:check
+
+      - name: Build platform Postgres (no push)
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: docker-context
+          file: docker-context/platform/postgres.Dockerfile
+          push: false
+          load: true
+          tags: rpanel-db:check
+
+      # The platform layer: each app is tested in its own repo; here the built images run together.
+      # Prints PASS/FAIL lines only (public repo): no container logs.
+      - name: Platform test (credits over the real engine socket)
+        env:
+          PULSAR_DB_IMAGE: rpanel-db:check
+          PULSAR_HUB_IMAGE: pulsar-hub:check
+          PULSAR_TENANT_IMAGE: pulsar-tenant:check
+        run: bash docker-context/platform/tests/run_platform_test.sh
