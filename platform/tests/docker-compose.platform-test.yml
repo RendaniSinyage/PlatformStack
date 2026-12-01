@@ -12,10 +12,11 @@ services:
       PULSAR_SITE_CONFIG: /srv/pulsar/sites/tenant1.localhost/site_config.json
       STICKS_PULSAR_SOCKET: /srv/pulsar/run/pulsar.sock
       STICKS_ENGINE_SECRET_FILE: /run/secrets/engine_secret
-      # The plan's grant and the run block, as settings (credits_wallet.settings). Small, so a run uses it all up.
-      PULSAR_CONF_CREDITS_PER_CYCLE: "1"
-      PULSAR_CONF_CREDITS_BLOCK: "1"
+      # The plan's grant (credits_wallet.settings): on, and large enough for every step of the reused tests.
+      PULSAR_CONF_CREDITS_PER_CYCLE: "100000"
     secrets: [engine_secret]
+    # The engine socket's folder, shared with the runner where sticks-server's own tests run.
+    volumes: [tenant-data:/srv/pulsar, "${PLATFORM_TEST_RUN_DIR:?set PLATFORM_TEST_RUN_DIR}:/srv/pulsar/run"]
 
 secrets:
   engine_secret:

@@ -97,11 +97,28 @@ jobs:
           load: true
           tags: rpanel-db:check
 
-      # The platform layer: each app is tested in its own repo; here the built images run together.
-      # Prints PASS/FAIL lines only (public repo): no container logs.
-      - name: Platform test (credits over the real engine socket)
+      # The platform layer: each repo tests itself against stand-ins; here the same tests run against the built images.
+      - name: Checkout sticks-server tests
+        env:
+          STICKS_E2E_REF: 3286c12044380b57c574487c7dbd282f82c84ce0  # sticks-server#130; move to main once merged
+        run: |
+          set -eu
+          git init -q sticks-tests
+          git -C sticks-tests fetch -q --depth 1 https://github.com/RokctAI/sticks-server "$STICKS_E2E_REF"
+          git -C sticks-tests checkout -q FETCH_HEAD
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - run: corepack enable
+
+      # Prints PASS/FAIL lines and sticks-server's (public) test output only: no container logs.
+      - name: Platform test (sticks-server e2e steps against real Pulsar)
         env:
           PULSAR_DB_IMAGE: rpanel-db:check
           PULSAR_HUB_IMAGE: pulsar-hub:check
           PULSAR_TENANT_IMAGE: pulsar-tenant:check
-        run: bash docker-context/platform/tests/run_platform_test.sh
+        run: bash docker-context/platform/tests/run_platform_test.sh sticks-tests
