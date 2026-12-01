@@ -37,6 +37,18 @@ fi
 # The socket is 0660 for the pulsar user in the container; the runner's tests are another user.
 compose exec -T -u root tenant chmod 0666 /srv/pulsar/run/pulsar.sock
 echo "PASS stack is up (platform postgres, hub, tenant with the engine socket)"
+# The wallet must be on, or the reused tests would pass against an unmetered Pulsar.
+python3 - "$WORK/run/pulsar.sock" "$WORK/engine_secret" <<'PY'
+import http.client, json, socket, sys
+class C(http.client.HTTPConnection):
+    def connect(self):
+        self.sock = socket.socket(socket.AF_UNIX); self.sock.settimeout(10); self.sock.connect(sys.argv[1])
+c = C("localhost")
+c.request("POST", "/credits/balance", "{}", {"Authorization": "Bearer " + open(sys.argv[2]).read().strip()})
+b = json.loads(c.getresponse().read())
+print("PASS credits wallet is on" if b.get("ok") else "FAIL credits wallet is off")
+sys.exit(0 if b.get("ok") else 1)
+PY
 
 STICKS_E2E_PULSAR_SOCKET="$WORK/run/pulsar.sock" STICKS_E2E_ENGINE_SECRET="$(cat "$WORK/engine_secret")" \
   python "$STICKS_SERVER/scripts/build_engine.py" --workdir "$WORK/engine" --only e2e-steps
