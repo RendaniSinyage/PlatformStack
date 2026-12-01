@@ -15,7 +15,8 @@
 """Platform test helper: calls the hub's API as its Administrator (run_platform_test.sh).
   hub_api.py token              a one-time tenant enrolment token (control:hub_issue_enrolment_token), printed
   hub_api.py mark-paid <order>  marks a PayFast credit order Paid, as PayFast's notice would (CI cannot reach PayFast)
-Env: PLATFORM_TEST_HUB_URL, PULSAR_HUB_ADMIN_PASSWORD. Prints nothing else (public CI log)."""
+Env: PLATFORM_TEST_HUB_URL, PLATFORM_TEST_HUB_TOKEN (the hub's static API token, IGNITION_API_TOKEN: a password
+login as Administrator can stop at a two-factor challenge). Prints nothing else (public CI log)."""
 import json
 import os
 import sys
@@ -35,13 +36,8 @@ def call(method, path, body=None, token=None):
         return json.loads(r.read() or b"{}")
 
 
-def login():
-    out = call("POST", "/api/method/login", {"usr": "Administrator", "pwd": os.environ["PULSAR_HUB_ADMIN_PASSWORD"]})
-    return out.get("token") or (out.get("message") or {}).get("token")
-
-
 def main(argv):
-    token = login()
+    token = os.environ["PLATFORM_TEST_HUB_TOKEN"]
     if argv[1] == "token":
         out = call("POST", "/api/method/control:hub_issue_enrolment_token",
                    {"server": "platform-test", "docker_type": "tenant"}, token)

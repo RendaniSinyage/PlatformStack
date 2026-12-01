@@ -15,6 +15,8 @@ umask 022
 rand >"$WORK/engine_secret"
 mkdir -p "$WORK/run" && chmod 0777 "$WORK/run"
 export PLATFORM_TEST_SECRET_FILE="$WORK/engine_secret" PLATFORM_TEST_RUN_DIR="$WORK/run"
+PLATFORM_TEST_HUB_TOKEN="$(rand)"
+export PLATFORM_TEST_HUB_TOKEN
 export PULSAR_DB_ROOT_PASSWORD="$(rand)" PULSAR_HUB_ADMIN_PASSWORD="$(rand)" PULSAR_TENANT_ADMIN_PASSWORD="$(rand)"
 compose() { docker compose -p platform-test -f "$PLATFORM/docker-compose.pulsar.yml" -f "$HERE/docker-compose.platform-test.yml" "$@"; }
 cleanup() {

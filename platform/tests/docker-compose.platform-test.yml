@@ -9,6 +9,7 @@ services:
   # PayFast or Play; the platform test marks a web order paid itself (hub_api.py mark-paid).
   hub:
     environment:
+      IGNITION_API_TOKEN: ${PLATFORM_TEST_HUB_TOKEN:?set PLATFORM_TEST_HUB_TOKEN}
       PLAY_CREDIT_PACKS: '{"credits_500": 500}'
       PAYFAST_CREDIT_PACK_PRICES: '{"credits_500": "49.00"}'
       PAYFAST_MERCHANT_ID: "10000100"
