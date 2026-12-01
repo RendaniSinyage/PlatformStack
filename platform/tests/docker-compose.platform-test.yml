@@ -1,0 +1,23 @@
+# Platform test overlay (platform/tests/run_platform_test.sh): the real built images together, on top of
+# docker-compose.pulsar.yml. Postgres is platformstack's own image (platform/postgres.Dockerfile, rpanel-db), and the
+# tenant serves one site with the Sticks engine socket on, the way a production tenant docker does.
+services:
+  postgres:
+    image: ${PULSAR_DB_IMAGE:-rpanel-db:local}
+
+  tenant:
+    environment:
+      PULSAR_SITE: tenant1.localhost
+      IGNITION_SITE: tenant1.localhost
+      STICKS_PULSAR_SOCKET: /srv/pulsar/run/pulsar.sock
+      STICKS_ENGINE_SECRET_FILE: /run/secrets/engine_secret
+      # The plan's grant (credits_wallet.settings): on, and large enough for every step of the reused tests. Set as a
+      # JSON number through PULSAR_SITE_EXTRA: PULSAR_CONF_* writes strings, which the wallet ignores (it stays off).
+      PULSAR_SITE_EXTRA: '{"app_role": "tenant", "credits_per_cycle": 100000}'
+    secrets: [engine_secret]
+    # The engine socket's folder, shared with the runner where sticks-server's own tests run.
+    volumes: [tenant-data:/srv/pulsar, "${PLATFORM_TEST_RUN_DIR:?set PLATFORM_TEST_RUN_DIR}:/srv/pulsar/run"]
+
+secrets:
+  engine_secret:
+    file: ${PLATFORM_TEST_SECRET_FILE:?set PLATFORM_TEST_SECRET_FILE}
