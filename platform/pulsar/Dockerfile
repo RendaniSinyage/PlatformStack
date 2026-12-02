@@ -69,6 +69,14 @@ CMD ["serve"]
 
 FROM pulsar-base AS pulsar-hub
 ENV PULSAR_ROLE=hub
+# Headless Chromium prints the PDFs of the print path (pulsar/print_pdf.py, Ray 29 Nov). Hub only.
+USER root
+# hadolint ignore=DL3008
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends chromium fonts-liberation \
+    && rm -rf /var/lib/apt/lists/*
+ENV PULSAR_CHROMIUM=/usr/bin/chromium
+USER pulsar
 
 # Tenant dockers carry Pulsar plus the Sticks engine; tenants sharing a docker share its engine. Postgres stays outside.
 FROM pulsar-base AS pulsar-tenant-base
