@@ -63,8 +63,8 @@ for _ in $(seq 1 36); do
 done
 [ -n "$rakazo" ] || {
   echo "FAIL Rakazo (Sticks engine) in the tenant image did not answer /health"
-  # Only the engine's own error lines (every value in this stack is a random test value), never the full log.
-  compose exec -T tenant sh -c 'grep -hE "(Error|error)[:\]]" "${IGNITION_ROOT:-/srv/pulsar}/logs/sticks-engine.log" 2>/dev/null | head -5' || true
+  # The engine log's last lines, cut short (every value in this stack is a random test value).
+  compose exec -T tenant sh -c 'f="${IGNITION_ROOT:-/srv/pulsar}/logs/sticks-engine.log"; echo "engine log: $(wc -l <"$f" 2>/dev/null || echo missing) lines"; tail -n 8 "$f" 2>/dev/null | cut -c1-300' || true
   exit 1
 }
 echo "PASS Rakazo (Sticks engine) runs in the tenant image against the platform Postgres"
