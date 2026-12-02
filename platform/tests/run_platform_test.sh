@@ -64,7 +64,7 @@ done
 [ -n "$rakazo" ] || {
   echo "FAIL Rakazo (Sticks engine) in the tenant image did not answer /health"
   # The engine log's last lines, cut short (every value in this stack is a random test value).
-  compose exec -T tenant sh -c 'f="${IGNITION_ROOT:-/srv/pulsar}/logs/sticks-engine.log"; echo "engine log: $(wc -l <"$f" 2>/dev/null || echo missing) lines"; tail -n 8 "$f" 2>/dev/null | cut -c1-300' || true
+  compose exec -T tenant sh -c 'f="${IGNITION_ROOT:-/srv/pulsar}/logs/sticks-engine.log"; echo "engine log: $(wc -l <"$f" 2>/dev/null || echo missing) lines"; awk "/^    at /{if(!seen){print prev2; print prev; seen=1}} {prev2=prev; prev=\$0}" "$f" 2>/dev/null | cut -c1-400; grep -m5 -E "(Error|ERROR|error)" "$f" 2>/dev/null | cut -c1-400' || true
   exit 1
 }
 echo "PASS Rakazo (Sticks engine) runs in the tenant image against the platform Postgres"
