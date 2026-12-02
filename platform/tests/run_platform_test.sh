@@ -22,6 +22,8 @@ export PULSAR_DB_ROOT_PASSWORD="$(rand)" PULSAR_HUB_ADMIN_PASSWORD="$(rand)" PUL
 printf '%s' "$PULSAR_DB_ROOT_PASSWORD" >"$WORK/db_password"
 python3 -c 'import base64, os; print(base64.b64encode(os.urandom(32)).decode(), end="")' >"$WORK/content_key"
 PLATFORM_TEST_AUTH_SECRET="$(rand)"
+PLATFORM_TEST_SUPERVISOR_TOKEN="$(rand)"
+export PLATFORM_TEST_SUPERVISOR_TOKEN
 export PLATFORM_TEST_DB_PASSWORD_FILE="$WORK/db_password" PLATFORM_TEST_CONTENT_KEY_FILE="$WORK/content_key" PLATFORM_TEST_AUTH_SECRET
 compose() { docker compose -p platform-test -f "$PLATFORM/docker-compose.pulsar.yml" -f "$HERE/docker-compose.platform-test.yml" "$@"; }
 cleanup() {
