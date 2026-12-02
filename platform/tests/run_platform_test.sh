@@ -3,6 +3,7 @@
 # dropped, against platformstack's built images (custom Postgres, Pulsar hub, Pulsar tenant).
 #   run_platform_test.sh <sticks-server checkout>
 #   PULSAR_DB_IMAGE / PULSAR_HUB_IMAGE / PULSAR_TENANT_IMAGE   the images to test (default the :local builds)
+# Rakazo (the Sticks engine inside the tenant image) is started too and must answer /health on its port.
 # Now: sticks-server's e2e steps (e2e-steps.test.ts) with STICKS_E2E_PULSAR_SOCKET pointed at the tenant's real
 # engine socket. The repo is public: on failure only container state is printed, never container logs.
 set -euo pipefail
@@ -18,6 +19,10 @@ export PLATFORM_TEST_SECRET_FILE="$WORK/engine_secret" PLATFORM_TEST_RUN_DIR="$W
 PLATFORM_TEST_HUB_TOKEN="$(rand)"
 export PLATFORM_TEST_HUB_TOKEN
 export PULSAR_DB_ROOT_PASSWORD="$(rand)" PULSAR_HUB_ADMIN_PASSWORD="$(rand)" PULSAR_TENANT_ADMIN_PASSWORD="$(rand)"
+printf '%s' "$PULSAR_DB_ROOT_PASSWORD" >"$WORK/db_password"
+python3 -c 'import base64, os; print(base64.b64encode(os.urandom(32)).decode(), end="")' >"$WORK/content_key"
+PLATFORM_TEST_AUTH_SECRET="$(rand)"
+export PLATFORM_TEST_DB_PASSWORD_FILE="$WORK/db_password" PLATFORM_TEST_CONTENT_KEY_FILE="$WORK/content_key" PLATFORM_TEST_AUTH_SECRET
 compose() { docker compose -p platform-test -f "$PLATFORM/docker-compose.pulsar.yml" -f "$HERE/docker-compose.platform-test.yml" "$@"; }
 cleanup() {
   compose down -v --remove-orphans >/dev/null 2>&1 || true
@@ -25,7 +30,14 @@ cleanup() {
 }
 trap cleanup EXIT
 
-compose up -d postgres hub tenant >/dev/null
+# Rakazo's database, made before the tenant starts so the engine finds it on its first boot.
+compose up -d postgres >/dev/null
+for _ in $(seq 1 60); do
+  [ "$(docker inspect -f '{{.State.Health.Status}}' "$(compose ps -q postgres)")" = healthy ] && break
+  sleep 2
+done
+compose exec -T postgres psql -q -U postgres -c 'CREATE DATABASE sticks' >/dev/null
+compose up -d hub tenant >/dev/null
 health() { docker inspect -f '{{.State.Health.Status}}' "$(compose ps -q "$1")"; }
 for _ in $(seq 1 60); do
   [ "$(health tenant)" = healthy ] && [ "$(health hub)" = healthy ] && [ -S "$WORK/run/pulsar.sock" ] && break
@@ -39,6 +51,22 @@ fi
 # The socket is 0660 for the pulsar user in the container; the runner's tests are another user.
 compose exec -T -u root tenant chmod 0666 /srv/pulsar/run/pulsar.sock
 echo "PASS stack is up (platform postgres, hub, tenant with the engine socket)"
+
+# Rakazo inside the tenant image: migrations ran against the platform Postgres and the engine answers /health.
+rakazo=""
+for _ in $(seq 1 36); do
+  if compose exec -T tenant python -c 'import sys, urllib.request; sys.exit(0 if urllib.request.urlopen("http://127.0.0.1:3100/health", timeout=5).status == 200 else 1)' >/dev/null 2>&1; then
+    rakazo=1
+    break
+  fi
+  sleep 5
+done
+[ -n "$rakazo" ] || {
+  echo "FAIL Rakazo (Sticks engine) in the tenant image did not answer /health"
+  compose exec -T tenant sh -c 'grep -qs sticks-engine /proc/[0-9]*/cmdline && echo "engine process running" || echo "engine process not running"' || true
+  exit 1
+}
+echo "PASS Rakazo (Sticks engine) runs in the tenant image against the platform Postgres"
 
 # The tenant enrols with the hub the production way: a one-time token from the hub, in the tenant's site config; the
 # tenant's hub beat (every minute) enrols and then pulls its settings.

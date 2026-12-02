@@ -29,10 +29,23 @@ services:
       # The plan's grant (credits_wallet.settings): on, and large enough for every step of the reused tests. Set as a
       # JSON number through PULSAR_SITE_EXTRA: PULSAR_CONF_* writes strings, which the wallet ignores (it stays off).
       PULSAR_SITE_EXTRA: '{"app_role": "tenant", "credits_per_cycle": 100000, "hub_url": "http://hub:8000"}'
-    secrets: [engine_secret]
+      # Rakazo (the Sticks engine baked into the image) starts beside serve when STICKS_TENANT is set. Its database is
+      # created on the platform Postgres by run_platform_test.sh before the tenant starts. Test values, not credentials.
+      STICKS_TENANT: tenant1
+      STICKS_TENANT_SITE: tenant1.localhost
+      STICKS_COMPANY_NAME: Platform Test
+      STICKS_DATABASE_URL: postgresql://postgres@postgres:5432/sticks
+      STICKS_GATEWAY_URL: http://127.0.0.1:9/gateway
+      STICKS_ENGINE_URL: http://127.0.0.1:3100
+      BETTER_AUTH_SECRET: ${PLATFORM_TEST_AUTH_SECRET:?set PLATFORM_TEST_AUTH_SECRET}
+    secrets: [engine_secret, db_password, content_key]
     # The engine socket's folder, shared with the runner where sticks-server's own tests run.
     volumes: [tenant-data:/srv/pulsar, "${PLATFORM_TEST_RUN_DIR:?set PLATFORM_TEST_RUN_DIR}:/srv/pulsar/run"]
 
 secrets:
   engine_secret:
     file: ${PLATFORM_TEST_SECRET_FILE:?set PLATFORM_TEST_SECRET_FILE}
+  db_password:
+    file: ${PLATFORM_TEST_DB_PASSWORD_FILE:?set PLATFORM_TEST_DB_PASSWORD_FILE}
+  content_key:
+    file: ${PLATFORM_TEST_CONTENT_KEY_FILE:?set PLATFORM_TEST_CONTENT_KEY_FILE}
