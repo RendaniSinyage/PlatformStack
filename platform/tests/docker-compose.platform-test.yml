@@ -39,6 +39,9 @@ services:
       STICKS_ENGINE_URL: http://127.0.0.1:3100
       BETTER_AUTH_SECRET: ${PLATFORM_TEST_AUTH_SECRET:?set PLATFORM_TEST_AUTH_SECRET}
       SANDBOX_SUPERVISOR_TOKEN: ${PLATFORM_TEST_SUPERVISOR_TOKEN:?set PLATFORM_TEST_SUPERVISOR_TOKEN}
+      SCREEN_PROXY_SECRET: ${PLATFORM_TEST_SCREEN_SECRET:?set PLATFORM_TEST_SCREEN_SECRET}
+      RAKAZO_UPDATER_TOKEN: ${PLATFORM_TEST_UPDATER_TOKEN:?set PLATFORM_TEST_UPDATER_TOKEN}
+      MEETING_SIGNING_KEY: ${PLATFORM_TEST_MEETING_KEY:?set PLATFORM_TEST_MEETING_KEY}
     secrets: [engine_secret, db_password, content_key]
     # The engine socket's folder, shared with the runner where sticks-server's own tests run.
     volumes: [tenant-data:/srv/pulsar, "${PLATFORM_TEST_RUN_DIR:?set PLATFORM_TEST_RUN_DIR}:/srv/pulsar/run"]
