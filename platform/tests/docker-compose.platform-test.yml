@@ -4,6 +4,9 @@
 services:
   postgres:
     image: ${PULSAR_DB_IMAGE:-rpanel-db:local}
+    # Same volume as the base file (Compose merges by target path, so this changes nothing at runtime); stated here so
+    # the compliance gate, which reads this overlay alone, sees the database keeps its data.
+    volumes: [postgres-data:/var/lib/postgresql/data]
 
   # The hub sells one pack on the web (PayFast) and in the app (Play). Test fixtures, not credentials: CI never reaches
   # PayFast or Play; the platform test marks a web order paid itself (hub_api.py mark-paid).
