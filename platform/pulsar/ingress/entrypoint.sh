@@ -22,6 +22,8 @@
 set -eu
 : "${SITE_NAME:?set SITE_NAME}"
 UPSTREAM="${HUB_UPSTREAM:-http://app:8000}"
+# The hub's Sticks engine (port 3100 in the app container), public at https://SITE_NAME/sticks-engine/ for STICKS_ENGINE_URL.
+ENGINE_UPSTREAM="${HUB_ENGINE_UPSTREAM:-http://app:3100}"
 WEBROOT="${ACME_WEBROOT:-/var/www/acme}"
 CONF=/etc/nginx/conf.d/00-hub.conf
 SITES_CONF=/etc/nginx/conf.d/10-sites.conf
@@ -30,7 +32,18 @@ mkdir -p "$WEBROOT" /etc/nginx/conf.d
 
 render() {
   live="/etc/letsencrypt/live/$SITE_NAME"
-  proxy="    location / {
+  proxy="    location /sticks-engine/ {
+        proxy_pass $ENGINE_UPSTREAM/;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade \$http_upgrade;
+        proxy_set_header Connection \"upgrade\";
+        proxy_read_timeout 300s;
+        client_max_body_size 50m;
+    }
+    location / {
         proxy_pass $UPSTREAM;
         proxy_set_header Host \$host;
         proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;

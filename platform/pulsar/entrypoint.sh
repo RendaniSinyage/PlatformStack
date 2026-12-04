@@ -145,6 +145,14 @@ PY
   : "${STICKS_SECRETS_DIR:=$sec}" "${STICKS_ENGINE_SECRET_FILE:=$sec/engine_secret}"
   : "${STICKS_PULSAR_SOCKET:=$ROOT/run/pulsar.sock}"
   : "${STICKS_DATABASE_URL:=postgresql://${IGNITION_DB_ROOT_USER:-postgres}@${IGNITION_DB_HOST:-127.0.0.1}:${IGNITION_DB_PORT:-5432}/$STICKS_DB_NAME}"
+  # The hub's engine must be reachable over https (onboarding plugin calls come back to it): ingress fronts it on the
+  # hub's own domain and certificate at /sticks-engine/ (pulsar/ingress/entrypoint.sh), so no extra DNS or cert.
+  if [ "${PULSAR_ROLE:-tenant}" = hub ]; then
+    : "${STICKS_ENGINE_URL:=https://$site/sticks-engine}"
+    # Upstream binds 127.0.0.1 by default; ingress reaches it over the compose network. Port 3100 is not published.
+    : "${API_HOST:=0.0.0.0}"
+    export API_HOST
+  fi
   : "${STICKS_ENGINE_URL:=http://127.0.0.1:${API_PORT:-3100}}"
   : "${BETTER_AUTH_SECRET:=$(cat "$sec/better_auth_secret")}" "${SANDBOX_SUPERVISOR_TOKEN:=$(cat "$sec/supervisor_token")}"
   : "${SCREEN_PROXY_SECRET:=$(cat "$sec/screen_secret")}" "${RAKAZO_UPDATER_TOKEN:=$(cat "$sec/updater_token")}"
