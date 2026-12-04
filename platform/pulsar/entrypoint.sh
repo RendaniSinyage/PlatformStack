@@ -131,6 +131,14 @@ c = psycopg.connect(host=os.environ.get("IGNITION_DB_HOST", "127.0.0.1"), port=i
 db = os.environ["STICKS_DB_NAME"]
 if not c.execute("SELECT 1 FROM pg_database WHERE datname = %s", (db,)).fetchone():
     c.execute('CREATE DATABASE "%s"' % db)
+# Roles are cluster-wide: two engines starting at once on one Postgres race on upstream's first migration
+# (row_level_security creates rakazo_app), and the loser fails with a duplicate role. Make it here first, the same
+# way that migration does, so the migration finds it.
+try:
+    if not c.execute("SELECT 1 FROM pg_roles WHERE rolname = 'rakazo_app'").fetchone():
+        c.execute("CREATE ROLE rakazo_app NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION")
+except (psycopg.errors.DuplicateObject, psycopg.errors.UniqueViolation):
+    pass
 c.close()
 PY
   : "${STICKS_TENANT:=${site%%.*}}" "${STICKS_TENANT_SITE:=$site}"
