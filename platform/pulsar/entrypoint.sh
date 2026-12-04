@@ -117,21 +117,26 @@ sticks_auto() {
   for name in engine_secret content_key better_auth_secret supervisor_token screen_secret updater_token meeting_key; do
     [ -s "$sec/$name" ] || python -c 'import secrets; print(secrets.token_urlsafe(32))' >"$sec/$name"
   done
-  # The engine logs in to the platform Postgres as the Pulsar superuser, in its own "sticks" database.
+  # The engine logs in to the platform Postgres as the Pulsar superuser, in a database of its own per engine
+  # (sticks_<tenant>), so the hub's engine and each tenant docker's never share or migrate the same one.
+  : "${STICKS_TENANT:=${site%%.*}}"
+  STICKS_DB_NAME="sticks_$(printf '%s' "$STICKS_TENANT" | tr -c 'A-Za-z0-9_' '_' | tr 'A-Z' 'a-z' | cut -c1-50)"
+  export STICKS_DB_NAME
   [ -s "$sec/db_password" ] || printf '%s\n' "${IGNITION_DB_ROOT_PASSWORD:-}" >"$sec/db_password"
   python - <<'PY'
 import os, psycopg
 c = psycopg.connect(host=os.environ.get("IGNITION_DB_HOST", "127.0.0.1"), port=int(os.environ.get("IGNITION_DB_PORT", "5432")),
                     user=os.environ.get("IGNITION_DB_ROOT_USER", "postgres"), password=os.environ.get("IGNITION_DB_ROOT_PASSWORD", ""),
                     dbname="postgres", autocommit=True)
-if not c.execute("SELECT 1 FROM pg_database WHERE datname = 'sticks'").fetchone():
-    c.execute("CREATE DATABASE sticks")
+db = os.environ["STICKS_DB_NAME"]
+if not c.execute("SELECT 1 FROM pg_database WHERE datname = %s", (db,)).fetchone():
+    c.execute('CREATE DATABASE "%s"' % db)
 c.close()
 PY
   : "${STICKS_TENANT:=${site%%.*}}" "${STICKS_TENANT_SITE:=$site}"
   : "${STICKS_SECRETS_DIR:=$sec}" "${STICKS_ENGINE_SECRET_FILE:=$sec/engine_secret}"
   : "${STICKS_PULSAR_SOCKET:=$ROOT/run/pulsar.sock}"
-  : "${STICKS_DATABASE_URL:=postgresql://${IGNITION_DB_ROOT_USER:-postgres}@${IGNITION_DB_HOST:-127.0.0.1}:${IGNITION_DB_PORT:-5432}/sticks}"
+  : "${STICKS_DATABASE_URL:=postgresql://${IGNITION_DB_ROOT_USER:-postgres}@${IGNITION_DB_HOST:-127.0.0.1}:${IGNITION_DB_PORT:-5432}/$STICKS_DB_NAME}"
   : "${STICKS_ENGINE_URL:=http://127.0.0.1:${API_PORT:-3100}}"
   : "${BETTER_AUTH_SECRET:=$(cat "$sec/better_auth_secret")}" "${SANDBOX_SUPERVISOR_TOKEN:=$(cat "$sec/supervisor_token")}"
   : "${SCREEN_PROXY_SECRET:=$(cat "$sec/screen_secret")}" "${RAKAZO_UPDATER_TOKEN:=$(cat "$sec/updater_token")}"
