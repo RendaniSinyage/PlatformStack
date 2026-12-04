@@ -70,6 +70,23 @@ done
   compose exec -T tenant sh -c 'f="${IGNITION_ROOT:-/srv/pulsar}/logs/sticks-engine.log"; echo "engine log: $(wc -l <"$f" 2>/dev/null || echo missing) lines"; awk "/^    at /{if(!seen){print prev2; print prev; seen=1}} {prev2=prev; prev=\$0}" "$f" 2>/dev/null | cut -c1-400; grep -m5 -E "(Error|ERROR|error)" "$f" 2>/dev/null | cut -c1-400' || true
   exit 1
 }
+
+# The hub's own engine (onboarding Sticks, Ray 2026-12-04), set up with no STICKS_* in its environment: the
+# entrypoint's sticks_auto works everything out. It must answer /health like the tenant's.
+hub_engine=""
+for _ in $(seq 1 36); do
+  if compose exec -T hub python -c 'import sys, urllib.request; sys.exit(0 if urllib.request.urlopen("http://127.0.0.1:3100/health", timeout=5).status == 200 else 1)' >/dev/null 2>&1; then
+    hub_engine=1
+    break
+  fi
+  sleep 5
+done
+[ -n "$hub_engine" ] || {
+  echo "FAIL the hub's Sticks engine did not answer /health"
+  compose exec -T hub sh -c 'f="${IGNITION_ROOT:-/srv/pulsar}/logs/sticks-engine.log"; echo "engine log: $(wc -l <"$f" 2>/dev/null || echo missing) lines"; grep -m5 -E "(Error|ERROR|error)" "$f" 2>/dev/null | cut -c1-400' || true
+  exit 1
+}
+echo "PASS the hub's Sticks engine answers /health (set up automatically)"
 echo "PASS Rakazo (Sticks engine) runs in the tenant image against the platform Postgres"
 
 # The tenant enrols with the hub the production way: a one-time token from the hub, in the tenant's site config; the

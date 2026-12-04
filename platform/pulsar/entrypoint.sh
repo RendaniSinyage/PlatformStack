@@ -21,8 +21,8 @@
 #   PULSAR_CONF_<KEY>  written into PULSAR_SITE's site_config.json as <key> (lowercased) on every start; an empty
 #                      value removes the key (payment gateway and OVH keys from production.env, set by deploy-master)
 #   IGNITION_DB_HOST / IGNITION_DB_PORT / IGNITION_DB_ROOT_USER / IGNITION_DB_ROOT_PASSWORD   the Postgres superuser
-#   STICKS_TENANT      when set on a tenant docker, the Sticks engine (STICKS_ENGINE) starts beside serve; its
-#                      STICKS_* env and /run/secrets are listed in sticks-server docs/tasks/task-17-tenant-image.md
+#   STICKS_*           worked out by sticks_auto when the image carries the engine (STICKS_AUTO=0 turns that off);
+#                      any value set here wins. The full list is in sticks-server docs/tasks/task-17-tenant-image.md
 #   IGNITION_ADMIN_PASSWORD   the Administrator password of a site made here and of the API login
 # serve: waits for Postgres, makes PULSAR_SITE if missing, then serves the site (IGNITION_SITE, else the only one;
 # a tenant docker with no site yet waits until create_site makes one). worker | scheduler run the job processes.
@@ -103,6 +103,49 @@ first_site() {
   return 1
 }
 
+# Sticks engine, set up automatically (Ray 2026-12-04: "configure both automatically"). On any image that carries
+# the engine, serve fills in every STICKS_* setting it can work out and makes the engine's secrets once, kept on the
+# data volume, so neither the hub nor a tenant docker needs a hand edit. Anything already set in the environment
+# wins. STICKS_AUTO=0 turns this off.
+sticks_auto() {
+  [ "${STICKS_AUTO:-1}" = 0 ] && return 0
+  [ -f "${STICKS_ENGINE:-/nonexistent}" ] || return 0
+  site="${1:-}"
+  [ -n "$site" ] || return 0
+  sec="$ROOT/sticks/secrets"
+  mkdir -p "$sec"
+  for name in engine_secret content_key better_auth_secret supervisor_token screen_secret updater_token meeting_key; do
+    [ -s "$sec/$name" ] || python -c 'import secrets; print(secrets.token_urlsafe(32))' >"$sec/$name"
+  done
+  # The engine logs in to the platform Postgres as the Pulsar superuser, in its own "sticks" database.
+  [ -s "$sec/db_password" ] || printf '%s\n' "${IGNITION_DB_ROOT_PASSWORD:-}" >"$sec/db_password"
+  python - <<'PY'
+import os, psycopg
+c = psycopg.connect(host=os.environ.get("IGNITION_DB_HOST", "127.0.0.1"), port=int(os.environ.get("IGNITION_DB_PORT", "5432")),
+                    user=os.environ.get("IGNITION_DB_ROOT_USER", "postgres"), password=os.environ.get("IGNITION_DB_ROOT_PASSWORD", ""),
+                    dbname="postgres", autocommit=True)
+if not c.execute("SELECT 1 FROM pg_database WHERE datname = 'sticks'").fetchone():
+    c.execute("CREATE DATABASE sticks")
+c.close()
+PY
+  : "${STICKS_TENANT:=${site%%.*}}" "${STICKS_TENANT_SITE:=$site}"
+  : "${STICKS_SECRETS_DIR:=$sec}" "${STICKS_ENGINE_SECRET_FILE:=$sec/engine_secret}"
+  : "${STICKS_PULSAR_SOCKET:=$ROOT/run/pulsar.sock}"
+  : "${STICKS_DATABASE_URL:=postgresql://${IGNITION_DB_ROOT_USER:-postgres}@${IGNITION_DB_HOST:-127.0.0.1}:${IGNITION_DB_PORT:-5432}/sticks}"
+  : "${STICKS_ENGINE_URL:=http://127.0.0.1:${API_PORT:-3100}}"
+  : "${BETTER_AUTH_SECRET:=$(cat "$sec/better_auth_secret")}" "${SANDBOX_SUPERVISOR_TOKEN:=$(cat "$sec/supervisor_token")}"
+  : "${SCREEN_PROXY_SECRET:=$(cat "$sec/screen_secret")}" "${RAKAZO_UPDATER_TOKEN:=$(cat "$sec/updater_token")}"
+  : "${MEETING_SIGNING_KEY:=$(cat "$sec/meeting_key")}"
+  export STICKS_TENANT STICKS_TENANT_SITE STICKS_SECRETS_DIR STICKS_ENGINE_SECRET_FILE STICKS_PULSAR_SOCKET \
+    STICKS_DATABASE_URL STICKS_ENGINE_URL BETTER_AUTH_SECRET SANDBOX_SUPERVISOR_TOKEN SCREEN_PROXY_SECRET \
+    RAKAZO_UPDATER_TOKEN MEETING_SIGNING_KEY
+  # The hub's engine runs the onboarding Sticks (Ray 2026-12-04), answering through the hub itself.
+  if [ "${PULSAR_ROLE:-tenant}" = hub ]; then
+    : "${STICKS_HUB_ONBOARDING:=1}" "${STICKS_HUB_URL:=http://127.0.0.1:${PULSAR_PORT:-8000}}"
+    export STICKS_HUB_ONBOARDING STICKS_HUB_URL
+  fi
+}
+
 cmd="${1:-serve}"
 case "$cmd" in
 serve | worker | scheduler)
@@ -124,7 +167,8 @@ serve | worker | scheduler)
     IGNITION_API_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
     export IGNITION_API_TOKEN
   fi
-  # Sticks engine (tenant dockers, and the hub for onboarding Sticks): started next to serve when the image carries it and STICKS_TENANT is set.
+  # Sticks engine: set up automatically (sticks_auto above), then started next to serve when the image carries it.
+  [ "$cmd" = serve ] && sticks_auto "${IGNITION_SITE:-${PULSAR_SITE:-${site:-}}}"
   if [ "$cmd" = serve ] && [ -n "${STICKS_TENANT:-}" ] && [ -f "${STICKS_ENGINE:-/nonexistent}" ]; then
     node "$STICKS_ENGINE" >>"$ROOT/logs/sticks-engine.log" 2>&1 &
   fi
