@@ -124,7 +124,7 @@ serve | worker | scheduler)
     IGNITION_API_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
     export IGNITION_API_TOKEN
   fi
-  # Sticks engine (tenant dockers only): started next to serve when the image carries it and STICKS_TENANT is set.
+  # Sticks engine (tenant dockers, and the hub for onboarding Sticks): started next to serve when the image carries it and STICKS_TENANT is set.
   if [ "$cmd" = serve ] && [ -n "${STICKS_TENANT:-}" ] && [ -f "${STICKS_ENGINE:-/nonexistent}" ]; then
     node "$STICKS_ENGINE" >>"$ROOT/logs/sticks-engine.log" 2>&1 &
   fi

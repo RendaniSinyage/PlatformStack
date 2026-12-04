@@ -359,6 +359,7 @@ jobs:
           context: pulsar-stage
           file: pulsar-stage/Dockerfile
           target: pulsar-hub
+          build-contexts: sticks-engine=sticks-engine-out
           push: true
           tags: |
             ghcr.io/rokctai/occultation/pulsar-hub:latest

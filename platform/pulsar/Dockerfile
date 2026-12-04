@@ -26,7 +26,7 @@
 # Targets (also pulsar-supacharge, pulsar-tenant-composed, pulsar-drone below): pulsar-hub (PULSAR_ROLE=hub: makes its control site on first start) and pulsar-tenant (PULSAR_ROLE=tenant:
 # a tenant docker; the server agent adds sites to it with create_site engine "pulsar").
 
-# Sticks engine (Rakazo), one per tenant docker (Ray 2026-11-21). CI passes the built `engine` target of
+# Sticks engine (Rakazo), one per tenant docker (Ray 2026-11-21), and one in the hub for onboarding (Ray 2026-12-04). CI passes the built `engine` target of
 # RokctAI/sticks-server (pinned) as the named context `sticks-engine`; without it this empty stage stands in and the
 # tenant images start Pulsar only.
 FROM busybox:1.37 AS sticks-engine
@@ -69,6 +69,15 @@ CMD ["serve"]
 
 FROM pulsar-base AS pulsar-hub
 ENV PULSAR_ROLE=hub
+# The hub runs its own Sticks engine for onboarding Sticks (Ray 2026-12-04: "Onboarding sticks need to be in hub,
+# in hub's engine"), so a new tenant is onboarded while their docker is still building. Started by the entrypoint
+# like a tenant's, only when STICKS_TENANT is set (with STICKS_HUB_ONBOARDING=1 and STICKS_HUB_URL).
+USER root
+COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
+COPY --from=sticks-engine --chown=root:root /opt/sticks /opt/sticks
+USER pulsar
+ENV STICKS_ENGINE=/opt/sticks/build/up/apps/sticks-engine/dist/sticks-engine.mjs API_PORT=3100
+EXPOSE 3100
 # Headless Chromium prints the PDFs of the print path (pulsar/print_pdf.py, Ray 29 Nov). Hub only.
 USER root
 # hadolint ignore=DL3008
