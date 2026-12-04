@@ -84,6 +84,7 @@ jobs:
           context: pulsar-stage
           file: pulsar-stage/Dockerfile
           target: pulsar-hub
+          build-contexts: sticks-engine=sticks-engine-out
           push: false
           load: true
           tags: pulsar-hub:check
