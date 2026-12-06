@@ -57,6 +57,16 @@ services:
     depends_on:
       hub: {condition: service_healthy}
 
+  # The OCR service (core pulsar/services/ocr): PaddleOCR on CPU, reads receipt and invoice photos for every
+  # tenant. Internal only, no published port. Built by build_pulsar_images.sh as pulsar-ocr.
+  ocr:
+    image: ${PULSAR_OCR_IMAGE:-pulsar-ocr:local}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8866/health')"]
+      interval: 15s
+      retries: 20
+
   # A tenant docker. With PULSAR_TENANT_SITE set it makes that site itself (a single-tenant stack); without it, it
   # waits until the server agent's create_site (engine "pulsar") adds one, then serves it.
   tenant:
@@ -66,6 +76,7 @@ services:
       IGNITION_ADMIN_PASSWORD: ${PULSAR_TENANT_ADMIN_PASSWORD:?set PULSAR_TENANT_ADMIN_PASSWORD}
       PULSAR_SITE: ${PULSAR_TENANT_SITE:-}
       PULSAR_SITE_EXTRA: '{"app_role": "tenant"}'
+      PULSAR_OCR_URL: ${PULSAR_OCR_URL:-http://ocr:8866}
     volumes: [tenant-data:/srv/pulsar]
     ports: ["${PULSAR_TENANT_PORT:-8101}:8000"]
     depends_on:
