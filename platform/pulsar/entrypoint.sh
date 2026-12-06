@@ -147,12 +147,14 @@ PY
   : "${STICKS_DATABASE_URL:=postgresql://${IGNITION_DB_ROOT_USER:-postgres}@${IGNITION_DB_HOST:-127.0.0.1}:${IGNITION_DB_PORT:-5432}/$STICKS_DB_NAME}"
   # The hub's engine must be reachable over https (onboarding plugin calls come back to it): ingress fronts it on the
   # hub's own domain and certificate at /sticks-engine/ (pulsar/ingress/entrypoint.sh), so no extra DNS or cert.
-  if [ "${PULSAR_ROLE:-tenant}" = hub ]; then
-    : "${STICKS_ENGINE_URL:=https://$site/sticks-engine}"
-    # Upstream binds 127.0.0.1 by default; ingress reaches it over the compose network. Port 3100 is not published.
-    : "${API_HOST:=0.0.0.0}"
-    export API_HOST
-  fi
+  # A tenant docker's engine is public the same way (Ray, 2026-12-06, option B): the server agent's vhost for each
+  # tenant site forwards https://<site>/sticks-engine/ to this container's port 3100; a shared docker runs one engine
+  # for all its sites, picked per request by X-Forwarded-Host and the sign-in token.
+  # Upstream binds 127.0.0.1 by default; ingress reaches it over the docker network. Port 3100 is not published.
+  : "${API_HOST:=0.0.0.0}"
+  export API_HOST
+  # The hub's own calls back to its engine need https (onboarding plugin calls); a tenant's stay inside the container.
+  [ "${PULSAR_ROLE:-tenant}" = hub ] && : "${STICKS_ENGINE_URL:=https://$site/sticks-engine}"
   : "${STICKS_ENGINE_URL:=http://127.0.0.1:${API_PORT:-3100}}"
   : "${BETTER_AUTH_SECRET:=$(cat "$sec/better_auth_secret")}" "${SANDBOX_SUPERVISOR_TOKEN:=$(cat "$sec/supervisor_token")}"
   : "${SCREEN_PROXY_SECRET:=$(cat "$sec/screen_secret")}" "${RAKAZO_UPDATER_TOKEN:=$(cat "$sec/updater_token")}"
