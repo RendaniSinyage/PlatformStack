@@ -28,6 +28,7 @@ services:
       IGNITION_ADMIN_PASSWORD: ${PULSAR_HUB_ADMIN_PASSWORD:?set PULSAR_HUB_ADMIN_PASSWORD}
       PULSAR_SITE: ${PULSAR_HUB_SITE:-hub.localhost}
       PULSAR_SITE_EXTRA: '{"app_role": "control", "tenant_domain": "${PULSAR_TENANT_DOMAIN:-tenants.localhost}", "tenant_engine": "pulsar", "host_name": "${PULSAR_HUB_URL:-http://hub:8000}", "tenants_data_path": "/srv/pulsar/tenants-data"}'
+      PULSAR_OCR_URL: ${PULSAR_OCR_URL:-http://ocr:8866}
     volumes: [hub-data:/srv/pulsar]
     ports: ["${PULSAR_HUB_PORT:-8100}:8000"]
     depends_on:
