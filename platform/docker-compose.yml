@@ -54,7 +54,7 @@ services:
       IGNITION_DB_ROOT_PASSWORD: ${DB_PASSWORD:-admin}
       IGNITION_ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
       PULSAR_SITE: ${SITE_NAME:-platform.usesticks.com}
-      PULSAR_SITE_EXTRA: '{"app_role": "control", "tenant_domain": "${TENANT_DOMAIN:-rokct.ai}", "tenant_engine": "pulsar", "host_name": "https://${SITE_NAME:-platform.usesticks.com}", "tenants_data_path": "/srv/pulsar/tenants-data"}'
+      PULSAR_SITE_EXTRA: '{"app_role": "control", "tenant_domain": "${TENANT_DOMAIN:-usesticks.com}", "tenant_engine": "pulsar", "host_name": "https://${SITE_NAME:-platform.usesticks.com}", "tenants_data_path": "/srv/pulsar/tenants-data"}'
       EMAIL_ENCRYPTION_KEY: ${EMAIL_ENCRYPTION_KEY:-}
       # The hub's outgoing mail (verification PINs, staff alerts, the tenant relay) through our mail server
       # (production.env SMTP_*). With no host set Pulsar sends no mail at all.
