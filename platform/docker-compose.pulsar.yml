@@ -28,7 +28,7 @@ services:
       IGNITION_ADMIN_PASSWORD: ${PULSAR_HUB_ADMIN_PASSWORD:?set PULSAR_HUB_ADMIN_PASSWORD}
       PULSAR_SITE: ${PULSAR_HUB_SITE:-hub.localhost}
       PULSAR_SITE_EXTRA: '{"app_role": "control", "tenant_domain": "${PULSAR_TENANT_DOMAIN:-tenants.localhost}", "tenant_engine": "pulsar", "host_name": "${PULSAR_HUB_URL:-http://hub:8000}", "tenants_data_path": "/srv/pulsar/tenants-data"}'
-      PULSAR_OCR_URL: ${PULSAR_OCR_URL:-http://ocr:8866}
+      PULSAR_OCR_URL: ${PULSAR_OCR_URL:-http://rokct-ocr:8866}
     volumes: [hub-data:/srv/pulsar]
     ports: ["${PULSAR_HUB_PORT:-8100}:8000"]
     depends_on:
@@ -63,6 +63,9 @@ services:
   ocr:
     image: ${PULSAR_OCR_IMAGE:-pulsar-ocr:local}
     restart: unless-stopped
+    networks:
+      default:
+        aliases: [rokct-ocr]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8866/health')"]
       interval: 15s
@@ -77,7 +80,7 @@ services:
       IGNITION_ADMIN_PASSWORD: ${PULSAR_TENANT_ADMIN_PASSWORD:?set PULSAR_TENANT_ADMIN_PASSWORD}
       PULSAR_SITE: ${PULSAR_TENANT_SITE:-}
       PULSAR_SITE_EXTRA: '{"app_role": "tenant"}'
-      PULSAR_OCR_URL: ${PULSAR_OCR_URL:-http://ocr:8866}
+      PULSAR_OCR_URL: ${PULSAR_OCR_URL:-http://rokct-ocr:8866}
     volumes: [tenant-data:/srv/pulsar]
     ports: ["${PULSAR_TENANT_PORT:-8101}:8000"]
     depends_on:

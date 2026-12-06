@@ -63,6 +63,7 @@ services:
       IGNITION_SMTP_USER: ${SMTP_USERNAME:-}
       IGNITION_SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       IGNITION_SMTP_SENDER: ${SMTP_USERNAME:-}
+      PULSAR_OCR_URL: ${PULSAR_OCR_URL:-http://rokct-ocr:8866}
     deploy:
       resources:
         limits:
@@ -78,6 +79,25 @@ services:
     ports:
       # Pulsar HTTP, localhost only; the public 80/443 go through ingress (nginx).
       - "127.0.0.1:8000:8000"
+
+  # The OCR service (core pulsar/services/ocr, PaddleOCR on CPU): reads receipt and invoice photos. One per host,
+  # shared by the hub and every tenant docker the hub starts: it sits on rokct_tenants as rokct-ocr. No host port.
+  ocr:
+    image: ${PULSAR_OCR_IMAGE:-ghcr.io/rokctai/occultation/pulsar-ocr:latest}
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8866/health')"]
+      interval: 15s
+      retries: 20
+    networks:
+      default: {}
+      rokct_tenants:
+        aliases:
+          - rokct-ocr
 
   app-worker:
     image: ghcr.io/rokctai/occultation/pulsar-hub:latest
