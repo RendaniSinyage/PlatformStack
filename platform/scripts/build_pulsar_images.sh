@@ -89,3 +89,8 @@ for target in pulsar-hub pulsar-tenant pulsar-supacharge pulsar-drone; do
   docker build -f "$STAGE/Dockerfile" --target "$target" -t "$target:$TAG" "$STAGE"
 done
 echo "built pulsar-hub:$TAG pulsar-tenant:$TAG pulsar-supacharge:$TAG pulsar-drone:$TAG"
+
+# The OCR service image (pulsar-ocr), from core's own Dockerfile. Skip with PULSAR_SKIP_OCR=1.
+if [ -z "${PULSAR_STAGE_ONLY:-}" ] && [ -z "${PULSAR_SKIP_OCR:-}" ] && [ -f "$SRC/core/pulsar/services/ocr/Dockerfile" ]; then
+  docker build -f "$SRC/core/pulsar/services/ocr/Dockerfile" -t "pulsar-ocr:$TAG" "$SRC/core/pulsar"
+fi
