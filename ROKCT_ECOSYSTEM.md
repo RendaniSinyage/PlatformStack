@@ -17,7 +17,7 @@ This document serves as the absolute Source of Truth for all active repositories
 
 ### 1.3 [Tenant Spoke App (`rcore`)](https://github.com/RokctAI/rcore.git)
 *   **Active Branch**: `main`
-*   **Role**: The ERP core backend for tenant spoke instances (`*.tenants.usesticks.com`). Houses the dynamic `StartupOS` Onboarding compiler, comparative telemetry engines, and in-memory bootstrap secrets managers.
+*   **Role**: The ERP core backend for tenant spoke instances (`*.usesticks.com`). Houses the dynamic `StartupOS` Onboarding compiler, comparative telemetry engines, and in-memory bootstrap secrets managers.
 
 ### 1.4 [Next.js Web Frontend](https://github.com/RokctAI/RokctAI_frontend.git)
 *   **Active Branch**: `main`
