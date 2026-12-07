@@ -807,6 +807,8 @@ jobs:
             "umask 077 && mkdir -p /home/frappe/PlatformStack/platform/sites && tar -xz -C /home/frappe/PlatformStack/platform/sites"
           rm -rf "$SITE_ENV_DIR"
           echo "✅ Sites runner files copied ($(grep -vc '^#' platform/sites/routes/routes.list || true) domain(s))"
+          # Private GHCR images (gravity): log the VPS in with MONOREPO_PAT over stdin, never printed.
+          printf '%s' "$GRAVITY_PAT" | RUN "docker login ghcr.io -u '$GITHUB_ACTOR' --password-stdin >/dev/null"
           RUN "
             cd /home/frappe/PlatformStack/platform &&
             mkdir -p /etc/nginx/conf.d /etc/letsencrypt /var/www/acme /etc/rokct &&
@@ -820,12 +822,12 @@ jobs:
             docker compose pull &&
             if systemctl list-unit-files exim4.service postfix.service 2>/dev/null | grep -qE '^(exim4|postfix)'; then
               echo 'Host mail server found: stopping it, hub-mail owns ports 25 and 587' &&
-              (systemctl disable --now exim4 postfix 2>/dev/null || true)
+              (systemctl disable --now exim4 2>/dev/null || true) && (systemctl disable --now postfix 2>/dev/null || true)
             fi &&
-            docker compose rm -sf hub-mail >/dev/null 2>&1; true &&
+            (docker compose rm -sf hub-mail >/dev/null 2>&1 || true) &&
             if systemctl list-unit-files caddy.service nginx.service apache2.service 2>/dev/null | grep -qE '^(caddy|nginx|apache2)'; then
               echo 'Host web server found: stopping it, rokct-ingress owns ports 80 and 443' &&
-              (systemctl disable --now caddy nginx apache2 2>/dev/null || true)
+              (systemctl disable --now caddy 2>/dev/null || true) && (systemctl disable --now nginx 2>/dev/null || true) && (systemctl disable --now apache2 2>/dev/null || true)
             fi &&
             webheld=\$(ss -Hltnp 'sport = :80 or sport = :443' 2>/dev/null | grep -v docker-proxy || true) &&
             if [ -n \"\$webheld\" ]; then
