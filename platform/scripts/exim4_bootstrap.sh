@@ -41,6 +41,10 @@ FORCE_REGEN_DKIM="${FORCE_REGEN_DKIM:-0}"
 MAIL_DOMAINS="${MAIL_DOMAINS:-juvo.app rokct.ai supacharge.school usesticks.com cortexagency.co}"
 
 FORWARD_TO="${FORWARD_TO:-sinyage@gmail.com}"
+# Only these addresses (local parts, on every mail domain) are forwarded to FORWARD_TO when they
+# have no local mailbox. Any other unknown address is rejected at RCPT, so spam sent to made-up
+# addresses is never forwarded to Gmail (which hurts our IP's reputation there). Ray 2026-12-07.
+FORWARD_LOCAL_PARTS="${FORWARD_LOCAL_PARTS:-admin hello info support}"
 
 TLS_CERT="${TLS_CERT:-/etc/letsencrypt/live/${PRIMARY_HOSTNAME}/fullchain.pem}"
 TLS_KEY="${TLS_KEY:-/etc/letsencrypt/live/${PRIMARY_HOSTNAME}/privkey.pem}"
@@ -354,7 +358,7 @@ step "Configuring catchall forwarding"
 
 DOMAIN_LIST=$(echo "${MAIL_DOMAINS}" | tr ' ' ':')
 
-# Matches the live mail host: one router at 150, forwarding only addresses
+# One router at 150, forwarding only the named addresses (FORWARD_LOCAL_PARTS)
 # without a local mailbox. Drop the old 850 copy so a re-run never leaves two
 # routers named catch_all_forward (Exim refuses that config). No no_verify:
 # recipient verification at RCPT must see this router, or catch-all addresses
@@ -388,10 +392,12 @@ else
   [ -f "${SRS_BOUNCE_ROUTER}" ] && mv -f "${SRS_BOUNCE_ROUTER}" /tmp/
 fi
 
+FORWARD_LIST=$(echo "${FORWARD_LOCAL_PARTS}" | tr ' ' ':')
 cat >/etc/exim4/conf.d/router/150_exim4-config_catch_all_forward <<EOF
 catch_all_forward:
   driver = redirect
   domains = ${DOMAIN_LIST}
+  local_parts = ${FORWARD_LIST}
   condition = \${if !exists{/var/mail/\${local_part}}}
   data = ${FORWARD_TO}
 ${SRS_RETURN_PATH}
