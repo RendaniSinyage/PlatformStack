@@ -1,0 +1,17 @@
+creds_source=production.env host_set=y user_set=y pass_set=y
+Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
+### FIX
+catch_all_forward:
+  driver = redirect
+  domains = juvo.app : rokct.ai:supacharge.school:usesticks.com:cortexagency.co
+  condition = ${if !exists{/var/mail/${local_part}}}
+  data = sinyage@gmail.com
+  headers_add = "X-Forwarded-To: $local_part@$domain"
+  
+active
+### TEST
+  host alt2.gmail-smtp-in.l.google.com [192.178.228.27] MX=20
+  host alt3.gmail-smtp-in.l.google.com [142.250.147.26] MX=30
+  host alt4.gmail-smtp-in.l.google.com [172.253.152.27] MX=40
+### OLD FROZEN BOUNCES
+3
