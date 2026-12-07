@@ -39,3 +39,4 @@ jobs:
           sed -i "s/$(printf '%s' "$H" | sed 's/[.[\*^$/]/\\&/g')/<HOST>/g" $OUT || true
           git config user.name "vps-survey"; git config user.email "actions@github.com"
           git add survey && git commit -qm "VPS survey result" && git push -q origin HEAD:vps-survey
+# run 2
