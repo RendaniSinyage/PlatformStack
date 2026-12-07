@@ -2,8 +2,9 @@
 # Run once on every server that hosts tenant dockers:
 #   docker network create rokct_tenants   (once per host; the hub bring-up does this)
 #   docker compose -f platform/docker-compose.sticks-engine.yml --env-file <env> up -d
-# Tenant dockers (docker-compose.tenant.yml) reach it as http://sticks-engine:3100 on rokct_tenants and mount its
-# volume read-only at /sticks-engine for the engine secret. The engine reaches each tenant's Pulsar at
+# Tenant dockers (docker-compose.tenant.yml) reach it as http://sticks-engine:3100 on rokct_tenants with their own
+# caller key, minted by the server agent (POST /internal/callers); nothing of this engine's volume is ever mounted
+# into a tenant docker. The engine reaches each tenant's Pulsar at
 # http://<site>-app:8001 (its listener) and :8000 (its web routes). The hub's own stack (docker-compose.pulsar.yml)
 # has its engine already.
 name: sticks-engine
@@ -21,6 +22,8 @@ services:
       retries: 30
 
   sticks-engine:
+    # A fixed name: the server agent runs `docker exec rokct-sticks-engine` to mint caller keys and for site moves.
+    container_name: rokct-sticks-engine
     image: ${STICKS_ENGINE_IMAGE:-ghcr.io/rokctai/occultation/sticks-engine:latest}
     restart: unless-stopped
     environment:
@@ -38,9 +41,7 @@ services:
 
 volumes:
   sticks-engine-db:
-  # A fixed name, so every tenant compose project can mount it read-only (external there).
   sticks-engine-data:
-    name: rokct_sticks_engine
 
 networks:
   rokct_tenants:
