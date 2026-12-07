@@ -1,0 +1,26 @@
+creds_source=production.env host_set=y user_set=y pass_set=y
+Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
+
+### BEFORE
+dc_other_hostnames='vps-7d6b985a:mail.juvo.app:mail.rokct.ai:juvo.app:rokct.ai:supacharge.school'
+/etc/exim4/conf.d/router/150_exim4-config_catch_all_forward:3:  domains = juvo.app : rokct.ai:supacharge.school
+/etc/exim4/conf.d/router/150_exim4-config_hubbed_hosts:5:# route specific domains manually.
+/etc/exim4/conf.d/router/150_exim4-config_hubbed_hosts:13:  domains = "${if exists{CONFDIR/hubbed_hosts}\
+
+### BACKUP
+ok
+
+### EDIT
+
+### AFTER
+dc_other_hostnames='vps-7d6b985a:mail.juvo.app:mail.rokct.ai:juvo.app:rokct.ai:supacharge.school:usesticks.com:cortexagency.co'
+/etc/exim4/conf.d/router/150_exim4-config_catch_all_forward:3:  domains = juvo.app : rokct.ai:supacharge.school:usesticks.com:cortexagency.co
+/etc/exim4/conf.d/router/150_exim4-config_hubbed_hosts:13:  domains = "${if exists{CONFDIR/hubbed_hosts}\
+
+### APPLY
+active
+
+### TEST
+hello@usesticks.com -> R: system_aliases for hello@usesticks.com R: dnslookup for sinyage@gmail.com sinyage@gmail.com     <-- hello@usesticks.com   router = dnslookup, transport = rem
+test@cortexagency.co -> R: system_aliases for test@cortexagency.co R: dnslookup for sinyage@gmail.com test@cortexagency.co is undeliverable: Unrouteable address     <-- test@cortexagen
+x@supacharge.school -> R: system_aliases for x@supacharge.school R: dnslookup for sinyage@gmail.com x@supacharge.school is undeliverable: Unrouteable address     <-- x@supacharge.scho
