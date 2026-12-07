@@ -29,7 +29,7 @@ q() { psql -qAt -h "$STICKS_DB_HOST" -p "$STICKS_DB_PORT" -U "$STICKS_DB_USER" -
 [ "$(q "SELECT 1 FROM pg_roles WHERE rolname = 'rakazo_app'")" = 1 ] ||
   q "CREATE ROLE rakazo_app NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION" || true
 unset PGPASSWORD
-: "${STICKS_DATABASE_URL:=postgresql://$STICKS_DB_USER:$STICKS_DB_PASSWORD@$STICKS_DB_HOST:$STICKS_DB_PORT/$STICKS_DB_NAME}"
+: "${STICKS_DATABASE_URL:=postgresql://$STICKS_DB_USER@$STICKS_DB_HOST:$STICKS_DB_PORT/$STICKS_DB_NAME}"
 : "${API_HOST:=0.0.0.0}" "${API_PORT:=3100}"
 # One engine for every tenant on the server: credits, memory and Pulsar calls go to each tenant's own docker
 # (sticks-server pulsar-link.ts), on that docker's web port.
