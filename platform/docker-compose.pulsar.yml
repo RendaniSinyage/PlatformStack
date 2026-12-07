@@ -104,7 +104,9 @@ services:
       PULSAR_OCR_URL: ${PULSAR_OCR_URL:-http://rokct-ocr:8866}
       # Where the shared engine calls this docker back (core engine_registration.advertised_url).
       STICKS_PULSAR_ADVERTISE: http://tenant:8001
-    volumes: [tenant-data:/srv/pulsar, sticks-engine-data:/sticks-engine:ro]
+    # No engine volume in a tenant docker: it gets its own caller key as /run/secrets/engine_secret (the server agent
+    # mints it in production; locally: docker exec the engine and POST /internal/callers, then add the secret).
+    volumes: [tenant-data:/srv/pulsar]
     ports: ["${PULSAR_TENANT_PORT:-8101}:8000"]
     depends_on:
       postgres: {condition: service_healthy}
