@@ -36,5 +36,8 @@ unset PGPASSWORD
 : "${MEETING_SIGNING_KEY:=$(cat "$sec/meeting_key")}"
 export STICKS_DATABASE_URL API_HOST API_PORT STICKS_ENGINE_URL STICKS_SECRETS_DIR STICKS_ENGINE_SECRET_FILE \
   BETTER_AUTH_SECRET SANDBOX_SUPERVISOR_TOKEN SCREEN_PROXY_SECRET RAKAZO_UPDATER_TOKEN MEETING_SIGNING_KEY
-[ -f "${STICKS_ENGINE:-/nonexistent}" ] || { echo "no Sticks engine in this image ($STICKS_ENGINE)" >&2; exit 1; }
+[ -f "${STICKS_ENGINE:-/nonexistent}" ] || {
+  echo "no Sticks engine in this image ($STICKS_ENGINE)" >&2
+  exit 1
+}
 exec node "$STICKS_ENGINE"
