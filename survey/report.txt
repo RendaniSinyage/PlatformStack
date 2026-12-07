@@ -1,0 +1,95 @@
+creds_source=production.env host_set=y user_set=y pass_set=y
+Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
+
+### SWAP_CREATE
+created
+NAME      TYPE SIZE USED PRIO
+/swapfile file   4G   0B   -2
+/swapfile none swap sw 0 0
+Swap:          4.0Gi          0B       4.0Gi
+
+### EXIM_VERSION
+Exim version 4.98.1 #2 built 28-Mar-2025 11:18:19
+exim4 4.98.1-1ubuntu2
+exim4-base 4.98.1-1ubuntu2
+exim4-config 4.98.1-1ubuntu2
+exim4-daemon-heavy 4.98.1-1ubuntu2
+
+### EXIM_FILES
+/etc/exim4:
+total 116
+drwxr-xr-x   4 root        root         4096 Oct  9 09:21 .
+drwxr-xr-x 119 root        root         4096 Nov  5 10:31 ..
+drwxr-xr-x   9 root        root         4096 May  5  2026 conf.d
+drwxr-xr-x   4 Debian-exim Debian-exim  4096 May  5  2026 dkim
+-rw-r--r--   1 root        root           96 May 14  2026 dkim_keys
+-rw-r--r--   1 root        root        81420 Mar 28  2025 exim4.conf.template
+-rw-r-----   1 root        Debian-exim   122 May 13  2026 passwd
+-rw-r-----   1 root        Debian-exim   204 Mar 28  2025 passwd.client
+-rw-r--r--   1 root        root         1220 Oct  9 09:21 update-exim4.conf.conf
+-rw-r--r--   1 root        root           68 May 13  2026 virtual_aliases
+
+/etc/exim4/conf.d:
+total 36
+drwxr-xr-x 9 root root 4096 May  5  2026 .
+drwxr-xr-x 4 root root 4096 Oct  9 09:21 ..
+drwxr-xr-x 2 root root 4096 May 13  2026 acl
+drwxr-xr-x 2 root root 4096 May 13  2026 auth
+drwxr-xr-x 2 root root 4096 May 13  2026 main
+drwxr-xr-x 2 root root 4096 May  5  2026 retry
+drwxr-xr-x 2 root root 4096 May  5  2026 rewrite
+drwxr-xr-x 2 root root 4096 Oct  9 09:47 router
+drwxr-xr-x 2 root root 4096 May 15  2026 transport
+
+### EXIM_UPDATE_CONF
+dc_eximconfig_configtype='internet'
+dc_other_hostnames='vps-7d6b985a:mail.juvo.app:mail.rokct.ai:juvo.app:rokct.ai:supacharge.school'
+dc_local_interfaces='0.0.0.0 ; ::0'
+dc_readhost=''
+dc_relay_domains=''
+dc_minimaldns='false'
+dc_relay_nets=''
+dc_smarthost=''
+CFILEMODE='644'
+dc_use_split_config='true'
+dc_hide_mailname=''
+dc_mailname_in_oh='true'
+dc_localdelivery='mail_spool'
+
+### EXIM_CUSTOM
+/etc/exim4/conf.d/main/00_local_macros:1:DKIM_SELECTOR = dkim
+/etc/exim4/conf.d/main/00_local_macros:2:DKIM_DOMAIN = ${lookup{$sender_address_domain}lsearch{/etc/exim4/dkim_keys}{$sender_address_domain}{}}
+/etc/exim4/conf.d/main/00_local_macros:3:DKIM_PRIVATE_KEY = ${lookup{$sender_address_domain}lsearch{/etc/exim4/dkim_keys}{$value}{}}
+/etc/exim4/conf.d/main/00_localmacros:4:MAIN_TLS_ENABLE = yes
+/etc/exim4/conf.d/main/00_localmacros:5:MAIN_TLS_CERTIFICATE = /etc/letsencrypt/live/mail.juvo.app/fullchain.pem
+/etc/exim4/conf.d/main/00_localmacros:6:MAIN_TLS_PRIVATEKEY = /etc/letsencrypt/live/mail.juvo.app/privkey.pem
+/etc/exim4/conf.d/main/00_localmacros:7:MAIN_TLS_ADVERTISE_HOSTS = *
+/etc/exim4/conf.d/auth/10_server_auth:7:  server_advertise_condition = ${if eq{$tls_in_cipher}{}{}{*}}
+/etc/exim4/conf.d/auth/10_server_auth:15:  server_advertise_condition = ${if eq{$tls_in_cipher}{}{}{*}}
+/etc/exim4/conf.d/auth/30_exim4-config_examples:255:.ifndef AUTH_CLIENT_ALLOW_NOTLS_PASSWORDS
+/etc/exim4/conf.d/auth/30_exim4-config_examples:256:  client_send = "<; ${if !eq{$tls_out_cipher}{}\
+/etc/exim4/conf.d/auth/30_exim4-config_examples:268:.ifndef AUTH_CLIENT_ALLOW_NOTLS_PASSWORDS
+/etc/exim4/conf.d/auth/30_exim4-config_examples:272:                          {!eq{$tls_out_cipher}{}}\
+
+### EXIM_DOMAINS_FILES
+total 16
+drwxr-xr-x 4 Debian-exim Debian-exim 4096 May  5  2026 .
+drwxr-xr-x 4 root        root        4096 Oct  9 09:21 ..
+drwxr-xr-x 2 Debian-exim Debian-exim 4096 May  5  2026 juvo.app
+drwxr-xr-x 2 root        root        4096 May  5  2026 rokct.ai
+-rw-r--r-- 1 root root 9 May  5  2026 /etc/mailname
+juvo.app
+
+### DKIM_KEYS
+/etc/exim4/dkim/rokct.ai/mail.private
+/etc/exim4/dkim/juvo.app/mail.private
+
+### EXIM_QUEUE
+5
+
+### EXIM_LOG_RECENT
+2026-12-07 14:01:49 1xa9X6-0000000GIqe-2rq8 Message is frozen
+2026-12-07 14:01:49 1xZajt-0000000AgTG-1L3w == no-reply@za-1.mimecastreport.com routing defer (-52): retry time not reached
+2026-12-07 14:01:49 1xaWTh-00000002PM6-1uER Message is frozen
+2026-12-07 14:01:49 1xaWwf-00000002U1V-2KJE Message is frozen
+2026-12-07 14:01:49 End queue run: pid=682720
