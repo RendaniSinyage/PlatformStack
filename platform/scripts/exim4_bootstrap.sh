@@ -406,7 +406,8 @@ if exim -bV 2>/dev/null | grep -qw SRS; then
   chmod 640 /etc/exim4/srs_secret
   # shellcheck disable=SC2016 # Exim expansion, expanded by Exim not bash
   SRS_SECRET_EXPR='${readfile{/etc/exim4/srs_secret}{}}'
-  SRS_RETURN_PATH="  return_path = \${if def:return_path {\${srs_encode {${SRS_SECRET_EXPR}} {\$return_path} {\$original_domain}}}fail}"
+  # return_path is a transport option; on a redirect router the SRS sender goes in errors_to (Exim spec, SRS).
+  SRS_RETURN_PATH="  errors_to = \${if def:return_path {\${srs_encode {${SRS_SECRET_EXPR}} {\$return_path} {\$original_domain}}}}"
   cat >"${SRS_BOUNCE_ROUTER}" <<EOF
 srs_bounce:
   driver = redirect
@@ -508,7 +509,10 @@ if ! echo "${PUBLIC_IP}" | grep -qE '^[0-9]{1,3}(\.[0-9]{1,3}){3}$'; then
   echo -e "${YELLOW}  Could not determine a valid public IP (got '${PUBLIC_IP}')${NC}"
   PUBLIC_IP=""
 fi
-PTR_RECORD=$(dig +short -x "${PUBLIC_IP}" 2>/dev/null | sed 's/\.$//' | tr -d '\n')
+PTR_RECORD=""
+if [ -n "${PUBLIC_IP}" ]; then
+  PTR_RECORD=$(dig +short -x "${PUBLIC_IP}" 2>/dev/null | sed 's/\.$//' | tr -d '\n' || true)
+fi
 
 if [ "${PTR_RECORD}" = "${PRIMARY_HOSTNAME}" ]; then
   echo -e "${GREEN}✓ PTR: ${PTR_RECORD}${NC}"
