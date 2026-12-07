@@ -806,6 +806,11 @@ jobs:
           (cd "$SITE_ENV_DIR" && tar -cz -- *.env) | RUN \
             "umask 077 && mkdir -p /home/frappe/PlatformStack/platform/sites && tar -xz -C /home/frappe/PlatformStack/platform/sites"
           rm -rf "$SITE_ENV_DIR"
+          # Auth.js AUTH_SECRET per site: made once on the server (sites/.auth_secret_<name>, kept across deploys so
+          # sessions survive) and appended to sites/<name>.env, which the step above rewrites each deploy. Never printed.
+          RUN "cd /home/frappe/PlatformStack/platform/sites && umask 077 && for f in *.env; do n=\${f%.env}; \
+            [ -s .auth_secret_\$n ] || openssl rand -base64 32 > .auth_secret_\$n; \
+            grep -q '^AUTH_SECRET=' \$f || echo AUTH_SECRET=\$(cat .auth_secret_\$n) >> \$f; done"
           echo "✅ Sites runner files copied ($(grep -vc '^#' platform/sites/routes/routes.list || true) domain(s))"
           # Private GHCR images (gravity): log the VPS in with MONOREPO_PAT over stdin, never printed.
           printf '%s' "$GRAVITY_PAT" | RUN "docker login ghcr.io -u '$GITHUB_ACTOR' --password-stdin >/dev/null"
