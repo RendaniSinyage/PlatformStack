@@ -1,0 +1,20 @@
+name: OCR image debug
+on:
+  push:
+    branches: [ vps-survey ]
+    paths: [ '.github/workflows/ocr-debug.yml' ]
+permissions:
+  contents: write
+jobs:
+  ocr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: |
+          git clone -q --depth 1 https://github.com/RokctAI/core core
+          mkdir -p survey
+          docker build --progress=plain -f core/pulsar/services/ocr/Dockerfile core/pulsar > survey/ocr.log 2>&1 || true
+          grep -vE "it/s\]|^#[0-9]+ [0-9.]+ +[0-9]+%" survey/ocr.log | tail -80 > survey/ocr-tail.log
+          rm -rf core
+          git config user.name ocr-debug; git config user.email actions@github.com
+          git add survey/ocr-tail.log && git commit -qm "OCR debug log" && git push -q origin HEAD:vps-survey
