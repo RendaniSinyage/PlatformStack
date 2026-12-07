@@ -27,6 +27,7 @@ services:
       - NODE_ENV=production
       - PORT=3000
       - HOSTNAME=0.0.0.0
+      - AUTH_TRUST_HOST=true
     networks:
       rokct_tenants:
         aliases:
@@ -60,6 +61,7 @@ services:
       - NODE_ENV=production
       - PORT=3000
       - HOSTNAME=0.0.0.0
+      - AUTH_TRUST_HOST=true
     networks:
       rokct_tenants:
         aliases:
@@ -93,6 +95,7 @@ services:
       - NODE_ENV=production
       - PORT=3000
       - HOSTNAME=0.0.0.0
+      - AUTH_TRUST_HOST=true
     networks:
       rokct_tenants:
         aliases:
@@ -126,6 +129,7 @@ services:
       - NODE_ENV=production
       - PORT=3000
       - HOSTNAME=0.0.0.0
+      - AUTH_TRUST_HOST=true
     networks:
       rokct_tenants:
         aliases:
@@ -159,6 +163,7 @@ services:
       - NODE_ENV=production
       - PORT=3000
       - HOSTNAME=0.0.0.0
+      - AUTH_TRUST_HOST=true
     networks:
       rokct_tenants:
         aliases:
@@ -192,6 +197,7 @@ services:
       - NODE_ENV=production
       - PORT=3000
       - HOSTNAME=0.0.0.0
+      - AUTH_TRUST_HOST=true
     networks:
       rokct_tenants:
         aliases:
