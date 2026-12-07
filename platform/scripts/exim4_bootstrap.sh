@@ -360,12 +360,41 @@ DOMAIN_LIST=$(echo "${MAIL_DOMAINS}" | tr ' ' ':')
 # recipient verification at RCPT must see this router, or catch-all addresses
 # are rejected as "Unrouteable address".
 rm -f /etc/exim4/conf.d/router/850_exim4-config_catch_all_forward
+# SRS (Sender Rewriting Scheme): forwarded mail keeps its outside sender (e.g. google.com),
+# so Gmail sees our IP sending "as" that domain, SPF fails and the forward is marked as spam.
+# With SRS the envelope sender of a forward is rewritten to one of our domains, and bounces to
+# it are decoded back (srs_bounce). The secret is kept in /etc/exim4 (a volume), so old
+# addresses keep decoding after upgrades. Only where this Exim has native SRS built in.
+SRS_RETURN_PATH=""
+SRS_BOUNCE_ROUTER=/etc/exim4/conf.d/router/140_exim4-config_srs_bounce
+if exim -bV 2>/dev/null | grep -qw SRS; then
+  if [ ! -s /etc/exim4/srs_secret ]; then
+    openssl rand -hex 24 >/etc/exim4/srs_secret
+  fi
+  chown root:"${EXIM_USER}" /etc/exim4/srs_secret
+  chmod 640 /etc/exim4/srs_secret
+  SRS_SECRET_EXPR='${readfile{/etc/exim4/srs_secret}{}}'
+  SRS_RETURN_PATH="  return_path = \${if def:return_path {\${srs_encode {${SRS_SECRET_EXPR}} {\$return_path} {\$original_domain}}}fail}"
+  cat >"${SRS_BOUNCE_ROUTER}" <<EOF
+srs_bounce:
+  driver = redirect
+  senders = :
+  domains = +local_domains
+  condition = \${if inbound_srs {\$local_part} {${SRS_SECRET_EXPR}}}
+  data = \$srs_recipient
+EOF
+else
+  echo "exim has no native SRS: forwards keep the original sender"
+  [ -f "${SRS_BOUNCE_ROUTER}" ] && mv -f "${SRS_BOUNCE_ROUTER}" /tmp/
+fi
+
 cat >/etc/exim4/conf.d/router/150_exim4-config_catch_all_forward <<EOF
 catch_all_forward:
   driver = redirect
   domains = ${DOMAIN_LIST}
   condition = \${if !exists{/var/mail/\${local_part}}}
   data = ${FORWARD_TO}
+${SRS_RETURN_PATH}
 EOF
 
 done_ok
@@ -382,6 +411,7 @@ postmaster_alias:
   local_parts = postmaster
   domains = +local_domains
   data = ${FORWARD_TO}
+${SRS_RETURN_PATH}
   file_transport = address_file
 
 abuse_alias:
@@ -389,6 +419,7 @@ abuse_alias:
   local_parts = abuse
   domains = +local_domains
   data = ${FORWARD_TO}
+${SRS_RETURN_PATH}
 EOF
 
 done_ok
