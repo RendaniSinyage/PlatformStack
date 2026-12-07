@@ -1,5 +1,3 @@
-S="sudo -n"
-echo "### LOG RANGE"; $S ls -la /var/log/exim4/; $S head -1 /var/log/exim4/mainlog | cut -c1-20
-echo "### FETOLA MAIN"; $S zgrep -h -i "fetola" /var/log/exim4/mainlog* 2>/dev/null | cut -c1-260 | tail -40
-echo "### FETOLA REJECT"; $S zgrep -h -i "fetola" /var/log/exim4/rejectlog* 2>/dev/null | grep -v "^ " | cut -c1-260 | tail -20
-echo "### FAIL2BAN"; $S fail2ban-client status 2>&1 | tail -2; $S zgrep -h -i "ban" /var/log/fail2ban.log* 2>/dev/null | grep -v sshd | tail -5
+for id in 1xXwr6-0000000BqpZ-2bJQ 1xXxll-0000000C01Z-1rGV 1xXxln-0000000C01x-3u6s; do echo "### $id"; sudo -n zgrep -h "$id" /var/log/exim4/mainlog* | cut -c1-300; done
+echo "### GMAIL REJECTS 10d"; sudo -n zgrep -h "gmail-smtp-in.*\(550\|421\|5\.7\)" /var/log/exim4/mainlog* | wc -l; sudo -n zgrep -h "gmail-smtp-in.*\(550\|421\|5\.7\)" /var/log/exim4/mainlog* | grep -oE "(550|421)[- ][0-9.]+ [^.]{0,90}" | sort | uniq -c | sort -rn | head
+echo "### DELIVERED to gmail 10d"; sudo -n zgrep -h "=> sinyage@gmail.com" /var/log/exim4/mainlog* | wc -l
