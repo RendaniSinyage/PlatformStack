@@ -853,7 +853,9 @@ jobs:
             (test -s sticks-engine.env || printf 'STICKS_DB_PASSWORD=%s\\n' \$(openssl rand -hex 24) > sticks-engine.env) &&
             chmod 600 sticks-engine.env &&
             docker compose -f docker-compose.sticks-engine.yml --env-file sticks-engine.env pull &&
-            docker compose -f docker-compose.sticks-engine.yml --env-file sticks-engine.env up -d
+            docker compose -f docker-compose.sticks-engine.yml --env-file sticks-engine.env up -d &&
+            echo 'Restarting rokct-ingress so it reads the shipped ingress script and the new container addresses' &&
+            docker compose restart ingress
           "
           # Next.js sites (compose profile "sites"): after the hub is up, one build at a time; a failure is a warning.
           RUN "
