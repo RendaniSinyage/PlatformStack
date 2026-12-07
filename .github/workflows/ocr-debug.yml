@@ -10,8 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - run: |
-          git clone -q --depth 1 https://github.com/RokctAI/core core
+      - env:
+          PAT: ${{ secrets.MONOREPO_PAT }}
+        run: |
+          git clone -q --depth 1 "https://x-access-token:${PAT}@github.com/RokctAI/core" core
           mkdir -p survey
           docker build --progress=plain -f core/pulsar/services/ocr/Dockerfile core/pulsar > survey/ocr.log 2>&1 || true
           grep -vE "it/s\]|^#[0-9]+ [0-9.]+ +[0-9]+%" survey/ocr.log | tail -80 > survey/ocr-tail.log
