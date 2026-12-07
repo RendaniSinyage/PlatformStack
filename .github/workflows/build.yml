@@ -716,8 +716,16 @@ jobs:
             echo "🆕 Master VPS host key saved (first deploy to this host); later deploys check it."
           fi
           SSH="${SSH/StrictHostKeyChecking=no/StrictHostKeyChecking=yes -o UserKnownHostsFile=$KH}"
+          # Every remote command runs as root: directly when SSH_USER is root, else through sudo -n (the deploy
+          # writes /etc, /home/frappe and runs systemctl). printf %q quotes the command once for the remote shell;
+          # stdin is passed through.
+          RUN() {
+            if [ "$SSH_USER" = root ]; then $SSH "$SSH_USER@$SSH_HOST" "$1"
+            else $SSH "$SSH_USER@$SSH_HOST" "sudo -n bash -c $(printf %q "$1")"; fi
+          }
 
           echo "🚀 Deploying latest Control Plane container to Master VPS..."
+          RUN "mkdir -p /home/frappe/PlatformStack/platform/sites/static"
           # rokct_tenants is declared external in docker-compose.yml and every
           # tenant compose project, so it must exist before any `up` (idempotent).
           # Hub mail (hub-mail's login and the hub's IGNITION_SMTP_*, PlatformStack#389): copy the SMTP_*
@@ -730,7 +738,7 @@ jobs:
           # TENANT_DOMAIN: moving the platform to another domain is one change in production.env.
           HUB_ENV_KEYS='^(SMTP_(SERVER|PORT|USERNAME|PASSWORD)|DB_ROOT_PASSWORD|ADMIN_PASSWORD|EMAIL_ENCRYPTION_KEY|PLATFORM_DOMAIN|TENANT_DOMAIN)='
           if [ -f "$ENV_FILE" ] && grep -qE "$HUB_ENV_KEYS" "$ENV_FILE"; then
-            { grep -E "$HUB_ENV_KEYS" "$ENV_FILE"; [ -n "${GRAVITY_PAT:-}" ] && printf 'MONOREPO_PAT=%s\n' "$GRAVITY_PAT"; true; } | sed 's/\r$//; s/^DB_ROOT_PASSWORD=/DB_PASSWORD=/; s/^PLATFORM_DOMAIN=/SITE_NAME=/' | $SSH "$SSH_USER@$SSH_HOST" \
+            { grep -E "$HUB_ENV_KEYS" "$ENV_FILE"; [ -n "${GRAVITY_PAT:-}" ] && printf 'MONOREPO_PAT=%s\n' "$GRAVITY_PAT"; true; } | sed 's/\r$//; s/^DB_ROOT_PASSWORD=/DB_PASSWORD=/; s/^PLATFORM_DOMAIN=/SITE_NAME=/' | RUN \
               "python3 -c 'import sys,os
           p=\"/home/frappe/PlatformStack/platform/.env\"
           new=dict(l.rstrip(\"\\n\").split(\"=\",1) for l in sys.stdin if \"=\" in l)
@@ -755,7 +763,7 @@ jobs:
             grep -E "$SITE_CONF_KEYS" "$ENV_FILE" | grep -v '_SANDBOX_' | sed 's/\r$//; s/^PAYFAST_PASSPHRASE=/PAYFAST_PASS_PHRASE=/' \
               | sed -E "s/^([A-Z_]+)=\"(.*)\"$/\\1=\\2/; s/^([A-Z_]+)='(.*)'$/\\1=\\2/" \
               | awk -F= '{ k=$1; v=substr($0, length(k)+2); if (index(v, "\047")) { print "::warning title=Hub site-config::" k " contains a single quote and was skipped" > "/dev/stderr"; next } print "PULSAR_CONF_" k "=\047" v "\047" }' \
-              | $SSH "$SSH_USER@$SSH_HOST" "umask 077; cat > /home/frappe/PlatformStack/platform/site-conf.env.tmp && mv /home/frappe/PlatformStack/platform/site-conf.env.tmp /home/frappe/PlatformStack/platform/site-conf.env"
+              | RUN "umask 077; cat > /home/frappe/PlatformStack/platform/site-conf.env.tmp && mv /home/frappe/PlatformStack/platform/site-conf.env.tmp /home/frappe/PlatformStack/platform/site-conf.env"
             echo "✅ Hub site-config keys (gateways, OVH) copied (values not shown)"
           fi
           # Static sites (sites.json "static": true): built here on the GitHub runner, never on the VPS
@@ -774,7 +782,7 @@ jobs:
               NEXT_PUBLIC_SITE_URL="$S_URL" bash scripts/static-build.sh >/dev/null
               tar -C out -czf "$GITHUB_WORKSPACE/static-out/$S_NAME.tgz" .
             ); then
-              $SSH "$SSH_USER@$SSH_HOST" "set -e; s=/home/frappe/PlatformStack/platform/sites/static; mkdir -p \$s/.new-$S_NAME && tar -xz -C \$s/.new-$S_NAME && rm -rf \$s/.old-$S_NAME && if [ -d \$s/$S_NAME ]; then mv \$s/$S_NAME \$s/.old-$S_NAME; fi && mv \$s/.new-$S_NAME \$s/$S_NAME" < "$GITHUB_WORKSPACE/static-out/$S_NAME.tgz"
+              RUN "set -e; s=/home/frappe/PlatformStack/platform/sites/static; mkdir -p \$s/.new-$S_NAME && tar -xz -C \$s/.new-$S_NAME && rm -rf \$s/.old-$S_NAME && if [ -d \$s/$S_NAME ]; then mv \$s/$S_NAME \$s/.old-$S_NAME; fi && mv \$s/.new-$S_NAME \$s/$S_NAME" < "$GITHUB_WORKSPACE/static-out/$S_NAME.tgz"
               echo "✅ Static site $S_NAME shipped"
             else
               echo "::warning title=Static site::$S_NAME failed to build; the live copy is unchanged."
@@ -782,12 +790,12 @@ jobs:
           done
           # Next.js sites (platform/sites, PlatformStack sites runner): ship the generated compose, the route list
           # and the ingress scripts that read it, so a site added in sites.json goes live on this deploy.
-          tar -C platform -cz docker-compose.yml docker-compose.sites.yml sites/sites.json sites/routes \
-            pulsar/ingress juvo-shell | $SSH "$SSH_USER@$SSH_HOST" \
+          tar -C platform -cz docker-compose.yml docker-compose.sites.yml docker-compose.sticks-engine.yml sites/sites.json sites/routes \
+            pulsar/ingress juvo-shell mail scripts | RUN \
             "mkdir -p /home/frappe/PlatformStack/platform && tar -xz -C /home/frappe/PlatformStack/platform"
           # Token for private site repos (optional): Occultation SITES_GIT_TOKEN, over stdin, never printed.
           SITES_TOKEN=$( [ -f "$ENV_FILE" ] && grep -E '^SITES_GIT_TOKEN=' "$ENV_FILE" | head -1 | cut -d= -f2- || true )
-          printf '%s' "$SITES_TOKEN" | $SSH "$SSH_USER@$SSH_HOST" \
+          printf '%s' "$SITES_TOKEN" | RUN \
             "umask 077 && cat > /home/frappe/PlatformStack/platform/sites/.git_token"
           unset SITES_TOKEN
           # Per-site env (Ray, 2026-11-27): Occultation keeps one website block with ${APP_*} placeholders;
@@ -795,11 +803,11 @@ jobs:
           # sites/<name>.env, used at build time (NEXT_PUBLIC_*) and at run time. Values never printed.
           SITE_ENV_DIR=$(mktemp -d)
           if [ -f "$ENV_FILE" ]; then python3 platform/scripts/site_env.py "$ENV_FILE" "$SITE_ENV_DIR"; else python3 platform/scripts/site_env.py /dev/null "$SITE_ENV_DIR"; fi
-          (cd "$SITE_ENV_DIR" && tar -cz -- *.env) | $SSH "$SSH_USER@$SSH_HOST" \
+          (cd "$SITE_ENV_DIR" && tar -cz -- *.env) | RUN \
             "umask 077 && mkdir -p /home/frappe/PlatformStack/platform/sites && tar -xz -C /home/frappe/PlatformStack/platform/sites"
           rm -rf "$SITE_ENV_DIR"
           echo "✅ Sites runner files copied ($(grep -vc '^#' platform/sites/routes/routes.list || true) domain(s))"
-          $SSH "$SSH_USER@$SSH_HOST" "
+          RUN "
             cd /home/frappe/PlatformStack/platform &&
             mkdir -p /etc/nginx/conf.d /etc/letsencrypt /var/www/acme /etc/rokct &&
             printf '%s\\n' '# managed by PlatformStack deploy-master; rokct-ingress owns 80/443' \
@@ -815,6 +823,20 @@ jobs:
               (systemctl disable --now exim4 postfix 2>/dev/null || true)
             fi &&
             docker compose rm -sf hub-mail >/dev/null 2>&1; true &&
+            if systemctl list-unit-files caddy.service nginx.service apache2.service 2>/dev/null | grep -qE '^(caddy|nginx|apache2)'; then
+              echo 'Host web server found: stopping it, rokct-ingress owns ports 80 and 443' &&
+              (systemctl disable --now caddy nginx apache2 2>/dev/null || true)
+            fi &&
+            webheld=\$(ss -Hltnp 'sport = :80 or sport = :443' 2>/dev/null | grep -v docker-proxy || true) &&
+            if [ -n \"\$webheld\" ]; then
+              echo '::error title=Web ports busy::Host ports 80/443 are held by another process; rokct-ingress cannot start:' &&
+              echo \"\$webheld\" && exit 1
+            fi &&
+            # First hub-mail start on a host that ran its own Exim: carry over the DKIM keys already published in
+            # DNS and the SMTP login, so the hub does not mint new keys. Only when the volume has none yet.
+            docker compose build hub-mail &&
+            docker compose run --rm --no-deps -v /etc/exim4:/host-exim4:ro --entrypoint sh hub-mail -c \
+              'if [ ! -e /etc/exim4/dkim ] && [ -d /host-exim4/dkim ]; then cp -a /host-exim4/dkim /etc/exim4/dkim; [ -f /host-exim4/passwd ] && cp -a /host-exim4/passwd /etc/exim4/passwd; echo DKIM keys carried over from the host Exim; fi' &&
             held=\$(ss -Hltnp 'sport = :25 or sport = :587' 2>/dev/null) &&
             if [ -n \"\$held\" ]; then
               echo '::error title=Mail ports busy::Host ports 25/587 are held by another process; hub-mail cannot start:' &&
@@ -825,10 +847,14 @@ jobs:
             DBPW=\$(docker compose config --format json | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"services\"][\"db\"][\"environment\"][\"POSTGRES_PASSWORD\"])') &&
             printf '%s\\n' \"ALTER USER postgres PASSWORD :'pw';\" | docker compose exec -T db psql -q -U postgres -v pw=\"\$DBPW\" >/dev/null &&
             echo 'Postgres password matches DB_PASSWORD (an existing volume keeps its old one otherwise)' &&
-            docker compose up -d
+            docker compose up -d &&
+            (test -s sticks-engine.env || printf 'STICKS_DB_PASSWORD=%s\\n' \$(openssl rand -hex 24) > sticks-engine.env) &&
+            chmod 600 sticks-engine.env &&
+            docker compose -f docker-compose.sticks-engine.yml --env-file sticks-engine.env pull &&
+            docker compose -f docker-compose.sticks-engine.yml --env-file sticks-engine.env up -d
           "
           # Next.js sites (compose profile "sites"): after the hub is up, one build at a time; a failure is a warning.
-          $SSH "$SSH_USER@$SSH_HOST" "
+          RUN "
             cd /home/frappe/PlatformStack/platform &&
             COMPOSE_PARALLEL_LIMIT=1 docker compose --profile sites up -d --build
           " || echo "::warning title=Sites runner::A Next.js site failed to build or start; the hub deploy is unaffected. See the deploy log."
