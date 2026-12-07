@@ -52,8 +52,13 @@ services:
       - REDIS_SOCKETIO=redis://redis:6379/2
       - ROK_API_URL=https://platform.usesticks.com/rok/v1/chat/completions
       - PULSAR_OCR_URL=${PULSAR_OCR_URL:-http://rokct-ocr:8866}
+      # The server's shared Sticks engine (docker-compose.sticks-engine.yml) calls this docker back here; the
+      # entrypoint links to it when its volume is mounted below (STICKS_ENGINE_URL, STICKS_PULSAR_LISTEN).
+      - STICKS_PULSAR_ADVERTISE=http://${SITE_NAME}-app:8001
     volumes:
       - tenant-sites:/home/frappe/frappe-bench/sites
+      # The shared engine's secret, read-only. No tenant docker carries an engine (Ray 2026-12-07).
+      - rokct_sticks_engine:/sticks-engine:ro
     depends_on:
       db:
         condition: service_healthy
@@ -78,6 +83,8 @@ volumes:
   tenant-db-data:
   tenant-redis-data:
   tenant-sites:
+  rokct_sticks_engine:
+    external: true
 
 networks:
   # Created once per host by the hub bring-up (`docker network create

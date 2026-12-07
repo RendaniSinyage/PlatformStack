@@ -1,0 +1,47 @@
+# The shared Sticks engine for one server (Ray 2026-12-07: one engine docker per server; no docker bundles one).
+# Run once on every server that hosts tenant dockers:
+#   docker network create rokct_tenants   (once per host; the hub bring-up does this)
+#   docker compose -f platform/docker-compose.sticks-engine.yml --env-file <env> up -d
+# Tenant dockers (docker-compose.tenant.yml) reach it as http://sticks-engine:3100 on rokct_tenants and mount its
+# volume read-only at /sticks-engine for the engine secret. The engine reaches each tenant's Pulsar at
+# http://<site>-app:8001 (its listener) and :8000 (its web routes). The hub's own stack (docker-compose.pulsar.yml)
+# has its engine already.
+name: sticks-engine
+
+services:
+  postgres:
+    image: ${STICKS_DB_IMAGE:-ghcr.io/rokctai/occultation/rpanel-db:latest}
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${STICKS_DB_PASSWORD:?set STICKS_DB_PASSWORD}
+    volumes: [sticks-engine-db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 5s
+      retries: 30
+
+  sticks-engine:
+    image: ${STICKS_ENGINE_IMAGE:-ghcr.io/rokctai/occultation/sticks-engine:latest}
+    restart: unless-stopped
+    environment:
+      STICKS_DB_HOST: postgres
+      STICKS_DB_PASSWORD: ${STICKS_DB_PASSWORD:?set STICKS_DB_PASSWORD}
+      # The engine's public address; each tenant site's vhost forwards https://<site>/sticks-engine/ here.
+      STICKS_ENGINE_URL: ${STICKS_ENGINE_URL:-http://sticks-engine:3100}
+    volumes: [sticks-engine-data:/data]
+    depends_on:
+      postgres: {condition: service_healthy}
+    networks:
+      default: {}
+      rokct_tenants:
+        aliases: [sticks-engine]
+
+volumes:
+  sticks-engine-db:
+  # A fixed name, so every tenant compose project can mount it read-only (external there).
+  sticks-engine-data:
+    name: rokct_sticks_engine
+
+networks:
+  rokct_tenants:
+    external: true
