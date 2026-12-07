@@ -368,6 +368,18 @@ jobs:
             PULSAR_VERSION=${{ steps.meta.outputs.version }}
             PULSAR_COMMIT=${{ steps.pulsar_src.outputs.core_sha }}
 
+      - name: Build and Push Sticks Engine (shared, one per server)
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: pulsar-stage
+          file: pulsar-stage/Dockerfile
+          target: sticks-engine-docker
+          build-contexts: sticks-engine=sticks-engine-out
+          push: true
+          tags: |
+            ghcr.io/rokctai/occultation/sticks-engine:latest
+            ghcr.io/rokctai/occultation/sticks-engine:${{ steps.meta.outputs.version }}
+
       - name: Build and Push Pulsar OCR
         # The OCR service (core pulsar/services/ocr): one per host, shared by the hub and every tenant.
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6

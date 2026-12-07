@@ -78,6 +78,21 @@ jobs:
           docker run --rm --entrypoint node pulsar-tenant:check --version
           docker run --rm --entrypoint sh pulsar-tenant:check -c 'test -f "$STICKS_ENGINE" && echo "engine present: $STICKS_ENGINE"'
 
+      - name: Build shared Sticks engine docker (no push)
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: pulsar-stage
+          file: pulsar-stage/Dockerfile
+          target: sticks-engine-docker
+          build-contexts: sticks-engine=sticks-engine-out
+          push: false
+          load: true
+          tags: sticks-engine:check
+
+      - name: Engine and its entrypoint are in the shared engine image
+        run: |
+          docker run --rm --entrypoint sh sticks-engine:check -c 'test -f "$STICKS_ENGINE" && command -v psql && command -v sticks-engine-entrypoint && echo "engine present: $STICKS_ENGINE"'
+
       - name: Build Pulsar Hub (no push)
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
