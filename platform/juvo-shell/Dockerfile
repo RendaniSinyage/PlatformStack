@@ -70,4 +70,5 @@ COPY --from=builder --chown=node:node /app/next.config.mjs ./
 
 USER node
 EXPOSE 3000
-CMD ["npm", "run", "start"]
+# Run next directly (no npm wrapper) so docker stop/restart signals reach it and it exits cleanly.
+CMD ["node_modules/.bin/next", "start"]

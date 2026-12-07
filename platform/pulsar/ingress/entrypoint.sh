@@ -32,9 +32,10 @@ mkdir -p "$WEBROOT" /etc/nginx/conf.d
 
 render() {
   live="/etc/letsencrypt/live/$SITE_NAME"
-  # Docker DNS at request time: a recreated app or engine container gets a new IP, and a name resolved once at
+  # Docker DNS at request time (valid=1s: a 30s cache kept sending traffic to a restarted container's old IP
+  # for ~20s after each deploy). A recreated app or engine container gets a new IP, and a name resolved once at
   # start would keep pointing at the old one (502 after each deploy).
-  proxy="    resolver 127.0.0.11 valid=30s;
+  proxy="    resolver 127.0.0.11 valid=1s;
     set \$hub_up $UPSTREAM;
     set \$engine_up $ENGINE_UPSTREAM;
     location /sticks-engine/ {
@@ -97,7 +98,7 @@ render_sites() {
     error_page 404 /404.html;"
       ;;
     *)
-      proxy="    resolver 127.0.0.11 valid=30s;
+      proxy="    resolver 127.0.0.11 valid=1s;
     set \$site_up $up;
     location / {
         proxy_pass \$site_up;

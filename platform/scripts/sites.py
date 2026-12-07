@@ -116,6 +116,8 @@ def render_compose(sites):
             "      - NODE_ENV=production",
             "      - PORT=3000",
             "      - HOSTNAME=0.0.0.0",
+            # Auth.js behind rokct-ingress: trust the forwarded Host or every page logs UntrustedHost.
+            "      - AUTH_TRUST_HOST=true",
             "    networks:",
             "      rokct_tenants:",
             "        aliases:",
