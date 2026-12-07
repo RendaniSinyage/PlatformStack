@@ -1,0 +1,71 @@
+creds_source=production.env host_set=y user_set=y pass_set=y
+Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
+### random123@juvo.app
+checking "condition" "${if !exists{/var/mail/${local_part}}}"...
+routed by catch_all_forward router (unseen)
+hubbed_hosts router skipped: domains mismatch
+dnslookup_relay_to_domains router skipped: domains mismatch
+dnslookup router skipped: domains mismatch
+real_local router skipped: prefix mismatch
+ lookup failed
+system_aliases router declined for random123@juvo.app
+userforward router skipped: random123 is not a local user
+procmail router skipped: random123 is not a local user
+maildrop router skipped: random123 is not a local user
+lowuid_aliases router skipped: random123 is not a local user
+local_user router skipped: random123 is not a local user
+mail4root router skipped: local_parts mismatch
+catch_all_forward router skipped: domains mismatch
+hubbed_hosts router skipped: domains mismatch
+dnslookup_relay_to_domains router skipped: domains mismatch
+routed by dnslookup router
+random123@juvo.app is undeliverable: Unrouteable address
+### random123@supacharge.school
+checking "condition" "${if !exists{/var/mail/${local_part}}}"...
+routed by catch_all_forward router (unseen)
+hubbed_hosts router skipped: domains mismatch
+dnslookup_relay_to_domains router skipped: domains mismatch
+dnslookup router skipped: domains mismatch
+real_local router skipped: prefix mismatch
+ lookup failed
+system_aliases router declined for random123@supacharge.school
+userforward router skipped: random123 is not a local user
+procmail router skipped: random123 is not a local user
+maildrop router skipped: random123 is not a local user
+lowuid_aliases router skipped: random123 is not a local user
+local_user router skipped: random123 is not a local user
+mail4root router skipped: local_parts mismatch
+catch_all_forward router skipped: domains mismatch
+hubbed_hosts router skipped: domains mismatch
+dnslookup_relay_to_domains router skipped: domains mismatch
+routed by dnslookup router
+random123@supacharge.school is undeliverable: Unrouteable address
+### random123@usesticks.com
+checking "condition" "${if !exists{/var/mail/${local_part}}}"...
+routed by catch_all_forward router (unseen)
+hubbed_hosts router skipped: domains mismatch
+dnslookup_relay_to_domains router skipped: domains mismatch
+dnslookup router skipped: domains mismatch
+real_local router skipped: prefix mismatch
+ lookup failed
+system_aliases router declined for random123@usesticks.com
+userforward router skipped: random123 is not a local user
+procmail router skipped: random123 is not a local user
+maildrop router skipped: random123 is not a local user
+lowuid_aliases router skipped: random123 is not a local user
+local_user router skipped: random123 is not a local user
+mail4root router skipped: local_parts mismatch
+catch_all_forward router skipped: domains mismatch
+hubbed_hosts router skipped: domains mismatch
+dnslookup_relay_to_domains router skipped: domains mismatch
+routed by dnslookup router
+random123@usesticks.com is undeliverable: Unrouteable address
+### ROUTER
+catch_all_forward:
+  driver = redirect
+  domains = juvo.app : rokct.ai:supacharge.school:usesticks.com:cortexagency.co
+  condition = ${if !exists{/var/mail/${local_part}}}
+  data = sinyage@gmail.com
+  unseen
+  headers_add = "X-Forwarded-To: $local_part@$domain"
+  
