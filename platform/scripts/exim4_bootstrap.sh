@@ -87,6 +87,8 @@ deny
   dnslists = zen.spamhaus.org=127.0.0.2,127.0.0.3,127.0.0.4,127.0.0.9,127.0.0.10,127.0.0.11 : bl.spamcop.net=127.0.0.2
   message = Rejected: $sender_host_address is listed as a spam source at $dnslist_domain
 EOF
+# umask 077 above would leave it root-only; Exim (Debian-exim) must read it when validating the config.
+chmod 644 /etc/exim4/acl_rcpt_local
 
 done_ok
 
