@@ -80,7 +80,7 @@ services:
   # The shared Sticks engine, one per server (Ray 2026-12-07). Internal only: each site's vhost forwards
   # https://<site>/sticks-engine/ to sticks-engine:3100 (server agent engine_upstream).
   sticks-engine:
-    image: ${STICKS_ENGINE_IMAGE:-sticks-engine:local}
+    image: ${STICKS_ENGINE_IMAGE:-ghcr.io/rokctai/occultation/sticks-engine:latest}
     restart: unless-stopped
     environment:
       STICKS_DB_HOST: postgres
