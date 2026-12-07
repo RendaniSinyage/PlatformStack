@@ -20,7 +20,7 @@ done
 : "${STICKS_DB_HOST:=postgres}" "${STICKS_DB_PORT:=5432}" "${STICKS_DB_USER:=postgres}" "${STICKS_DB_NAME:=sticks_shared}"
 : "${STICKS_DB_PASSWORD:?set STICKS_DB_PASSWORD (the platform Postgres password)}"
 # The engine reads the database password from the secrets folder (sticks-server readSecret("db_password")).
-( umask 077 && printf '%s\n' "$STICKS_DB_PASSWORD" >"$sec/db_password" )
+(umask 077 && printf '%s\n' "$STICKS_DB_PASSWORD" >"$sec/db_password")
 export PGPASSWORD="$STICKS_DB_PASSWORD"
 until pg_isready -q -h "$STICKS_DB_HOST" -p "$STICKS_DB_PORT" -U "$STICKS_DB_USER"; do sleep 2; done
 q() { psql -qAt -h "$STICKS_DB_HOST" -p "$STICKS_DB_PORT" -U "$STICKS_DB_USER" -d postgres -c "$1"; }
