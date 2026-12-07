@@ -26,13 +26,11 @@
 # Targets (also pulsar-supacharge, pulsar-tenant-composed, pulsar-drone below): pulsar-hub (PULSAR_ROLE=hub: makes its control site on first start) and pulsar-tenant (PULSAR_ROLE=tenant:
 # a tenant docker; the server agent adds sites to it with create_site engine "pulsar").
 
-# Sticks engine (Rakazo), one per tenant docker (Ray 2026-11-21), and one in the hub for onboarding (Ray 2026-12-04). CI passes the built `engine` target of
-# RokctAI/sticks-server (pinned) as the named context `sticks-engine`; without it this empty stage stands in and the
-# tenant images start Pulsar only.
+# Sticks engine (Rakazo): only the shared engine docker carries it, one per server (Ray 2026-12-07: "All Dockers
+# including tenants will stop bundling them"). CI passes the built `engine` target of RokctAI/sticks-server (pinned)
+# as the named context `sticks-engine`; without it this empty stage stands in.
 FROM busybox:1.37 AS sticks-engine
 RUN mkdir -p /opt/sticks
-
-FROM node:24-bookworm-slim AS node-runtime
 
 FROM python:3.13-slim AS pulsar-base
 # The upgrade test refuses any hub/tenant image without this label (a bench image never has it).
@@ -69,15 +67,7 @@ CMD ["serve"]
 
 FROM pulsar-base AS pulsar-hub
 ENV PULSAR_ROLE=hub
-# The hub runs its own Sticks engine for onboarding Sticks (Ray 2026-12-04: "Onboarding sticks need to be in hub,
-# in hub's engine"), so a new tenant is onboarded while their docker is still building. Started by the entrypoint
-# like a tenant's, only when STICKS_TENANT is set (with STICKS_HUB_ONBOARDING=1 and STICKS_HUB_URL).
-USER root
-COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
-COPY --from=sticks-engine --chown=root:root /opt/sticks /opt/sticks
-USER pulsar
-ENV STICKS_ENGINE=/opt/sticks/build/up/apps/sticks-engine/dist/sticks-engine.mjs API_PORT=3100
-EXPOSE 3100
+# No Sticks engine here: the server's shared engine docker (target sticks-engine-docker) serves the hub too.
 # Headless Chromium prints the PDFs of the print path (pulsar/print_pdf.py, Ray 29 Nov). Hub only.
 USER root
 # hadolint ignore=DL3008
@@ -87,22 +77,20 @@ RUN apt-get update \
 ENV PULSAR_CHROMIUM=/usr/bin/chromium
 USER pulsar
 
-# Tenant dockers carry Pulsar plus the Sticks engine; tenants sharing a docker share its engine. Postgres stays outside.
+# Tenant dockers carry Pulsar only; the server's shared Sticks engine docker serves their Sticks. Postgres stays outside.
 FROM pulsar-base AS pulsar-tenant-base
 USER root
-COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
-COPY --from=sticks-engine --chown=root:root /opt/sticks /opt/sticks
 # no Frappe in any tenant image either (the hub image is checked in pulsar-base; the upgrade test checks again)
 RUN if [ -d /home/frappe/frappe-bench ] || command -v bench >/dev/null 2>&1 || python -c "import frappe" 2>/dev/null; then \
       echo "tenant image carries Frappe/bench: refusing" >&2; exit 1; fi
 USER pulsar
-ENV STICKS_ENGINE=/opt/sticks/build/up/apps/sticks-engine/dist/sticks-engine.mjs API_PORT=3100
-EXPOSE 3100
+# The shared engine calls this docker's Pulsar on the docker network (core engine_socket STICKS_PULSAR_LISTEN).
+EXPOSE 8001
 
 FROM pulsar-tenant-base AS pulsar-tenant
 ENV PULSAR_ROLE=tenant
 
-# Supacharge tenant docker: same engine, product recorded for the hub. (lms has no Pulsar port yet.)
+# Supacharge tenant docker: product recorded for the hub. (lms has no Pulsar port yet.)
 FROM pulsar-tenant-base AS pulsar-supacharge
 ENV PULSAR_ROLE=tenant PULSAR_PRODUCT=supacharge
 
@@ -117,8 +105,7 @@ ENV PULSAR_ROLE=tenant PULSAR_PRODUCT=drone
 
 # The shared Sticks engine docker, one per server (Ray 2026-12-07: "Let platformstack now build sticks docker
 # seperately"). One engine serves every tenant on the server as its own organization; Pulsar dockers point their
-# sites' /sticks-engine/ at it. Postgres stays outside (STICKS_DB_*). Tenant images still carry their own engine until
-# the Pulsar side can reach a remote engine (core engine_socket is a unix socket for one site today).
+# sites' /sticks-engine/ at it. Postgres stays outside (STICKS_DB_*). No other image carries the engine.
 FROM node:24-bookworm-slim AS sticks-engine-docker
 # hadolint ignore=DL3008
 RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client && rm -rf /var/lib/apt/lists/* \

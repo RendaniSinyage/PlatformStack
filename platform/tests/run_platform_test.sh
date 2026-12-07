@@ -3,7 +3,8 @@
 # dropped, against platformstack's built images (custom Postgres, Pulsar hub, Pulsar tenant).
 #   run_platform_test.sh <sticks-server checkout>
 #   PULSAR_DB_IMAGE / PULSAR_HUB_IMAGE / PULSAR_TENANT_IMAGE   the images to test (default the :local builds)
-# Rakazo (the Sticks engine inside the tenant image) is started too and must answer /health on its port.
+# The shared Sticks engine docker (one per server; no hub or tenant image carries an engine) is started too and must
+# answer /health on its port.
 # Now: sticks-server's e2e steps (e2e-steps.test.ts) with STICKS_E2E_PULSAR_SOCKET pointed at the tenant's real
 # engine socket. The repo is public: on failure only container state is printed, never container logs.
 set -euo pipefail
@@ -33,14 +34,13 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# Rakazo's database, made before the tenant starts so the engine finds it on its first boot.
 compose up -d postgres >/dev/null
 for _ in $(seq 1 60); do
   [ "$(docker inspect -f '{{.State.Health.Status}}' "$(compose ps -q postgres)")" = healthy ] && break
   sleep 2
 done
-compose exec -T postgres psql -q -U postgres -c 'CREATE DATABASE sticks' >/dev/null
-compose up -d hub tenant >/dev/null
+# The shared engine makes its own database on the platform Postgres (sticks-engine-entrypoint.sh).
+compose up -d sticks-engine hub tenant >/dev/null
 health() { docker inspect -f '{{.State.Health.Status}}' "$(compose ps -q "$1")"; }
 for _ in $(seq 1 60); do
   [ "$(health tenant)" = healthy ] && [ "$(health hub)" = healthy ] && [ -S "$WORK/run/pulsar.sock" ] && break
@@ -55,39 +55,27 @@ fi
 compose exec -T -u root tenant chmod 0666 /srv/pulsar/run/pulsar.sock
 echo "PASS stack is up (platform postgres, hub, tenant with the engine socket)"
 
-# Rakazo inside the tenant image: migrations ran against the platform Postgres and the engine answers /health.
-rakazo=""
+# The shared Sticks engine docker: migrations ran against the platform Postgres and the engine answers /health.
+engine=""
 for _ in $(seq 1 36); do
-  if compose exec -T tenant python -c 'import sys, urllib.request; sys.exit(0 if urllib.request.urlopen("http://127.0.0.1:3100/health", timeout=5).status == 200 else 1)' >/dev/null 2>&1; then
-    rakazo=1
+  if compose exec -T sticks-engine node -e 'fetch("http://127.0.0.1:3100/health").then(r=>process.exit(r.ok?0:1),()=>process.exit(1))' >/dev/null 2>&1; then
+    engine=1
     break
   fi
   sleep 5
 done
-[ -n "$rakazo" ] || {
-  echo "FAIL Rakazo (Sticks engine) in the tenant image did not answer /health"
-  # The engine log's last lines, cut short (every value in this stack is a random test value).
-  compose exec -T tenant sh -c 'f="${IGNITION_ROOT:-/srv/pulsar}/logs/sticks-engine.log"; echo "engine log: $(wc -l <"$f" 2>/dev/null || echo missing) lines"; awk "/^    at /{if(!seen){print prev2; print prev; seen=1}} {prev2=prev; prev=\$0}" "$f" 2>/dev/null | cut -c1-400; grep -m5 -E "(Error|ERROR|error)" "$f" 2>/dev/null | cut -c1-400' || true
+[ -n "$engine" ] || {
+  echo "FAIL the shared Sticks engine did not answer /health"
+  compose ps --format '{{.Service}} {{.State}} {{.Status}}'
   exit 1
 }
-
-# The hub's own engine (onboarding Sticks, Ray 2026-12-04), set up with no STICKS_* in its environment: the
-# entrypoint's sticks_auto works everything out. It must answer /health like the tenant's.
-hub_engine=""
-for _ in $(seq 1 36); do
-  if compose exec -T hub python -c 'import sys, urllib.request; sys.exit(0 if urllib.request.urlopen("http://127.0.0.1:3100/health", timeout=5).status == 200 else 1)' >/dev/null 2>&1; then
-    hub_engine=1
-    break
+for svc in hub tenant; do
+  if compose exec -T "$svc" sh -c 'test -e /opt/sticks || command -v node' >/dev/null 2>&1; then
+    echo "FAIL the $svc image still carries a Sticks engine"
+    exit 1
   fi
-  sleep 5
 done
-[ -n "$hub_engine" ] || {
-  echo "FAIL the hub's Sticks engine did not answer /health"
-  compose exec -T hub sh -c 'f="${IGNITION_ROOT:-/srv/pulsar}/logs/sticks-engine.log"; echo "engine log: $(wc -l <"$f" 2>/dev/null || echo missing) lines"; grep -m5 -E "(Error|ERROR|error)" "$f" 2>/dev/null | cut -c1-400' || true
-  exit 1
-}
-echo "PASS the hub's Sticks engine answers /health (set up automatically)"
-echo "PASS Rakazo (Sticks engine) runs in the tenant image against the platform Postgres"
+echo "PASS the shared Sticks engine docker answers /health; hub and tenant images carry no engine"
 
 # The tenant enrols with the hub the production way: a one-time token from the hub, in the tenant's site config; the
 # tenant's hub beat (every minute) enrols and then pulls its settings.

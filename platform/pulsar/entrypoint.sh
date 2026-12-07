@@ -21,8 +21,8 @@
 #   PULSAR_CONF_<KEY>  written into PULSAR_SITE's site_config.json as <key> (lowercased) on every start; an empty
 #                      value removes the key (payment gateway and OVH keys from production.env, set by deploy-master)
 #   IGNITION_DB_HOST / IGNITION_DB_PORT / IGNITION_DB_ROOT_USER / IGNITION_DB_ROOT_PASSWORD   the Postgres superuser
-#   STICKS_*           worked out by sticks_auto when the image carries the engine (STICKS_AUTO=0 turns that off);
-#                      any value set here wins. The full list is in sticks-server docs/tasks/task-17-tenant-image.md
+#   STICKS_*           the link to the server's shared Sticks engine, worked out by sticks_link when its volume is
+#                      mounted at /sticks-engine (STICKS_LINK=0 turns that off); any value set here wins
 #   IGNITION_ADMIN_PASSWORD   the Administrator password of a site made here and of the API login
 # serve: waits for Postgres, makes PULSAR_SITE if missing, then serves the site (IGNITION_SITE, else the only one;
 # a tenant docker with no site yet waits until create_site makes one). worker | scheduler run the job processes.
@@ -103,70 +103,24 @@ first_site() {
   return 1
 }
 
-# Sticks engine, set up automatically (Ray 2026-12-04: "configure both automatically"). On any image that carries
-# the engine, serve fills in every STICKS_* setting it can work out and makes the engine's secrets once, kept on the
-# data volume, so neither the hub nor a tenant docker needs a hand edit. Anything already set in the environment
-# wins. STICKS_AUTO=0 turns this off.
-sticks_auto() {
-  [ "${STICKS_AUTO:-1}" = 0 ] && return 0
-  [ -f "${STICKS_ENGINE:-/nonexistent}" ] || return 0
-  site="${1:-}"
-  [ -n "$site" ] || return 0
-  sec="$ROOT/sticks/secrets"
-  mkdir -p "$sec"
-  for name in engine_secret content_key better_auth_secret supervisor_token screen_secret updater_token meeting_key; do
-    [ -s "$sec/$name" ] || python -c 'import secrets; print(secrets.token_urlsafe(32))' >"$sec/$name"
-  done
-  # The engine logs in to the platform Postgres as the Pulsar superuser, in a database of its own per engine
-  # (sticks_<tenant>), so the hub's engine and each tenant docker's never share or migrate the same one.
-  : "${STICKS_TENANT:=${site%%.*}}"
-  STICKS_DB_NAME="sticks_$(printf '%s' "$STICKS_TENANT" | tr -c 'A-Za-z0-9_' '_' | tr 'A-Z' 'a-z' | cut -c1-50)"
-  export STICKS_DB_NAME
-  [ -s "$sec/db_password" ] || printf '%s\n' "${IGNITION_DB_ROOT_PASSWORD:-}" >"$sec/db_password"
-  python - <<'PY'
-import os, psycopg
-c = psycopg.connect(host=os.environ.get("IGNITION_DB_HOST", "127.0.0.1"), port=int(os.environ.get("IGNITION_DB_PORT", "5432")),
-                    user=os.environ.get("IGNITION_DB_ROOT_USER", "postgres"), password=os.environ.get("IGNITION_DB_ROOT_PASSWORD", ""),
-                    dbname="postgres", autocommit=True)
-db = os.environ["STICKS_DB_NAME"]
-if not c.execute("SELECT 1 FROM pg_database WHERE datname = %s", (db,)).fetchone():
-    c.execute('CREATE DATABASE "%s"' % db)
-# Roles are cluster-wide: two engines starting at once on one Postgres race on upstream's first migration
-# (row_level_security creates rakazo_app), and the loser fails with a duplicate role. Make it here first, the same
-# way that migration does, so the migration finds it.
-try:
-    if not c.execute("SELECT 1 FROM pg_roles WHERE rolname = 'rakazo_app'").fetchone():
-        c.execute("CREATE ROLE rakazo_app NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION")
-except (psycopg.errors.DuplicateObject, psycopg.errors.UniqueViolation):
-    pass
-c.close()
-PY
-  : "${STICKS_TENANT:=${site%%.*}}" "${STICKS_TENANT_SITE:=$site}"
-  : "${STICKS_SECRETS_DIR:=$sec}" "${STICKS_ENGINE_SECRET_FILE:=$sec/engine_secret}"
-  : "${STICKS_PULSAR_SOCKET:=$ROOT/run/pulsar.sock}"
-  : "${STICKS_DATABASE_URL:=postgresql://${IGNITION_DB_ROOT_USER:-postgres}@${IGNITION_DB_HOST:-127.0.0.1}:${IGNITION_DB_PORT:-5432}/$STICKS_DB_NAME}"
-  # The hub's engine must be reachable over https (onboarding plugin calls come back to it): ingress fronts it on the
-  # hub's own domain and certificate at /sticks-engine/ (pulsar/ingress/entrypoint.sh), so no extra DNS or cert.
-  # A tenant docker's engine is public the same way (Ray, 2026-12-06, option B): the server agent's vhost for each
-  # tenant site forwards https://<site>/sticks-engine/ to this container's port 3100; a shared docker runs one engine
-  # for all its sites, picked per request by X-Forwarded-Host and the sign-in token.
-  # Upstream binds 127.0.0.1 by default; ingress reaches it over the docker network. Port 3100 is not published.
-  : "${API_HOST:=0.0.0.0}"
-  export API_HOST
-  # The hub's own calls back to its engine need https (onboarding plugin calls); a tenant's stay inside the container.
-  [ "${PULSAR_ROLE:-tenant}" = hub ] && : "${STICKS_ENGINE_URL:=https://$site/sticks-engine}"
-  : "${STICKS_ENGINE_URL:=http://127.0.0.1:${API_PORT:-3100}}"
-  : "${BETTER_AUTH_SECRET:=$(cat "$sec/better_auth_secret")}" "${SANDBOX_SUPERVISOR_TOKEN:=$(cat "$sec/supervisor_token")}"
-  : "${SCREEN_PROXY_SECRET:=$(cat "$sec/screen_secret")}" "${RAKAZO_UPDATER_TOKEN:=$(cat "$sec/updater_token")}"
-  : "${MEETING_SIGNING_KEY:=$(cat "$sec/meeting_key")}"
-  export STICKS_TENANT STICKS_TENANT_SITE STICKS_SECRETS_DIR STICKS_ENGINE_SECRET_FILE STICKS_PULSAR_SOCKET \
-    STICKS_DATABASE_URL STICKS_ENGINE_URL BETTER_AUTH_SECRET SANDBOX_SUPERVISOR_TOKEN SCREEN_PROXY_SECRET \
-    RAKAZO_UPDATER_TOKEN MEETING_SIGNING_KEY
-  # The hub's engine runs the onboarding Sticks (Ray 2026-12-04), answering through the hub itself.
-  if [ "${PULSAR_ROLE:-tenant}" = hub ]; then
-    : "${STICKS_HUB_ONBOARDING:=1}" "${STICKS_HUB_URL:=http://127.0.0.1:${PULSAR_PORT:-8000}}"
-    export STICKS_HUB_ONBOARDING STICKS_HUB_URL
+# The server's shared Sticks engine (Ray 2026-12-07: one engine docker per server; no docker bundles one). When its
+# data volume is mounted read-only at /sticks-engine (its engine secret is there), this docker is linked to it: Pulsar
+# calls it at STICKS_ENGINE_URL and listens for its calls on the docker network (STICKS_PULSAR_LISTEN), and tells it
+# that address (STICKS_PULSAR_ADVERTISE) when a tenant registers. Anything set in the environment wins.
+# STICKS_LINK=0 turns this off.
+sticks_link() {
+  [ "${STICKS_LINK:-1}" = 0 ] && return 0
+  : "${STICKS_ENGINE_SECRET_FILE:=/sticks-engine/secrets/engine_secret}"
+  # The engine makes its secret on its first start: wait for it a little when its volume is mounted.
+  if [ -d /sticks-engine ]; then
+    for _ in $(seq 1 30); do
+      [ -s "$STICKS_ENGINE_SECRET_FILE" ] && break
+      sleep 2
+    done
   fi
+  [ -s "$STICKS_ENGINE_SECRET_FILE" ] || return 0
+  : "${STICKS_ENGINE_URL:=http://sticks-engine:3100}" "${STICKS_PULSAR_LISTEN:=0.0.0.0:8001}"
+  export STICKS_ENGINE_SECRET_FILE STICKS_ENGINE_URL STICKS_PULSAR_LISTEN
 }
 
 cmd="${1:-serve}"
@@ -190,11 +144,8 @@ serve | worker | scheduler)
     IGNITION_API_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
     export IGNITION_API_TOKEN
   fi
-  # Sticks engine: set up automatically (sticks_auto above), then started next to serve when the image carries it.
-  [ "$cmd" = serve ] && sticks_auto "${IGNITION_SITE:-${PULSAR_SITE:-${site:-}}}"
-  if [ "$cmd" = serve ] && [ -n "${STICKS_TENANT:-}" ] && [ -f "${STICKS_ENGINE:-/nonexistent}" ]; then
-    node "$STICKS_ENGINE" >>"$ROOT/logs/sticks-engine.log" 2>&1 &
-  fi
+  # The shared Sticks engine (sticks_link above); worker and scheduler call it too (credits, Stick tokens).
+  sticks_link
   case "$cmd" in
   serve) exec python -m pulsar.ignition --root "$ROOT" serve --engine pulsar --host 0.0.0.0 --port "${PULSAR_PORT:-8000}" "$@" ;;
   *) exec python -m pulsar.ignition --root "$ROOT" "$cmd" --engine pulsar "$@" ;;
