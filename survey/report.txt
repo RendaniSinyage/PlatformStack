@@ -1,18 +1,27 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
+### ingress resolver
+platform-site-hosting-1 Up 8 minutes
+platform-site-supacharge-1 Up 8 minutes
+platform-site-sticks-1 Up 8 minutes
+platform-app-scheduler-1 Up 11 minutes
+platform-app-worker-1 Up 11 minutes
+platform-app-1 Up 11 minutes (healthy)
+rokct-ingress Up 8 minutes
+true
 ### cold-start timing
-usesticks.com restart_cmd=.924856606s up_to_first_ok=60.390352714s first_hit(code ttfb total)=[200 0.093742 0.099965] warm_ttfb=[ 0.072403 0.071758 0.066683]
-npm error command sh -c next start
-npm error A complete log of this run can be found in: /home/node/.npm/_logs/2026-12-07T21_33_44_113Z-debug-0.log
-✓ Ready in 445ms
-platform-site-sticks-1 mem=76.86MiB / 512MiB cpu=0.10%
-cortexagency.co restart_cmd=.933504774s up_to_first_ok=1.893566455s first_hit(code ttfb total)=[200 1.134623 1.149092] warm_ttfb=[ 0.096936 0.094470 0.066534]
-[31m[auth][error][0m UntrustedHost: Host must be trusted. URL was: https://cortexagency.co/api/auth/session. Read more at https://errors.authjs.dev#untrustedhost
-[31m[auth][error][0m UntrustedHost: Host must be trusted. URL was: https://cortexagency.co/api/auth/session. Read more at https://errors.authjs.dev#untrustedhost
-[31m[auth][error][0m UntrustedHost: Host must be trusted. URL was: https://cortexagency.co/api/auth/session. Read more at https://errors.authjs.dev#untrustedhost
-platform-site-hosting-1 mem=82.73MiB / 512MiB cpu=0.08%
-supacharge.school restart_cmd=.954371492s up_to_first_ok=22.108793885s first_hit(code ttfb total)=[307 0.396391 0.401926] warm_ttfb=[ 0.050421 0.049356 0.043947]
-[31m[auth][error][0m UntrustedHost: Host must be trusted. URL was: https://supacharge.school/api/auth/session. Read more at https://errors.authjs.dev#untrustedhost
-[31m[auth][error][0m UntrustedHost: Host must be trusted. URL was: https://supacharge.school/api/auth/session. Read more at https://errors.authjs.dev#untrustedhost
-[31m[auth][error][0m UntrustedHost: Host must be trusted. URL was: https://supacharge.school/api/auth/session. Read more at https://errors.authjs.dev#untrustedhost
-platform-site-supacharge-1 mem=70.9MiB / 512MiB cpu=0.05%
+usesticks.com restart_cmd=.362766294s up_to_first_ok=1.250143737s first_hit(code ttfb total)=[200 0.718796 0.732372] warm_ttfb=[ 0.078844 0.061736 0.060749]
+Error: Failed to find Server Action "33c95fcb". This request might be from an older or newer deployment.
+Error: Failed to find Server Action "c46081d0". This request might be from an older or newer deployment.
+✓ Ready in 354ms
+platform-site-sticks-1 mem=65.18MiB / 512MiB cpu=0.09%
+cortexagency.co restart_cmd=.390227462s up_to_first_ok=1.436877989s first_hit(code ttfb total)=[200 0.914824 0.928228] warm_ttfb=[ 0.106942 0.074285 0.076175]
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+platform-site-hosting-1 mem=64.88MiB / 512MiB cpu=0.00%
+supacharge.school restart_cmd=.386058647s up_to_first_ok=1.350027801s first_hit(code ttfb total)=[307 0.852999 0.856921] warm_ttfb=[ 0.054696 0.048972 0.045250]
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+[31m[auth][error][0m MissingSecret: Please define a `secret`. Read more at https://errors.authjs.dev#missingsecret
+platform-site-supacharge-1 mem=55.46MiB / 512MiB cpu=0.00%
