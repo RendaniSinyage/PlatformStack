@@ -1,4 +1,5 @@
 S="sudo -n"
+echo "### ingress resolver"; $S docker exec rokct-ingress grep -ho "valid=[0-9]*s" /etc/nginx/conf.d/ | sort | uniq -c; $S docker ps --format "{{.Names}} {{.Status}}" | grep -E "ingress|site-sticks|site-hosting|site-supacharge|platform-app"; $S docker exec platform-site-hosting-1 printenv AUTH_TRUST_HOST
 echo "### cold-start timing"
 for pair in site-sticks:usesticks.com site-hosting:cortexagency.co site-supacharge:supacharge.school; do
   c=platform-${pair%%:*}-1; d=${pair#*:}
