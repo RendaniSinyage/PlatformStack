@@ -127,6 +127,22 @@ else
   TLS_CERT_EXISTS=1
 fi
 
+# In the hub-mail container /etc/letsencrypt is mounted read-only, so the group change below cannot
+# run there. Copy the certificate and key into /etc/exim4/tls (a volume) for Exim to read instead.
+# Each start (and so each restart after a renewal) copies them again.
+CERTS_READONLY=0
+if [ "${TLS_CERT_EXISTS}" = "1" ] && [ ! -w "$(dirname "$(readlink -f "${TLS_CERT}")")" ]; then
+  CERTS_READONLY=1
+  mkdir -p /etc/exim4/tls
+  cp -L "${TLS_CERT}" /etc/exim4/tls/fullchain.pem
+  cp -L "${TLS_KEY}" /etc/exim4/tls/privkey.pem
+  chgrp "${EXIM_USER}" /etc/exim4/tls/fullchain.pem /etc/exim4/tls/privkey.pem
+  chmod 644 /etc/exim4/tls/fullchain.pem
+  chmod 640 /etc/exim4/tls/privkey.pem
+  TLS_CERT=/etc/exim4/tls/fullchain.pem
+  TLS_KEY=/etc/exim4/tls/privkey.pem
+fi
+
 # Only advertise STARTTLS when the certificate actually exists; otherwise the
 # handshake fails and AUTH (gated on tls_in_cipher) never becomes available.
 if [ "${TLS_CERT_EXISTS}" = "1" ]; then
@@ -151,7 +167,7 @@ step "Fixing certificate permissions"
 
 # Scope group ownership to the mail host's own certificate only (not every
 # cert on the box), and guard against a fresh VPS where the dirs don't exist yet.
-if [ -d "/etc/letsencrypt/live/${PRIMARY_HOSTNAME}" ]; then
+if [ "${CERTS_READONLY}" = "0" ] && [ -d "/etc/letsencrypt/live/${PRIMARY_HOSTNAME}" ]; then
   chgrp -R "${EXIM_USER}" \
     "/etc/letsencrypt/live/${PRIMARY_HOSTNAME}" \
     "/etc/letsencrypt/archive/${PRIMARY_HOSTNAME}"

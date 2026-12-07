@@ -269,7 +269,9 @@ services:
     volumes:
       - ../..:/workspace
     working_dir: /workspace/Occultation
-    command: bash -c "gravity watch & gravity serve --host 0.0.0.0 --port 8000"
+    # The image's entrypoint is the gravity CLI, so run both commands through bash explicitly.
+    entrypoint: ["bash", "-c"]
+    command: ["gravity watch & gravity serve --host 0.0.0.0 --port 8000"]
 
 volumes:
   pulsar-hub-data:
