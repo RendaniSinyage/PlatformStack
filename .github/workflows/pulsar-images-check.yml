@@ -73,10 +73,9 @@ jobs:
           load: true
           tags: pulsar-tenant:check
 
-      - name: Engine runs in the tenant image
+      - name: No engine in the tenant image (the shared engine docker serves it)
         run: |
-          docker run --rm --entrypoint node pulsar-tenant:check --version
-          docker run --rm --entrypoint sh pulsar-tenant:check -c 'test -f "$STICKS_ENGINE" && echo "engine present: $STICKS_ENGINE"'
+          docker run --rm --entrypoint sh pulsar-tenant:check -c 'test ! -e /opt/sticks && ! command -v node && echo "no engine in the tenant image"'
 
       - name: Build shared Sticks engine docker (no push)
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
@@ -137,4 +136,5 @@ jobs:
           PULSAR_DB_IMAGE: rpanel-db:check
           PULSAR_HUB_IMAGE: pulsar-hub:check
           PULSAR_TENANT_IMAGE: pulsar-tenant:check
+          STICKS_ENGINE_IMAGE: sticks-engine:check
         run: bash docker-context/platform/tests/run_platform_test.sh sticks-tests

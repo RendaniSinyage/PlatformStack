@@ -29,12 +29,15 @@ q() { psql -qAt -h "$STICKS_DB_HOST" -p "$STICKS_DB_PORT" -U "$STICKS_DB_USER" -
 unset PGPASSWORD
 : "${STICKS_DATABASE_URL:=postgresql://$STICKS_DB_USER:$STICKS_DB_PASSWORD@$STICKS_DB_HOST:$STICKS_DB_PORT/$STICKS_DB_NAME}"
 : "${API_HOST:=0.0.0.0}" "${API_PORT:=3100}"
+# One engine for every tenant on the server: credits, memory and Pulsar calls go to each tenant's own docker
+# (sticks-server pulsar-link.ts), on that docker's web port.
+: "${STICKS_SHARED_ENGINE:=1}" "${STICKS_PULSAR_WEB_PORT:=8000}"
 : "${STICKS_ENGINE_URL:=http://sticks-engine:$API_PORT}"
 : "${STICKS_SECRETS_DIR:=$sec}" "${STICKS_ENGINE_SECRET_FILE:=$sec/engine_secret}"
 : "${BETTER_AUTH_SECRET:=$(cat "$sec/better_auth_secret")}" "${SANDBOX_SUPERVISOR_TOKEN:=$(cat "$sec/supervisor_token")}"
 : "${SCREEN_PROXY_SECRET:=$(cat "$sec/screen_secret")}" "${RAKAZO_UPDATER_TOKEN:=$(cat "$sec/updater_token")}"
 : "${MEETING_SIGNING_KEY:=$(cat "$sec/meeting_key")}"
-export STICKS_DATABASE_URL API_HOST API_PORT STICKS_ENGINE_URL STICKS_SECRETS_DIR STICKS_ENGINE_SECRET_FILE \
+export STICKS_SHARED_ENGINE STICKS_PULSAR_WEB_PORT STICKS_DATABASE_URL API_HOST API_PORT STICKS_ENGINE_URL STICKS_SECRETS_DIR STICKS_ENGINE_SECRET_FILE \
   BETTER_AUTH_SECRET SANDBOX_SUPERVISOR_TOKEN SCREEN_PROXY_SECRET RAKAZO_UPDATER_TOKEN MEETING_SIGNING_KEY
 [ -f "${STICKS_ENGINE:-/nonexistent}" ] || {
   echo "no Sticks engine in this image ($STICKS_ENGINE)" >&2

@@ -22,8 +22,8 @@
 set -eu
 : "${SITE_NAME:?set SITE_NAME}"
 UPSTREAM="${HUB_UPSTREAM:-http://app:8000}"
-# The hub's Sticks engine (port 3100 in the app container), public at https://SITE_NAME/sticks-engine/ for STICKS_ENGINE_URL.
-ENGINE_UPSTREAM="${HUB_ENGINE_UPSTREAM:-http://app:3100}"
+# The server's shared Sticks engine docker, public at https://SITE_NAME/sticks-engine/ for STICKS_ENGINE_URL.
+ENGINE_UPSTREAM="${HUB_ENGINE_UPSTREAM:-http://sticks-engine:3100}"
 WEBROOT="${ACME_WEBROOT:-/var/www/acme}"
 CONF=/etc/nginx/conf.d/00-hub.conf
 SITES_CONF=/etc/nginx/conf.d/10-sites.conf

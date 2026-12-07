@@ -13,15 +13,24 @@ services:
   hub:
     environment:
       IGNITION_API_TOKEN: ${PLATFORM_TEST_HUB_TOKEN:?set PLATFORM_TEST_HUB_TOKEN}
-      # The hub engine's public https address, as ingress serves it in production. CI has no ingress; the engine only
-      # needs the https form to start, and the platform test reaches it on 127.0.0.1:3100.
-      STICKS_ENGINE_URL: https://hub.localhost/sticks-engine
+      STICKS_ENGINE_SECRET_FILE: /run/secrets/engine_secret
       PLAY_CREDIT_PACKS: '{"credits_500": 500}'
       PAYFAST_CREDIT_PACK_PRICES: '{"credits_500": "49.00"}'
       PAYFAST_MERCHANT_ID: "10000100"
       PAYFAST_MERCHANT_KEY: platform-test-key
       PAYFAST_PASS_PHRASE: platform-test-phrase
       PAYFAST_SANDBOX: "1"
+    secrets: [engine_secret]
+
+  # The shared engine with the test's engine secret (the hub and tenant read the same file). Test values only.
+  sticks-engine:
+    environment:
+      STICKS_ENGINE_SECRET_FILE: /run/secrets/engine_secret
+      # Its public https address, as ingress serves it in production. CI has no ingress; the engine only needs the
+      # https form to start, and the platform test reaches it on 127.0.0.1:3100.
+      STICKS_ENGINE_URL: https://hub.localhost/sticks-engine
+      STICKS_GATEWAY_URL: http://127.0.0.1:9/gateway
+    secrets: [engine_secret]
 
   tenant:
     environment:
@@ -32,19 +41,9 @@ services:
       # The plan's grant (credits_wallet.settings): on, and large enough for every step of the reused tests. Set as a
       # JSON number through PULSAR_SITE_EXTRA: PULSAR_CONF_* writes strings, which the wallet ignores (it stays off).
       PULSAR_SITE_EXTRA: '{"app_role": "tenant", "credits_per_cycle": 100000, "hub_url": "http://hub:8000"}'
-      # Rakazo (the Sticks engine baked into the image) starts beside serve when STICKS_TENANT is set. Its database is
-      # created on the platform Postgres by run_platform_test.sh before the tenant starts. Test values, not credentials.
+      # The engine's tenant for the reused e2e steps (they call this docker's socket directly).
       STICKS_TENANT: tenant1
       STICKS_TENANT_SITE: tenant1.localhost
-      STICKS_COMPANY_NAME: Platform Test
-      STICKS_DATABASE_URL: postgresql://postgres@postgres:5432/sticks
-      STICKS_GATEWAY_URL: http://127.0.0.1:9/gateway
-      STICKS_ENGINE_URL: http://127.0.0.1:3100
-      BETTER_AUTH_SECRET: ${PLATFORM_TEST_AUTH_SECRET:?set PLATFORM_TEST_AUTH_SECRET}
-      SANDBOX_SUPERVISOR_TOKEN: ${PLATFORM_TEST_SUPERVISOR_TOKEN:?set PLATFORM_TEST_SUPERVISOR_TOKEN}
-      SCREEN_PROXY_SECRET: ${PLATFORM_TEST_SCREEN_SECRET:?set PLATFORM_TEST_SCREEN_SECRET}
-      RAKAZO_UPDATER_TOKEN: ${PLATFORM_TEST_UPDATER_TOKEN:?set PLATFORM_TEST_UPDATER_TOKEN}
-      MEETING_SIGNING_KEY: ${PLATFORM_TEST_MEETING_KEY:?set PLATFORM_TEST_MEETING_KEY}
     secrets: [engine_secret, db_password, content_key]
     # The engine socket's folder, shared with the runner where sticks-server's own tests run.
     volumes: [tenant-data:/srv/pulsar, "${PLATFORM_TEST_RUN_DIR:?set PLATFORM_TEST_RUN_DIR}:/srv/pulsar/run"]

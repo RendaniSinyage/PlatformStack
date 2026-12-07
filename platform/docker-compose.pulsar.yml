@@ -4,6 +4,8 @@
 # Secrets come from the env file (see platform/pulsar/env.example); nothing here holds a real password.
 name: pulsar
 
+# Every Pulsar docker is linked to the server's shared Sticks engine: its volume read-only (the engine secret), and
+# the entrypoint's sticks_link fills in STICKS_ENGINE_URL and STICKS_PULSAR_LISTEN.
 x-db-env: &db-env
   IGNITION_DB_HOST: postgres
   IGNITION_DB_PORT: "5432"
@@ -31,10 +33,12 @@ services:
       PULSAR_SITE: ${PULSAR_HUB_SITE:-hub.localhost}
       PULSAR_SITE_EXTRA: '{"app_role": "control", "tenant_domain": "${PULSAR_TENANT_DOMAIN:-tenants.localhost}", "tenant_engine": "pulsar", "host_name": "${PULSAR_HUB_URL:-http://hub:8000}", "tenants_data_path": "/srv/pulsar/tenants-data"}'
       PULSAR_OCR_URL: ${PULSAR_OCR_URL:-http://rokct-ocr:8866}
-    volumes: [hub-data:/srv/pulsar]
+      STICKS_PULSAR_ADVERTISE: http://hub:8001
+    volumes: [hub-data:/srv/pulsar, sticks-engine-data:/sticks-engine:ro]
     ports: ["${PULSAR_HUB_PORT:-8100}:8000"]
     depends_on:
       postgres: {condition: service_healthy}
+      sticks-engine: {condition: service_started}
 
   hub-worker:
     image: ${PULSAR_HUB_IMAGE:-pulsar-hub:local}
@@ -44,7 +48,7 @@ services:
       <<: *db-env
       IGNITION_ADMIN_PASSWORD: ${PULSAR_HUB_ADMIN_PASSWORD:?set PULSAR_HUB_ADMIN_PASSWORD}
       IGNITION_SITE: ${PULSAR_HUB_SITE:-hub.localhost}
-    volumes: [hub-data:/srv/pulsar]
+    volumes: [hub-data:/srv/pulsar, sticks-engine-data:/sticks-engine:ro]
     depends_on:
       hub: {condition: service_healthy}
 
@@ -56,7 +60,7 @@ services:
       <<: *db-env
       IGNITION_ADMIN_PASSWORD: ${PULSAR_HUB_ADMIN_PASSWORD:?set PULSAR_HUB_ADMIN_PASSWORD}
       IGNITION_SITE: ${PULSAR_HUB_SITE:-hub.localhost}
-    volumes: [hub-data:/srv/pulsar]
+    volumes: [hub-data:/srv/pulsar, sticks-engine-data:/sticks-engine:ro]
     depends_on:
       hub: {condition: service_healthy}
 
@@ -81,6 +85,9 @@ services:
     environment:
       STICKS_DB_HOST: postgres
       STICKS_DB_PASSWORD: ${PULSAR_DB_ROOT_PASSWORD:?set PULSAR_DB_ROOT_PASSWORD}
+      # On the hub's server the engine also runs onboarding Sticks, answering through the hub.
+      STICKS_HUB_ONBOARDING: ${STICKS_HUB_ONBOARDING:-1}
+      STICKS_HUB_URL: ${STICKS_HUB_URL:-http://hub:8000}
     volumes: [sticks-engine-data:/data]
     depends_on:
       postgres: {condition: service_healthy}
@@ -95,10 +102,13 @@ services:
       PULSAR_SITE: ${PULSAR_TENANT_SITE:-}
       PULSAR_SITE_EXTRA: '{"app_role": "tenant"}'
       PULSAR_OCR_URL: ${PULSAR_OCR_URL:-http://rokct-ocr:8866}
-    volumes: [tenant-data:/srv/pulsar]
+      # Where the shared engine calls this docker back (core engine_registration.advertised_url).
+      STICKS_PULSAR_ADVERTISE: http://tenant:8001
+    volumes: [tenant-data:/srv/pulsar, sticks-engine-data:/sticks-engine:ro]
     ports: ["${PULSAR_TENANT_PORT:-8101}:8000"]
     depends_on:
       postgres: {condition: service_healthy}
+      sticks-engine: {condition: service_started}
 
 volumes:
   sticks-engine-data:
