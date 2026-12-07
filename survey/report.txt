@@ -1,0 +1,143 @@
+creds_source=production.env host_set=y user_set=y pass_set=y
+Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
+
+### OS
+PRETTY_NAME="Ubuntu 25.04"
+NAME="Ubuntu"
+VERSION_ID="25.04"
+VERSION="25.04 (Plucky Puffin)"
+6.14.0-37-generic
+ 14:15:20 up 25 days,  1:43,  3 users,  load average: 0.04, 0.08, 0.10
+
+### CPU
+4
+Model name:                              Intel Core Processor (Haswell, no TSX)
+Virtualization:                          VT-x
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+
+### KVM
+crw-rw---- 1 root kvm 10, 232 Nov 12 12:31 /dev/kvm
+
+### MEM
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       2.2Gi       3.8Gi        32Mi       1.9Gi       5.4Gi
+Swap:             0B          0B          0B
+
+### DISK
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/sda1      ext4   72G   12G   60G  17% /
+/dev/sda13     ext4  989M  129M  794M  14% /boot
+/dev/sda15     vfat  105M  6.1M   99M   6% /boot/efi
+
+### SERVICES_RUNNING
+caddy.service
+containerd.service
+cron.service
+dbus.service
+docker.service
+exim4.service
+fail2ban.service
+fwupd.service
+getty@tty1.service
+ModemManager.service
+multipathd.service
+polkit.service
+qemu-guest-agent.service
+rsyslog.service
+serial-getty@ttyS0.service
+ssh.service
+systemd-journald.service
+systemd-logind.service
+systemd-networkd.service
+systemd-resolved.service
+systemd-timesyncd.service
+systemd-udevd.service
+udisks2.service
+unattended-upgrades.service
+user@1000.service
+
+### PORTS
+*:443 
+*:80 
+0.0.0.0:22 
+0.0.0.0:25 
+0.0.0.0:587 
+127.0.0.1:2019 
+127.0.0.1:3100 
+127.0.0.1:5173 
+127.0.0.53%lo:53 
+127.0.0.54:53 
+[::]:22 
+
+### DOCKER
+/usr/bin/docker
+Docker version 29.2.1, build a5c7197
+rakazo-worker-1	ghcr.io/elie222/rakazo/app:edge	Up 3 weeks (healthy)	3100/tcp, 5173/tcp, 7091/tcp
+rakazo-api-1	ghcr.io/elie222/rakazo/app:edge	Up 3 weeks (healthy)	5173/tcp, 127.0.0.1:3100->3100/tcp, 7091/tcp
+rakazo-bot-cmw3fmi8m7v1e4v2wo8v112er	ghcr.io/elie222/rakazo/computer:edge	Exited (0) 4 weeks ago	
+rakazo-bot-team-4b0e24874064e84f9b8b3978133912da	ghcr.io/elie222/rakazo/computer:edge	Exited (0) 10 days ago	
+rakazo-web-1	ghcr.io/elie222/rakazo/app:edge	Up 3 weeks	3100/tcp, 7091/tcp, 127.0.0.1:5173->5173/tcp
+rakazo-migrate-1	ghcr.io/elie222/rakazo/app:edge	Exited (0) 4 weeks ago	
+rakazo-supervisor-1	ghcr.io/elie222/rakazo/app:edge	Up 3 weeks (healthy)	3100/tcp, 5173/tcp, 7091/tcp
+rakazo-computer-1	ghcr.io/elie222/rakazo/computer:edge	Exited (0) 4 weeks ago	
+rakazo-postgres-1	postgres:16	Up 3 weeks (healthy)	5432/tcp
+rakazo-data-init-1	busybox:1	Exited (0) 4 weeks ago	
+db-service	pgvector/pgvector:pg15	Exited (255) 5 months ago	0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+64e41189d99ce58af4a242ea84c556266f7fc7359577c283f7ca5f0014e02b2d
+rakazo_appdata
+rakazo_pgdata
+rakazo_webassets
+
+### WEBSERVERS
+/usr/bin/caddy
+bash: line 10: nginx: command not found
+
+### NGINX_SITES
+ls: cannot access '/etc/nginx/sites-enabled': No such file or directory
+ls: cannot access '/etc/nginx/conf.d': No such file or directory
+
+### APACHE_SITES
+ls: cannot access '/etc/apache2/sites-enabled': No such file or directory
+
+### CERTS
+ls: cannot open directory '/etc/letsencrypt/live': Permission denied
+/usr/bin/certbot
+
+### PANELS
+
+### POSTGRES_PKGS
+libpq5:amd64 17.7-0ubuntu0.25.04.1
+
+### POSTGRES_PROCS
+   2047 dnsmasq  postgres
+   2316 dnsmasq  postgres: checkpointer 
+   2317 dnsmasq  postgres: background writer 
+   2345 dnsmasq  postgres: walwriter 
+   2346 dnsmasq  postgres: autovacuum launcher 
+
+### POSTGRES_CLUSTERS
+bash: line 17: pg_lsclusters: command not found
+
+### POSTGRES_DOCKER
+rakazo-postgres-1 postgres:16
+
+### POSTGRES_SQL
+sudo: unknown user postgres
+sudo: error initializing audit plugin sudoers_audit
+
+### OTHER_DBS
+
+### USERS_HOME
+ls: cannot access '/var/www': No such file or directory
+/home:
+hello
+ubuntu
+
+/opt:
+containerd
+
+/srv:
+
+### FIREWALL
+ERROR: You need to be root to run this script
