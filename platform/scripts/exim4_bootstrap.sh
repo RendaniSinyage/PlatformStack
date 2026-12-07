@@ -217,7 +217,7 @@ else
 fi
 
 if [ -f /etc/exim4/passwd ]; then
-  chown root:${EXIM_USER} /etc/exim4/passwd
+  chown root:"${EXIM_USER}" /etc/exim4/passwd
   chmod 640 /etc/exim4/passwd
 fi
 
@@ -309,7 +309,7 @@ done_ok
 
 step "Writing DKIM lookup file"
 
->/etc/exim4/dkim_keys
+: >/etc/exim4/dkim_keys
 for domain in ${MAIL_DOMAINS}; do
   echo "${domain}: ${DKIM_BASE}/${domain}/mail.private" >>/etc/exim4/dkim_keys
 done
@@ -377,6 +377,7 @@ if exim -bV 2>/dev/null | grep -qw SRS; then
   fi
   chown root:"${EXIM_USER}" /etc/exim4/srs_secret
   chmod 640 /etc/exim4/srs_secret
+  # shellcheck disable=SC2016 # Exim expansion, expanded by Exim not bash
   SRS_SECRET_EXPR='${readfile{/etc/exim4/srs_secret}{}}'
   SRS_RETURN_PATH="  return_path = \${if def:return_path {\${srs_encode {${SRS_SECRET_EXPR}} {\$return_path} {\$original_domain}}}fail}"
   cat >"${SRS_BOUNCE_ROUTER}" <<EOF
