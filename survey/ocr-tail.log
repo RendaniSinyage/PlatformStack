@@ -1,0 +1,80 @@
+#10 19.08   Downloading opencv_python-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (63.0 MB)
+#10 19.40      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.0/63.0 MB 220.7 MB/s eta 0:00:00
+#10 20.13 Collecting lxml>=3.1.0
+#10 20.14   Downloading lxml-6.2.1-cp310-cp310-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+#10 20.16      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 252.9 MB/s eta 0:00:00
+#10 20.54 Collecting charset_normalizer<4,>=2
+#10 20.54   Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+#10 20.55      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.9/263.9 kB 302.1 MB/s eta 0:00:00
+#10 20.61 Collecting urllib3<3,>=1.26
+#10 20.62   Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#10 20.62      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 199.7 MB/s eta 0:00:00
+#10 20.81 Collecting typing-inspection>=0.4.4
+#10 20.81   Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#10 20.83 Collecting annotated-types>=0.6.0
+#10 20.84   Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#10 22.81 Collecting pydantic-core==2.50.5
+#10 22.82   Downloading pydantic_core-2.50.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#10 22.83      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 317.0 MB/s eta 0:00:00
+#10 22.90 Collecting threadpoolctl>=3.1.0
+#10 22.91   Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#10 22.96 Collecting joblib>=1.2.0
+#10 22.97   Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+#10 22.97      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 269.3 MB/s eta 0:00:00
+#10 23.10 Collecting exceptiongroup>=1.0.2
+#10 23.11   Downloading exceptiongroup-1.3.2-py3-none-any.whl (16 kB)
+#10 23.16 Collecting python-dateutil>=2.7
+#10 23.17   Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+#10 23.17      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 kB 283.7 MB/s eta 0:00:00
+#10 23.23 Collecting pyparsing>=3
+#10 23.23   Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#10 23.23      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 304.3 MB/s eta 0:00:00
+#10 23.41 Collecting kiwisolver>=1.3.1
+#10 23.41   Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+#10 23.42      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 326.7 MB/s eta 0:00:00
+#10 23.59 Collecting contourpy>=1.0.1
+#10 23.59   Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)
+#10 23.60      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 325.0/325.0 kB 293.1 MB/s eta 0:00:00
+#10 23.63 Collecting cycler>=0.10
+#10 23.63   Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+#10 23.76 Collecting cloudpickle>=3.0
+#10 23.76   Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#10 23.82 Collecting tzdata
+#10 23.82   Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#10 23.82      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 309.6 MB/s eta 0:00:00
+#10 24.63 Installing collected packages: urllib3, tzdata, typing-extensions, tqdm, tomli, threadpoolctl, termcolor, soupsieve, six, setuptools, rapidfuzz, pyyaml, pyparsing, pyclipper, protobuf, Pillow, numpy, networkx, lxml, lmdb, lazy-loader, kiwisolver, idna, h11, fonttools, decorator, cython, cycler, cloudpickle, charset_normalizer, certifi, astor, annotated-types, typing-inspection, tifffile, shapely, scipy, requests, python-docx, python-dateutil, pydantic-core, opt-einsum, opencv-python-headless, opencv-python, opencv-contrib-python, joblib, imageio, httpcore, fire, exceptiongroup, contourpy, beautifulsoup4, scikit-learn, scikit-image, pydantic, matplotlib, anyio, albucore, imgaug, httpx, albumentations, paddlepaddle, paddleocr
+#10 24.95   Attempting uninstall: setuptools
+#10 24.95     Found existing installation: setuptools 79.0.1
+#10 25.08     Uninstalling setuptools-79.0.1:
+#10 25.20       Successfully uninstalled setuptools-79.0.1
+#10 46.44 Successfully installed Pillow-12.3.0 albucore-0.0.13 albumentations-1.4.10 annotated-types-0.8.0 anyio-4.16.0 astor-0.8.1 beautifulsoup4-4.15.0 certifi-2026.11.20 charset_normalizer-3.5.3 cloudpickle-3.1.3 contourpy-1.3.2 cycler-0.12.1 cython-3.3.2 decorator-5.3.2 exceptiongroup-1.3.2 fire-0.7.1 fonttools-4.65.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.21 imageio-2.38.0 imgaug-0.4.0 joblib-1.6.0 kiwisolver-1.5.1 lazy-loader-0.6 lmdb-3.0.0 lxml-6.2.1 matplotlib-3.10.9 networkx-3.4.2 numpy-1.26.4 opencv-contrib-python-4.11.0.86 opencv-python-4.11.0.86 opencv-python-headless-4.10.0.84 opt-einsum-3.3.0 paddleocr-2.9.1 paddlepaddle-2.6.2 protobuf-7.36.2 pyclipper-1.4.0 pydantic-2.14.4 pydantic-core-2.50.5 pyparsing-3.3.3 python-dateutil-3.0.0 python-docx-1.2.0 pyyaml-6.0.4 rapidfuzz-3.14.5 requests-2.34.2 scikit-image-0.25.2 scikit-learn-1.7.2 scipy-1.15.3 setuptools-80.9.0 shapely-2.1.2 six-1.17.0 soupsieve-2.10 termcolor-3.3.0 threadpoolctl-3.8.0 tifffile-2025.5.10 tomli-2.5.0 tqdm-4.70.1 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0
+#10 46.44 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#10 46.54 
+#10 46.54 [notice] A new release of pip is available: 23.0.1 -> 26.3
+#10 46.54 [notice] To update, run: pip install --upgrade pip
+#10 DONE 51.0s
+
+#11 [6/8] COPY services/__init__.py services/__init__.py
+#11 DONE 0.1s
+
+#12 [7/8] COPY services/ocr services/ocr
+#12 DONE 0.0s
+
+#13 [8/8] RUN python -c "from paddleocr import PaddleOCR; PaddleOCR(use_angle_cls=True, lang='en', show_log=False)"
+#13 3.024 download https://paddleocr.bj.bcebos.com/PP-OCRv3/english/en_PP-OCRv3_det_infer.tar to /root/.paddleocr/whl/det/en/en_PP-OCRv3_det_infer/en_PP-OCRv3_det_infer.tar
+#13 5.583 download https://paddleocr.bj.bcebos.com/PP-OCRv4/english/en_PP-OCRv4_rec_infer.tar to /root/.paddleocr/whl/rec/en/en_PP-OCRv4_rec_infer/en_PP-OCRv4_rec_infer.tar
+#13 23.00 download https://paddleocr.bj.bcebos.com/dygraph_v2.0/ch/ch_ppocr_mobile_v2.0_cls_infer.tar to /root/.paddleocr/whl/cls/ch_ppocr_mobile_v2.0_cls_infer/ch_ppocr_mobile_v2.0_cls_infer.tar
+#13 DONE 38.7s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 43.9s done
+#14 exporting manifest sha256:bf51fda6ac14d130ee93a47cf749d909c4069209f62dea239d70858f9bdb5a54 done
+#14 exporting config sha256:19d61dc2f9743eb661eab7177dc8e05e078cd6298e441b51f0281948374f5282 done
+#14 exporting attestation manifest sha256:989b64aa881c71833be663d9ee1ea210fbc57558945104bb6053df7ac3724035 done
+#14 exporting manifest list sha256:725f781a6aba91871d24dd35446085809c1c8b7da7aa1c5fd6425f2ee44ac744 done
+#14 naming to moby-dangling@sha256:725f781a6aba91871d24dd35446085809c1c8b7da7aa1c5fd6425f2ee44ac744 done
+#14 unpacking to moby-dangling@sha256:725f781a6aba91871d24dd35446085809c1c8b7da7aa1c5fd6425f2ee44ac744
+#14 unpacking to moby-dangling@sha256:725f781a6aba91871d24dd35446085809c1c8b7da7aa1c5fd6425f2ee44ac744 8.3s done
+#14 DONE 52.3s
+BUILD-OK
