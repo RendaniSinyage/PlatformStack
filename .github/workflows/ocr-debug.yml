@@ -14,9 +14,9 @@ jobs:
           PAT: ${{ secrets.MONOREPO_PAT }}
         run: |
           git clone -q --depth 1 "https://x-access-token:${PAT}@github.com/RokctAI/core" core
-          sed -i "s|^FROM python:3.10-slim$|FROM python:3.10-slim-bookworm|" core/pulsar/services/ocr/Dockerfile && head -3 core/pulsar/services/ocr/Dockerfile
+          sed -i "s|^WORKDIR /app$|WORKDIR /app\\nENV LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libz.so.1|" core/pulsar/services/ocr/Dockerfile && head -8 core/pulsar/services/ocr/Dockerfile && echo ---- >> /dev/null
           mkdir -p survey
-          docker build --progress=plain -f core/pulsar/services/ocr/Dockerfile core/pulsar > survey/ocr.log 2>&1 || true
+          docker build --progress=plain -f core/pulsar/services/ocr/Dockerfile core/pulsar > survey/ocr.log 2>&1 && echo BUILD-OK >> survey/ocr.log || true
           grep -vE "it/s\]|^#[0-9]+ [0-9.]+ +[0-9]+%" survey/ocr.log | tail -80 > survey/ocr-tail.log
           rm -rf core
           git config user.name ocr-debug; git config user.email actions@github.com
