@@ -155,9 +155,11 @@ services:
     ports:
       - "80:80"
       - "443:443"
+    # Started, not healthy: the websites (static sites and the sites runner) go live even while the hub app is
+    # still starting or failing (Ray 2026-12-07: websites first, hub and engine may follow).
     depends_on:
       app:
-        condition: service_healthy
+        condition: service_started
 
   hub-cert:
     # Let's Encrypt certificate of the hub domain (webroot through ingress), then renews twice a day. Tenant and
