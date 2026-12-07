@@ -1,0 +1,36 @@
+creds_source=production.env host_set=y user_set=y pass_set=y
+Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
+
+### CADDY_PKG
+caddy 2.11.9
+total 12
+drwxr-xr-x   2 root root 4096 Nov  5 10:31 .
+drwxr-xr-x 119 root root 4096 Nov  5 10:31 ..
+-rw-r--r--   1 root root   50 Nov  5 10:41 Caddyfile
+ExecStart={ path=/usr/bin/caddy ; argv[]=/usr/bin/caddy run --environ --config /etc/caddy/Caddyfile ; ignore_errors=no ; start_time=[Thu 2026-11-12 12:31:42 UTC] ; stop_time=[n/a] ; pid=1002 ; code=(null) ; status=0/0 }
+FragmentPath=/usr/lib/systemd/system/caddy.service
+
+### CADDYFILE
+rok.rokct.ai {
+    reverse_proxy 127.0.0.1:5173
+}
+/etc/caddy/Caddyfile
+
+### CADDY_CERTS
+/var/lib/caddy/.local/share/caddy/certificates/acme-v02.api.letsencrypt.org-directory/rok.rokct.ai/rok.rokct.ai.crt
+
+### RAKAZO_COMPOSE
+/home/ubuntu/rakazo
+
+### RAKAZO_DBS
+postgres|7361 kB
+rakazo|37 MB
+
+### DB_SERVICE
+2026-04-16T20:30:20.982564099Z 64e41189d99ce58af4a242ea84c556266f7fc7359577c283f7ca5f0014e02b2d/var/lib/docker/volumes/64e41189d99ce58af4a242ea84c556266f7fc7359577c283f7ca5f0014e02b2d/_data 
+
+### INSTALL_HISTORY
+2026-11-05 10:12:53 install docker-ce-cli:amd64 <none> 5:29.2.1-1~ubuntu.25.04~plucky
+2026-11-05 10:12:53 install docker-ce:amd64 <none> 5:29.2.1-1~ubuntu.25.04~plucky
+2026-11-05 10:12:55 install docker-ce-rootless-extras:amd64 <none> 5:29.2.1-1~ubuntu.25.04~plucky
+2026-11-05 10:31:23 install caddy:amd64 <none> 2.11.9
