@@ -114,3 +114,21 @@ ENV PULSAR_ROLE=tenant PULSAR_PRODUCT=${PULSAR_PRODUCT}
 # Drone brain (platform/docker-compose.iot.yml, image drone-brain): a single-site tenant on a low-RAM edge device.
 FROM pulsar-base AS pulsar-drone
 ENV PULSAR_ROLE=tenant PULSAR_PRODUCT=drone
+
+# The shared Sticks engine docker, one per server (Ray 2026-12-07: "Let platformstack now build sticks docker
+# seperately"). One engine serves every tenant on the server as its own organization; Pulsar dockers point their
+# sites' /sticks-engine/ at it. Postgres stays outside (STICKS_DB_*). Tenant images still carry their own engine until
+# the Pulsar side can reach a remote engine (core engine_socket is a unix socket for one site today).
+FROM node:24-bookworm-slim AS sticks-engine-docker
+# hadolint ignore=DL3008
+RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /data && chown node:node /data
+COPY --from=sticks-engine --chown=root:root /opt/sticks /opt/sticks
+COPY --chmod=0755 sticks-engine-entrypoint.sh /usr/local/bin/sticks-engine-entrypoint
+ENV STICKS_ENGINE=/opt/sticks/build/up/apps/sticks-engine/dist/sticks-engine.mjs API_PORT=3100 STICKS_DATA=/data
+USER node
+VOLUME ["/data"]
+EXPOSE 3100
+HEALTHCHECK --interval=15s --timeout=5s --start-period=60s --retries=5 \
+    CMD ["node", "-e", "fetch('http://127.0.0.1:'+(process.env.API_PORT||3100)+'/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+ENTRYPOINT ["sticks-engine-entrypoint"]

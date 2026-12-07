@@ -1,0 +1,40 @@
+#!/bin/sh
+# Copyright (c) 2026 ROKCT. Licensed under the GNU Affero General Public License v3 or later.
+#
+# Entrypoint of the shared Sticks engine docker (Dockerfile target sticks-engine-docker), one per server
+# (Ray 2026-12-07: "Let platformstack now build sticks docker separately"). It serves every tenant on the server as
+# its own organization (sticks-server docs/tasks/many-tenants.md), so STICKS_TENANT is NOT set here: tenants register
+# through POST /internal/tenants and are told apart by the signing site of their sign-in token.
+# Settings (any value set in the environment wins):
+#   STICKS_DB_HOST/PORT/USER/PASSWORD  the platform Postgres (defaults: postgres:5432, user postgres)
+#   STICKS_DB_NAME                      default sticks_shared (one database for the whole server's engine)
+#   STICKS_ENGINE_URL                   default http://sticks-engine:3100 (how Pulsar dockers reach it)
+# Secrets are made once and kept on the volume at /data/secrets.
+set -eu
+DATA="${STICKS_DATA:-/data}"
+sec="$DATA/secrets"
+mkdir -p "$sec"
+for name in engine_secret content_key better_auth_secret supervisor_token screen_secret updater_token meeting_key; do
+  [ -s "$sec/$name" ] || node -e 'process.stdout.write(require("crypto").randomBytes(32).toString("base64url")+"\n")' >"$sec/$name"
+done
+: "${STICKS_DB_HOST:=postgres}" "${STICKS_DB_PORT:=5432}" "${STICKS_DB_USER:=postgres}" "${STICKS_DB_NAME:=sticks_shared}"
+: "${STICKS_DB_PASSWORD:?set STICKS_DB_PASSWORD (the platform Postgres password)}"
+export PGPASSWORD="$STICKS_DB_PASSWORD"
+until pg_isready -q -h "$STICKS_DB_HOST" -p "$STICKS_DB_PORT" -U "$STICKS_DB_USER"; do sleep 2; done
+q() { psql -qAt -h "$STICKS_DB_HOST" -p "$STICKS_DB_PORT" -U "$STICKS_DB_USER" -d postgres -c "$1"; }
+[ "$(q "SELECT 1 FROM pg_database WHERE datname = '$STICKS_DB_NAME'")" = 1 ] || q "CREATE DATABASE \"$STICKS_DB_NAME\""
+# Same race guard as the Pulsar entrypoint: upstream's first migration creates this cluster-wide role.
+[ "$(q "SELECT 1 FROM pg_roles WHERE rolname = 'rakazo_app'")" = 1 ] ||
+  q "CREATE ROLE rakazo_app NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOREPLICATION" || true
+unset PGPASSWORD
+: "${STICKS_DATABASE_URL:=postgresql://$STICKS_DB_USER:$STICKS_DB_PASSWORD@$STICKS_DB_HOST:$STICKS_DB_PORT/$STICKS_DB_NAME}"
+: "${API_HOST:=0.0.0.0}" "${API_PORT:=3100}"
+: "${STICKS_ENGINE_URL:=http://sticks-engine:$API_PORT}"
+: "${STICKS_SECRETS_DIR:=$sec}" "${STICKS_ENGINE_SECRET_FILE:=$sec/engine_secret}"
+: "${BETTER_AUTH_SECRET:=$(cat "$sec/better_auth_secret")}" "${SANDBOX_SUPERVISOR_TOKEN:=$(cat "$sec/supervisor_token")}"
+: "${SCREEN_PROXY_SECRET:=$(cat "$sec/screen_secret")}" "${RAKAZO_UPDATER_TOKEN:=$(cat "$sec/updater_token")}"
+: "${MEETING_SIGNING_KEY:=$(cat "$sec/meeting_key")}"
+export STICKS_DATABASE_URL API_HOST API_PORT STICKS_ENGINE_URL STICKS_SECRETS_DIR STICKS_ENGINE_SECRET_FILE \
+  BETTER_AUTH_SECRET SANDBOX_SUPERVISOR_TOKEN SCREEN_PROXY_SECRET RAKAZO_UPDATER_TOKEN MEETING_SIGNING_KEY
+[ -f "${STICKS_ENGINE:-/nonexistent}" ] || { echo "no Sticks engine in this image ($STICKS_ENGINE)" >&2; exit 1; }
+exec node "$STICKS_ENGINE"

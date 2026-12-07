@@ -71,6 +71,18 @@ services:
       interval: 15s
       retries: 20
 
+  # The shared Sticks engine, one per server (Ray 2026-12-07). Internal only: each site's vhost forwards
+  # https://<site>/sticks-engine/ to sticks-engine:3100 (server agent engine_upstream).
+  sticks-engine:
+    image: ${STICKS_ENGINE_IMAGE:-sticks-engine:local}
+    restart: unless-stopped
+    environment:
+      STICKS_DB_HOST: postgres
+      STICKS_DB_PASSWORD: ${PULSAR_DB_ROOT_PASSWORD:?set PULSAR_DB_ROOT_PASSWORD}
+    volumes: [sticks-engine-data:/data]
+    depends_on:
+      postgres: {condition: service_healthy}
+
   # A tenant docker. With PULSAR_TENANT_SITE set it makes that site itself (a single-tenant stack); without it, it
   # waits until the server agent's create_site (engine "pulsar") adds one, then serves it.
   tenant:
@@ -87,6 +99,7 @@ services:
       postgres: {condition: service_healthy}
 
 volumes:
+  sticks-engine-data:
   postgres-data:
   hub-data:
   tenant-data:
