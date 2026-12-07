@@ -1,0 +1,80 @@
+#10 18.29 Collecting threadpoolctl>=3.1.0
+#10 18.30   Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#10 18.39 Collecting exceptiongroup>=1.0.2
+#10 18.39   Downloading exceptiongroup-1.3.2-py3-none-any.whl (16 kB)
+#10 18.55 Collecting kiwisolver>=1.3.1
+#10 18.56   Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+#10 18.56      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 457.0 MB/s eta 0:00:00
+#10 18.58 Collecting python-dateutil>=2.7
+#10 18.58   Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+#10 18.59      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 kB 442.0 MB/s eta 0:00:00
+#10 18.61 Collecting cycler>=0.10
+#10 18.61   Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+#10 18.73 Collecting contourpy>=1.0.1
+#10 18.74   Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)
+#10 18.74      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 325.0/325.0 kB 495.7 MB/s eta 0:00:00
+#10 18.91 Collecting pyparsing>=3
+#10 18.92   Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#10 18.92      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 405.5 MB/s eta 0:00:00
+#10 18.99 Collecting cloudpickle>=3.0
+#10 19.00   Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#10 19.03 Collecting tzdata
+#10 19.04   Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#10 19.04      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 473.7 MB/s eta 0:00:00
+#10 19.49 Installing collected packages: urllib3, tzdata, typing-extensions, tqdm, tomli, threadpoolctl, termcolor, soupsieve, six, setuptools, rapidfuzz, pyyaml, pyparsing, pyclipper, protobuf, Pillow, numpy, networkx, lxml, lmdb, lazy-loader, kiwisolver, idna, h11, fonttools, decorator, cython, cycler, cloudpickle, charset_normalizer, certifi, astor, annotated-types, typing-inspection, tifffile, shapely, scipy, requests, python-docx, python-dateutil, pydantic-core, opt-einsum, opencv-python-headless, opencv-python, opencv-contrib-python, joblib, imageio, httpcore, fire, exceptiongroup, contourpy, beautifulsoup4, scikit-learn, scikit-image, pydantic, matplotlib, anyio, albucore, imgaug, httpx, albumentations, paddlepaddle, paddleocr
+#10 19.83   Attempting uninstall: setuptools
+#10 19.83     Found existing installation: setuptools 79.0.1
+#10 19.93     Uninstalling setuptools-79.0.1:
+#10 20.01       Successfully uninstalled setuptools-79.0.1
+#10 36.96 Successfully installed Pillow-12.3.0 albucore-0.0.13 albumentations-1.4.10 annotated-types-0.8.0 anyio-4.16.0 astor-0.8.1 beautifulsoup4-4.15.0 certifi-2026.11.20 charset_normalizer-3.5.3 cloudpickle-3.1.3 contourpy-1.3.2 cycler-0.12.1 cython-3.3.2 decorator-5.3.2 exceptiongroup-1.3.2 fire-0.7.1 fonttools-4.65.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.21 imageio-2.38.0 imgaug-0.4.0 joblib-1.6.0 kiwisolver-1.5.1 lazy-loader-0.6 lmdb-3.0.0 lxml-6.2.1 matplotlib-3.10.9 networkx-3.4.2 numpy-1.26.4 opencv-contrib-python-4.11.0.86 opencv-python-4.11.0.86 opencv-python-headless-4.10.0.84 opt-einsum-3.3.0 paddleocr-2.9.1 paddlepaddle-2.6.2 protobuf-7.36.2 pyclipper-1.4.0 pydantic-2.14.4 pydantic-core-2.50.5 pyparsing-3.3.3 python-dateutil-3.0.0 python-docx-1.2.0 pyyaml-6.0.4 rapidfuzz-3.14.5 requests-2.34.2 scikit-image-0.25.2 scikit-learn-1.7.2 scipy-1.15.3 setuptools-80.9.0 shapely-2.1.2 six-1.17.0 soupsieve-2.10 termcolor-3.3.0 threadpoolctl-3.8.0 tifffile-2025.5.10 tomli-2.5.0 tqdm-4.70.1 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0
+#10 36.96 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#10 37.03 
+#10 37.03 [notice] A new release of pip is available: 23.0.1 -> 26.3
+#10 37.03 [notice] To update, run: pip install --upgrade pip
+#10 DONE 42.9s
+
+#11 [6/8] COPY services/__init__.py services/__init__.py
+#11 DONE 0.2s
+
+#12 [7/8] COPY services/ocr services/ocr
+#12 DONE 0.0s
+
+#13 [8/8] RUN python -c "from paddleocr import PaddleOCR; PaddleOCR(use_angle_cls=True, lang='en', show_log=False)"
+#13 0.921 
+#13 0.921 
+#13 0.921 --------------------------------------
+#13 0.921 C++ Traceback (most recent call last):
+#13 0.921 --------------------------------------
+#13 0.921 0   inflateReset2
+#13 0.921 
+#13 0.921 ----------------------
+#13 0.921 Error Message Summary:
+#13 0.921 ----------------------
+#13 0.921 FatalError: `Segmentation fault` is detected by the operating system.
+#13 0.921   [TimeInfo: *** Aborted at 1796670301 (unix time) try "date -d @1796670301" if you are using GNU date ***]
+#13 0.921   [SignalInfo: *** SIGSEGV (@0x7dc300000003) received by PID 7 (TID 0x7dc3bc896380) from PID 3 ***]
+#13 0.921 
+#13 1.874 Segmentation fault (core dumped)
+#13 ERROR: process "/bin/sh -c python -c \"from paddleocr import PaddleOCR; PaddleOCR(use_angle_cls=True, lang='en', show_log=False)\"" did not complete successfully: exit code: 139
+------
+ > [8/8] RUN python -c "from paddleocr import PaddleOCR; PaddleOCR(use_angle_cls=True, lang='en', show_log=False)":
+0.921 0   inflateReset2
+0.921 
+0.921 ----------------------
+0.921 Error Message Summary:
+0.921 ----------------------
+0.921 FatalError: `Segmentation fault` is detected by the operating system.
+0.921   [TimeInfo: *** Aborted at 1796670301 (unix time) try "date -d @1796670301" if you are using GNU date ***]
+0.921   [SignalInfo: *** SIGSEGV (@0x7dc300000003) received by PID 7 (TID 0x7dc3bc896380) from PID 3 ***]
+0.921 
+1.874 Segmentation fault (core dumped)
+------
+Dockerfile:12
+--------------------
+  10 |     COPY services/ocr services/ocr
+  11 |     # Download the English detection, angle and recognition models at build time.
+  12 | >>> RUN python -c "from paddleocr import PaddleOCR; PaddleOCR(use_angle_cls=True, lang='en', show_log=False)"
+  13 |     EXPOSE 8866
+  14 |     CMD ["python", "-m", "services.ocr", "8866"]
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c python -c \"from paddleocr import PaddleOCR; PaddleOCR(use_angle_cls=True, lang='en', show_log=False)\"" did not complete successfully: exit code: 139
