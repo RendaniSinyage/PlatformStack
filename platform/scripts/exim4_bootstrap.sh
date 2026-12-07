@@ -41,10 +41,6 @@ FORCE_REGEN_DKIM="${FORCE_REGEN_DKIM:-0}"
 MAIL_DOMAINS="${MAIL_DOMAINS:-juvo.app rokct.ai supacharge.school usesticks.com cortexagency.co}"
 
 FORWARD_TO="${FORWARD_TO:-sinyage@gmail.com}"
-# Only these addresses (local parts, on every mail domain) are forwarded to FORWARD_TO when they
-# have no local mailbox. Any other unknown address is rejected at RCPT, so spam sent to made-up
-# addresses is never forwarded to Gmail (which hurts our IP's reputation there). Ray 2026-12-07.
-FORWARD_LOCAL_PARTS="${FORWARD_LOCAL_PARTS:-admin hello info support}"
 
 TLS_CERT="${TLS_CERT:-/etc/letsencrypt/live/${PRIMARY_HOSTNAME}/fullchain.pem}"
 TLS_KEY="${TLS_KEY:-/etc/letsencrypt/live/${PRIMARY_HOSTNAME}/privkey.pem}"
@@ -77,6 +73,19 @@ DKIM_SELECTOR = ${DKIM_SELECTOR}
 # Cipher selection left to Exim/GnuTLS defaults: exim4-daemon-heavy links GnuTLS,
 # which expects a priority string, not an OpenSSL cipher list.
 acl_smtp_auth = acl_check_auth
+CHECK_RCPT_LOCAL_ACL_FILE = /etc/exim4/acl_rcpt_local
+EOF
+
+# Catch-all stays (Ray 2026-12-07), but mail from known spam senders is refused before it is
+# accepted, so it is never forwarded to Gmail. Debian's check_rcpt ACL includes this file.
+# Only real listing codes count: 127.255.255.x means the lookup was refused (e.g. a public
+# resolver), and must never reject mail.
+cat >/etc/exim4/acl_rcpt_local <<'EOF'
+deny
+  !authenticated = *
+  !hosts = +relay_from_hosts
+  dnslists = zen.spamhaus.org=127.0.0.2,127.0.0.3,127.0.0.4,127.0.0.9,127.0.0.10,127.0.0.11 : bl.spamcop.net=127.0.0.2
+  message = Rejected: $sender_host_address is listed as a spam source at $dnslist_domain
 EOF
 
 done_ok
@@ -358,7 +367,7 @@ step "Configuring catchall forwarding"
 
 DOMAIN_LIST=$(echo "${MAIL_DOMAINS}" | tr ' ' ':')
 
-# One router at 150, forwarding only the named addresses (FORWARD_LOCAL_PARTS)
+# Matches the live mail host: one router at 150, forwarding only addresses
 # without a local mailbox. Drop the old 850 copy so a re-run never leaves two
 # routers named catch_all_forward (Exim refuses that config). No no_verify:
 # recipient verification at RCPT must see this router, or catch-all addresses
@@ -393,12 +402,10 @@ else
   [ -f "${SRS_BOUNCE_ROUTER}" ] && mv -f "${SRS_BOUNCE_ROUTER}" /tmp/
 fi
 
-FORWARD_LIST=$(echo "${FORWARD_LOCAL_PARTS}" | tr ' ' ':')
 cat >/etc/exim4/conf.d/router/150_exim4-config_catch_all_forward <<EOF
 catch_all_forward:
   driver = redirect
   domains = ${DOMAIN_LIST}
-  local_parts = ${FORWARD_LIST}
   condition = \${if !exists{/var/mail/\${local_part}}}
   data = ${FORWARD_TO}
 ${SRS_RETURN_PATH}
