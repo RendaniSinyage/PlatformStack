@@ -1,0 +1,49 @@
+creds_source=production.env host_set=y user_set=y pass_set=y
+Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
+### PORTS
+0.0.0.0:80 users:(("docker-proxy",pid=963217,fd=8))
+0.0.0.0:443 users:(("docker-proxy",pid=963241,fd=8))
+[::]:80 users:(("docker-proxy",pid=963224,fd=8))
+[::]:443 users:(("docker-proxy",pid=963247,fd=8))
+### HOST UNITS
+exim4 inactive disabled
+caddy inactive disabled
+### CONTAINERS
+db-service | Exited (255) 5 months ago
+gravity-syncer | Restarting (2) 51 seconds ago
+platform-app-1 | Up 35 minutes (healthy)
+platform-app-scheduler-1 | Up 34 minutes
+platform-app-worker-1 | Up 34 minutes
+platform-db-1 | Up 36 minutes (healthy)
+platform-hub-cert-1 | Up 35 minutes
+platform-hub-mail-1 | Restarting (1) 59 seconds ago
+platform-juvo-shell-1 | Up 35 minutes
+platform-ocr-1 | Up 35 minutes (healthy)
+platform-redis-1 | Up 35 minutes
+platform-site-hosting-1 | Up 23 minutes
+platform-site-juvo-platforms-1 | Up 23 minutes
+platform-site-polaris-1 | Up 23 minutes
+platform-site-sticks-1 | Up 23 minutes
+platform-site-supacharge-1 | Up 23 minutes
+platform-site-telephony-1 | Up 23 minutes
+rakazo-api-1 | Up 3 weeks (healthy)
+rakazo-bot-cmw3fmi8m7v1e4v2wo8v112er | Exited (0) 4 weeks ago
+rakazo-bot-team-4b0e24874064e84f9b8b3978133912da | Exited (0) 10 days ago
+rakazo-computer-1 | Exited (0) 4 weeks ago
+rakazo-data-init-1 | Exited (0) 4 weeks ago
+rakazo-migrate-1 | Exited (0) 4 weeks ago
+rakazo-postgres-1 | Up 3 weeks (healthy)
+rakazo-supervisor-1 | Up 3 weeks (healthy)
+rakazo-web-1 | Up 3 weeks
+rakazo-worker-1 | Up 3 weeks (healthy)
+rokct-ingress | Up 35 minutes
+rokct-sticks-engine | Restarting (1) 50 seconds ago
+sticks-engine-postgres-1 | Up 31 minutes (healthy)
+### HUB-MAIL DKIM
+Error response from daemon: No such container: hub-mail
+Error response from daemon: No such container: hub-mail
+### MEM
+               total        used        free      shared  buff/cache   available
+Mem:            7750        2119         403          24        5556        5631
+Swap:           4095        2022        2073
+/dev/sda1        72G   35G   38G  48% /
