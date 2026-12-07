@@ -32,8 +32,14 @@ mkdir -p "$WEBROOT" /etc/nginx/conf.d
 
 render() {
   live="/etc/letsencrypt/live/$SITE_NAME"
-  proxy="    location /sticks-engine/ {
-        proxy_pass $ENGINE_UPSTREAM/;
+  # Docker DNS at request time: a recreated app or engine container gets a new IP, and a name resolved once at
+  # start would keep pointing at the old one (502 after each deploy).
+  proxy="    resolver 127.0.0.11 valid=30s;
+    set \$hub_up $UPSTREAM;
+    set \$engine_up $ENGINE_UPSTREAM;
+    location /sticks-engine/ {
+        rewrite ^/sticks-engine/(.*)\$ /\$1 break;
+        proxy_pass \$engine_up;
         proxy_set_header Host \$host;
         proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto \$scheme;
@@ -44,7 +50,7 @@ render() {
         client_max_body_size 50m;
     }
     location / {
-        proxy_pass $UPSTREAM;
+        proxy_pass \$hub_up;
         proxy_set_header Host \$host;
         proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto \$scheme;
