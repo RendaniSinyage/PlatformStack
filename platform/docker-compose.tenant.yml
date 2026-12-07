@@ -53,12 +53,13 @@ services:
       - ROK_API_URL=https://platform.usesticks.com/rok/v1/chat/completions
       - PULSAR_OCR_URL=${PULSAR_OCR_URL:-http://rokct-ocr:8866}
       # The server's shared Sticks engine (docker-compose.sticks-engine.yml) calls this docker back here; the
-      # entrypoint links to it when its volume is mounted below (STICKS_ENGINE_URL, STICKS_PULSAR_LISTEN).
+      # entrypoint links to it when this docker's own caller key is in /run/secrets/engine_secret (below).
       - STICKS_PULSAR_ADVERTISE=http://${SITE_NAME}-app:8001
     volumes:
       - tenant-sites:/home/frappe/frappe-bench/sites
-      # The shared engine's secret, read-only. No tenant docker carries an engine (Ray 2026-12-07).
-      - rokct_sticks_engine:/sticks-engine:ro
+    # This docker's own caller key for the shared engine, minted by the server agent at create_docker (sticks-server
+    # caller-keys.ts). Nothing of the engine's own (its secret, auth or content keys) is ever in a tenant docker.
+    secrets: [engine_secret]
     depends_on:
       db:
         condition: service_healthy
@@ -83,8 +84,10 @@ volumes:
   tenant-db-data:
   tenant-redis-data:
   tenant-sites:
-  rokct_sticks_engine:
-    external: true
+
+secrets:
+  engine_secret:
+    file: ./engine_secret
 
 networks:
   # Created once per host by the hub bring-up (`docker network create

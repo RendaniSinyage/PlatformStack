@@ -103,14 +103,21 @@ first_site() {
   return 1
 }
 
-# The server's shared Sticks engine (Ray 2026-12-07: one engine docker per server; no docker bundles one). When its
-# data volume is mounted read-only at /sticks-engine (its engine secret is there), this docker is linked to it: Pulsar
-# calls it at STICKS_ENGINE_URL and listens for its calls on the docker network (STICKS_PULSAR_LISTEN), and tells it
-# that address (STICKS_PULSAR_ADVERTISE) when a tenant registers. Anything set in the environment wins.
+# The server's shared Sticks engine (Ray 2026-12-07: one engine docker per server; no docker bundles one). A tenant
+# docker holds only its own caller key, at /run/secrets/engine_secret (minted by the server agent); the hub, which is
+# ours, may instead mount the engine's volume read-only at /sticks-engine. With either, this docker is linked: Pulsar
+# calls the engine at STICKS_ENGINE_URL and listens for its calls on the docker network (STICKS_PULSAR_LISTEN), and
+# tells it that address (STICKS_PULSAR_ADVERTISE) when a tenant registers. Anything set in the environment wins.
 # STICKS_LINK=0 turns this off.
 sticks_link() {
   [ "${STICKS_LINK:-1}" = 0 ] && return 0
-  : "${STICKS_ENGINE_SECRET_FILE:=/sticks-engine/secrets/engine_secret}"
+  if [ -z "${STICKS_ENGINE_SECRET_FILE:-}" ]; then
+    if [ -s /run/secrets/engine_secret ]; then
+      STICKS_ENGINE_SECRET_FILE=/run/secrets/engine_secret
+    else
+      STICKS_ENGINE_SECRET_FILE=/sticks-engine/secrets/engine_secret
+    fi
+  fi
   # The engine makes its secret on its first start: wait for it a little when its volume is mounted.
   if [ -d /sticks-engine ]; then
     for _ in $(seq 1 30); do
