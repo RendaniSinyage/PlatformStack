@@ -9,6 +9,8 @@ x-db-env: &db-env
   IGNITION_DB_PORT: "5432"
   IGNITION_DB_ROOT_USER: postgres
   IGNITION_DB_ROOT_PASSWORD: ${PULSAR_DB_ROOT_PASSWORD:?set PULSAR_DB_ROOT_PASSWORD}
+  # serve on Granian (Rust HTTP server, core #1838); "wsgiref" rolls back to the stdlib server
+  PULSAR_HTTP_SERVER: ${PULSAR_HTTP_SERVER:-granian}
 
 services:
   postgres:
