@@ -1,0 +1,17 @@
+creds_source=production.env host_set=y user_set=y pass_set=y
+Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
+### BLOCKLIST
+350:  .ifdef CHECK_RCPT_LOCAL_ACL_FILE
+351:  .include CHECK_RCPT_LOCAL_ACL_FILE
+active
+-- test spamhaus test IP 127.0.0.2 lookup:
+Host 2.0.0.127.zen.spamhaus.org not found: 3(NXDOMAIN)
+### COPIES ON SERVER
+-- /var/mail/hello
+-- /var/mail/mail
+-- /var/mail/ubuntu
+### QUEUE fetola
+### ALL fetola in logs (incl rejects) last 10d
+2026-11-30 08:35:26 1xXwr6-0000000BqpZ-2bJQ <= jsimrie@fetola.co.za H=mail-westeuropeazon11021104.outbound.protection.ou
+2026-11-30 09:33:58 1xXxll-0000000C01Z-1rGV <= jsimrie@fetola.co.za H=mail-northeuropeazon11020106.outbound.protection.o
+2026-11-30 09:34:00 1xXxln-0000000C01x-3u6s <= jsimrie@fetola.co.za H=mail-westeuropeazon11020118.outbound.protection.ou
