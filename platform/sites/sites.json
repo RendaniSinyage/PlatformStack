@@ -16,7 +16,7 @@
       "repo": "https://github.com/RokctAI/Juvo-platforms",
       "ref": "main",
       "domains": [
-        "juvo.cortexagency.co"
+        "platform.juvo.app"
       ],
       "memory": "512m",
       "app": "CUSTOMER"
