@@ -136,6 +136,12 @@ serve | worker | scheduler)
   shift || true
   wait_db
   [ -n "${PULSAR_SITE:-}" ] && make_site "$PULSAR_SITE" && apply_conf_env "$PULSAR_SITE"
+  # Every image update may bring new DocTypes or columns (SDK doctype_specs.json): an existing site only got them
+  # at new-site, so the hub ran without tables like Error Log. serve migrates its site on each start (worker and
+  # scheduler start together and wait on serve's site, so only one runs it). Never drops; a failure is loud, not fatal.
+  if [ "$cmd" = serve ] && [ -n "${PULSAR_SITE:-}" ]; then
+    ign migrate "$PULSAR_SITE" || echo "ERROR: ign migrate $PULSAR_SITE failed; new tables or columns are missing" >&2
+  fi
   if [ -z "${IGNITION_SITE:-}" ]; then
     until site="$(first_site)"; do sleep 5; done
     # serve with no IGNITION_SITE serves every site by Host header (a shared tenant docker);
