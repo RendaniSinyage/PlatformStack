@@ -698,19 +698,13 @@ jobs:
           tar -C platform -cz docker-compose.yml docker-compose.sites.yml docker-compose.sticks-engine.yml sites/sites.json sites/routes \
             pulsar/ingress juvo-shell mail scripts | RUN \
             "mkdir -p /home/frappe/PlatformStack/platform && tar -xz -C /home/frappe/PlatformStack/platform"
-          # Token for private site repos (optional): Occultation SITES_GIT_TOKEN, over stdin, never printed.
-          SITES_TOKEN=$( [ -f "$ENV_FILE" ] && grep -E '^SITES_GIT_TOKEN=' "$ENV_FILE" | head -1 | cut -d= -f2- || true )
-          printf '%s' "$SITES_TOKEN" | RUN \
-            "umask 077 && cat > /home/frappe/PlatformStack/platform/sites/.git_token"
-          unset SITES_TOKEN
           # Per-site env (Ray, 2026-11-27): Occultation keeps one website block with ${APP_*} placeholders;
           # site_env.py fills them from each site's app block (sites.json "app") and writes
-          # sites/<name>.env, used at build time (NEXT_PUBLIC_*) and at run time. Values never printed.
+          # sites/<name>.env, used at build time on this runner (NEXT_PUBLIC_*) and at run time. Values never printed.
           SITE_ENV_DIR=$(mktemp -d)
           if [ -f "$ENV_FILE" ]; then python3 platform/scripts/site_env.py "$ENV_FILE" "$SITE_ENV_DIR"; else python3 platform/scripts/site_env.py /dev/null "$SITE_ENV_DIR"; fi
           (cd "$SITE_ENV_DIR" && tar -cz -- *.env) | RUN \
             "umask 077 && mkdir -p /home/frappe/PlatformStack/platform/sites && tar -xz -C /home/frappe/PlatformStack/platform/sites"
-          rm -rf "$SITE_ENV_DIR"
           # Auth.js AUTH_SECRET per site: made once on the server (sites/.auth_secret_<name>, kept across deploys so
           # sessions survive) and appended to sites/<name>.env, which the step above rewrites each deploy. Never printed.
           RUN "cd /home/frappe/PlatformStack/platform/sites && umask 077 && for f in *.env; do n=\${f%.env}; \
@@ -772,25 +766,25 @@ jobs:
             echo 'Restarting rokct-ingress so it reads the shipped ingress script and the new container addresses' &&
             docker compose restart ingress
           "
-          # Next.js sites (compose profile "sites"): after the hub is up, one build at a time; a failure is a warning.
-          # Each site's current commit (SITE_SHA_<NAME>), so a new commit on its ref is rebuilt, not served from cache.
-          SITE_SHAS=""
-          while read -r V REPO REF; do
-            SHA=$(git -c "http.extraheader=Authorization: Basic $(printf 'x-access-token:%s' "$GRAVITY_PAT" | base64 -w0)" ls-remote "$REPO" "refs/heads/$REF" 2>/dev/null | cut -c1-40)
-            [ -n "$SHA" ] && SITE_SHAS="$SITE_SHAS $V=$SHA"
-          done < <(python3 platform/scripts/sites.py --build-list)
+          # Next.js sites (Ray 2026-12-08): built in GitHub CI and pushed to GHCR, never on the VPS. A merge in a
+          # site's repo builds and ships it (deploy-site.yml); here we only build a site that has no image yet
+          # (a new sites.json entry), then the VPS pulls and restarts each site. A failed site is a warning.
+          echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin >/dev/null
+          while read -r S_NAME S_REPO S_REF S_URL; do
+            docker manifest inspect "ghcr.io/rokctai/site-$S_NAME:latest" >/dev/null 2>&1 && continue
+            SHA=$(git -c "http.extraheader=Authorization: Basic $(printf 'x-access-token:%s' "$GRAVITY_PAT" | base64 -w0)" ls-remote "$S_REPO" "refs/heads/$S_REF" | cut -c1-40)
+            GIT_TOKEN="$GRAVITY_PAT" bash platform/scripts/site_image.sh "$S_NAME" "$S_REPO" "$SHA" "$S_URL" "$SITE_ENV_DIR/$S_NAME.env" \
+              || echo "::warning title=Sites runner::site-$S_NAME failed to build"
+          done < <(python3 platform/scripts/sites.py --image-list)
+          rm -rf "$SITE_ENV_DIR"
           RUN "
             cd /home/frappe/PlatformStack/platform &&
-            # One site at a time: COMPOSE_PARALLEL_LIMIT does not limit builds, and several Next.js builds at once
-            # filled RAM and swap on the 8 GB VPS (load 46, SSH dropped, every site 502).
-            # Each rebuild leaves the old image untagged and adds build cache; clear both around the builds,
-            # or the 72 GB disk fills (2026-12-08: 43 dangling images + 11.6 GB cache, rokct.ai build hit ENOSPC).
-            docker image prune -f >/dev/null && docker builder prune -f --keep-storage 4GB >/dev/null &&
             for svc in \$(docker compose --profile sites config --services | grep '^site-'); do
-              env $SITE_SHAS docker compose --profile sites up -d --build \$svc || echo \"::warning title=Sites runner::\$svc failed to build or start\"
+              (docker compose --profile sites pull -q \$svc && docker compose --profile sites up -d \$svc) || echo \"::warning title=Sites runner::\$svc failed to pull or start\"
             done
-            docker image prune -f >/dev/null && docker builder prune -f --keep-storage 4GB >/dev/null
-          " || echo "::warning title=Sites runner::A Next.js site failed to build or start; the hub deploy is unaffected. See the deploy log."
+            # The replaced site images are untagged now that the new containers run; clear them.
+            docker image prune -f >/dev/null
+          " || echo "::warning title=Sites runner::A Next.js site failed to start; the hub deploy is unaffected. See the deploy log."
           echo "✅ Control plane successfully deployed and restarted on Master VPS!"
 
       - name: Save Master VPS host key
