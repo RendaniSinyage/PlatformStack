@@ -70,6 +70,9 @@ services:
           memory: 2G
     volumes:
       - pulsar-hub-data:/srv/pulsar
+      # The server's shared engine (docker-compose.sticks-engine.yml), read-only: the entrypoint's sticks_link finds
+      # its engine_secret here and links the hub (STICKS_ENGINE_URL=http://sticks-engine:3100). Hub only, never tenants.
+      - sticks-engine-data:/sticks-engine:ro
     networks:
       - default
       - rokct_tenants
@@ -252,6 +255,9 @@ services:
 
 volumes:
   pulsar-hub-data:
+  sticks-engine-data:
+    external: true
+    name: sticks-engine_sticks-engine-data
   # Volumes of the old Frappe hub, kept so their data is not lost (hub-mail mounts the exim4 ones).
   control-db-data:
   control-redis-data:
