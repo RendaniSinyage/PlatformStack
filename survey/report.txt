@@ -1,16 +1,8 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-rokct-sticks-engine Up About a minute (healthy)
-sticks-engine-model-gateway-1 Up About a minute
-platform-app-1 Up 4 minutes (healthy)
-sticks-engine-postgres-1 Up 23 hours (healthy)
-== env
-IGNITION_ADMIN_EMAIL=<set>
-STICKS_GATEWAY_KEY=<set>
-STICKS_GATEWAY_URL=<set>
-== status
-{"message": {"version": "2.5.38", "commit": "ee3c7d7", "uptime_seconds": 243, "ok": true, "checks": {"api": true, "database": true, "sticks_engine": true, "mail": true}}}
-== gateway
-200 {"model":"claude-haiku-4-5-20251001","id":"msg_011ChpvD4pS4xiiuCpbkwSsy","type":"message","role":"assistant","content":[{"type":"text","text":"Hi! 👋 How can I help you today?"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":9,"cache_creat
-== login
-200 b'{"data": {"token": "MKRJS6I8GB6DpXQGTmTk6SBXPyLvrV7kbdABKt34scg", "user": "Administrator", "access_token": "524f4963e7ef46c789c01fb4b60ba859:pYQ2cJGVp'
+doctype|character varying(140)||not null|
+name|character varying(140)||not null|
+data|text||not null|
+Pulsar Session|1
+Replay Session|54
+User Session|1
