@@ -1,95 +1,37 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== certs
-* 
-mail.juvo.app
-mail.rokct.ai
-mail.usesticks.com
-platform.juvo.app
-platform.usesticks.com
-polaris.cortexagency.co
-rokct.ai
-southriver.cortexagency.co
-sticks.cortexagency.co
-supacharge.school
-telephony.cortexagency.co
-usesticks.com
-www.cortexagency.co
-www.usesticks.com
-cortexagency.co Mar  7 20:24:07 2027 GMT
-juvo.cortexagency.co Mar  7 23:29:00 2027 GMT
-mail.juvo.app Dec 11 16:36:43 2026 GMT
-mail.rokct.ai Dec 10 23:01:47 2026 GMT
-mail.usesticks.com Mar  8 00:08:55 2027 GMT
-platform.juvo.app Mar  8 00:09:05 2027 GMT
-platform.usesticks.com Mar  7 20:23:48 2027 GMT
-polaris.cortexagency.co Mar  7 23:29:32 2027 GMT
-rokct.ai Mar  8 07:39:16 2027 GMT
-southriver.cortexagency.co Mar  7 23:29:42 2027 GMT
-sticks.cortexagency.co Mar  7 23:29:23 2027 GMT
-supacharge.school Mar  7 20:23:56 2027 GMT
-telephony.cortexagency.co Mar  7 23:29:11 2027 GMT
-usesticks.com Mar  7 20:24:29 2027 GMT
-www.cortexagency.co Mar  7 20:24:17 2027 GMT
-www.usesticks.com Mar  7 20:24:38 2027 GMT
-== hub-cert log tail
-Requesting a certificate for mail.usesticks.com
-Certificate is saved at: /etc/letsencrypt/live/mail.usesticks.com/fullchain.pem
-Key is saved at:         /etc/letsencrypt/live/mail.usesticks.com/privkey.pem
-Failed to renew certificate mail.juvo.app with error: Some challenges have failed.
-Failed to renew certificate mail.rokct.ai with error: Some challenges have failed.
-  /etc/letsencrypt/live/mail.juvo.app/fullchain.pem (failure)
-  /etc/letsencrypt/live/mail.rokct.ai/fullchain.pem (failure)
-== dns
-mail.rokct.ai 2001:41d0:701:1100::56aa 
-mail.juvo.app 127.0.1.1 
-mail.usesticks.com 2001:41d0:701:1100::56aa 
-== disk by docker
+== renewal conf (before)
+authenticator = standalone
+authenticator = standalone
+== reissue via webroot
+Hook 'deploy-hook' reported error code 127
+Hook 'deploy-hook' ran with error output:
+Successfully received certificate.
+Certificate is saved at: /etc/letsencrypt/live/mail.rokct.ai/fullchain.pem
+notAfter=Mar  8 14:07:25 2027 GMT
+Hook 'deploy-hook' reported error code 127
+Hook 'deploy-hook' ran with error output:
+Successfully received certificate.
+Certificate is saved at: /etc/letsencrypt/live/mail.juvo.app/fullchain.pem
+notAfter=Mar  8 14:07:33 2027 GMT
+== gravity off
+removed
+gravity images removed
+== disk before
+/dev/sda1        72G   50G   22G  70% /
+rm rokct/site-rokctai:main
+rm rokct/site-hosting:main
+rm rokct/site-telephony:main
+rm rokct/site-supacharge:main
+rm rokct/site-polaris:main
+rm rokct/site-sticks:main
+rm rokct/site-juvo-platforms:main
+Total:	17.86GB
+Total reclaimed space: 0B
+== disk after
+/dev/sda1        72G   32G   40G  45% /
 TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
-Images          32        22        26.36GB   19.27GB (73%)
-Containers      31        25        17.82MB   712.4kB (3%)
+Images          23        21        21.43GB   19.05GB (88%)
+Containers      30        24        15.98MB   712.4kB (4%)
 Local Volumes   14        14        725.5MB   0B (0%)
-Build Cache     170       0         17.86GB   12.5GB
-== images
-busybox:1 4.45MB 6 months ago
-certbot/certbot:v2.11.0 117MB 2 years ago
-ghcr.io/elie222/rakazo/app:edge 4.09GB 4 weeks ago
-ghcr.io/elie222/rakazo/computer:edge 1.63GB 4 weeks ago
-ghcr.io/rokctai/occultation/gravity:latest 301MB 16 minutes ago
-ghcr.io/rokctai/occultation/gravity:previous 301MB 2 hours ago
-ghcr.io/rokctai/occultation/pulsar-hub:latest 962MB 24 minutes ago
-ghcr.io/rokctai/occultation/pulsar-hub:previous 962MB 2 hours ago
-ghcr.io/rokctai/occultation/pulsar-ocr:latest 1.66GB 18 minutes ago
-ghcr.io/rokctai/occultation/pulsar-ocr:previous 1.66GB 2 hours ago
-ghcr.io/rokctai/occultation/rpanel-db:latest 526MB 3 months ago
-ghcr.io/rokctai/occultation/rpanel-db:previous 526MB 3 months ago
-ghcr.io/rokctai/occultation/sticks-engine:latest 3.06GB 22 minutes ago
-ghcr.io/rokctai/site-hosting:latest 809MB 4 minutes ago
-ghcr.io/rokctai/site-juvo-platforms:latest 937MB 3 hours ago
-ghcr.io/rokctai/site-polaris:latest 765MB 3 hours ago
-ghcr.io/rokctai/site-rokctai:latest 1.78GB 3 hours ago
-ghcr.io/rokctai/site-sticks:latest 733MB 36 minutes ago
-ghcr.io/rokctai/site-supacharge:latest 1GB 3 hours ago
-ghcr.io/rokctai/site-telephony:latest 795MB 2 hours ago
-nginx:1.27.3-alpine 47MB 2 years ago
-pgvector/pgvector:pg15 432MB 9 months ago
-redis:7-alpine 39.6MB 4 weeks ago
-rokct/hub-mail:local 193MB 5 hours ago
-rokct/juvo-shell:main 937MB 3 hours ago
-rokct/site-hosting:main 809MB 4 hours ago
-rokct/site-juvo-platforms:main 937MB 5 hours ago
-rokct/site-polaris:main 765MB 4 hours ago
-rokct/site-rokctai:main 1.78GB 4 hours ago
-rokct/site-sticks:main 731MB 4 hours ago
-rokct/site-supacharge:main 1GB 4 hours ago
-rokct/site-telephony:main 795MB 4 hours ago
-== big dirs
-8.0K	/tmp
-16K	/home/hello
-156K	/home/ubuntu
-24M	/home/frappe
-1.5G	/var/log
-== worker email error
-2026-12-08 14:54:41,919 pulsar.error_capture error fe5f13fb102c79f40ecc8cb4c7a3c12e at framework/pulsar/email_receive.py:receive_accounts:225 request=job-a3cb8ec163ad4fafa9a2a8ffefd0ee9c
-== gravity
-ghcr.io/rokctai/occultation/gravity:latest platform /home/frappe/PlatformStack/platform always
+Build Cache     0         0         0B        0B
