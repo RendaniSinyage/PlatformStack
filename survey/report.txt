@@ -1,8 +1,47 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-rokct-sticks-engine Up 8 minutes (healthy)
-rokct-ingress Up 8 minutes
-platform-hub-mail-1 Up 11 minutes
-sticks-engine-postgres-1 Up 18 hours (healthy)
-220 mail.usesticks.com ESMTP Exim 4.96 Tue, 08 Dec 2026 15:53:44 +0000
-/dev/sda1        72G   35G   37G  49% /
+== containers
+db-service|Exited (255) 5 months ago
+platform-app-1|Up 11 minutes (healthy)
+platform-app-scheduler-1|Up 11 minutes
+platform-app-worker-1|Up 11 minutes
+platform-db-1|Up 19 hours (healthy)
+platform-hub-cert-1|Up 15 hours
+platform-hub-mail-1|Up 11 minutes
+platform-juvo-shell-1|Up 11 minutes
+platform-ocr-1|Up 11 minutes (healthy)
+platform-redis-1|Up 19 hours
+platform-site-hosting-1|Up 19 minutes
+platform-site-juvo-platforms-1|Up 4 hours
+platform-site-polaris-1|Up 4 hours
+platform-site-rokctai-1|Up 24 seconds
+platform-site-sticks-1|Up 2 hours
+platform-site-supacharge-1|Up 4 hours
+platform-site-telephony-1|Up 4 hours
+rakazo-api-1|Up 5 hours (healthy)
+rakazo-bot-cmw3fmi8m7v1e4v2wo8v112er|Exited (0) 4 weeks ago
+rakazo-bot-team-4b0e24874064e84f9b8b3978133912da|Exited (0) 11 days ago
+rakazo-computer-1|Exited (0) 4 weeks ago
+rakazo-data-init-1|Exited (0) 4 weeks ago
+rakazo-migrate-1|Exited (0) 4 weeks ago
+rakazo-postgres-1|Up 3 weeks (healthy)
+rakazo-supervisor-1|Up 3 weeks (healthy)
+rakazo-web-1|Up 3 weeks
+rakazo-worker-1|Up 3 weeks (healthy)
+rokct-ingress|Up 9 minutes
+rokct-sticks-engine|Up 9 minutes (healthy)
+sticks-engine-postgres-1|Up 19 hours (healthy)
+== restarts
+/rakazo-api-1 1
+== mail
+220 mail.usesticks.com ESMTP Exim 4.96 Tue, 08 Dec 2026 16:35:11 +0000
+== certs
+== disk
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        72G   35G   38G  48% /
+== mem
+               total        used        free      shared  buff/cache   available
+Mem:            7750        3352         214          26        4515        4398
+Swap:           4095        1389        2706
+NAME      TYPE SIZE USED PRIO
+/swapfile file   4G 1.4G   -2
