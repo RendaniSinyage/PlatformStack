@@ -43,7 +43,7 @@ services:
       args:
         SHELL_REPO: "https://github.com/RokctAI/Juvo-platforms"
         SHELL_REF: "main"
-        NEXT_PUBLIC_SITE_URL: "https://juvo.cortexagency.co"
+        NEXT_PUBLIC_SITE_URL: "https://platform.juvo.app"
         SHELL_SHA: "${SITE_SHA_JUVO_PLATFORMS:-}"
       secrets:
         - git_token
