@@ -140,7 +140,7 @@ serve | worker | scheduler)
   # at new-site, so the hub ran without tables like Error Log. serve migrates its site on each start (worker and
   # scheduler start together and wait on serve's site, so only one runs it). Never drops; a failure is loud, not fatal.
   if [ "$cmd" = serve ] && [ -n "${PULSAR_SITE:-}" ]; then
-    ign migrate "$PULSAR_SITE" || echo "ERROR: ign migrate $PULSAR_SITE failed; new tables or columns are missing" >&2
+    ign migrate "$PULSAR_SITE" --engine pulsar || echo "ERROR: ign migrate $PULSAR_SITE failed; new tables or columns are missing" >&2
   fi
   if [ -z "${IGNITION_SITE:-}" ]; then
     until site="$(first_site)"; do sleep 5; done
