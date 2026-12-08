@@ -769,7 +769,7 @@ jobs:
           # Next.js sites (Ray 2026-12-08): built in GitHub CI and pushed to GHCR, never on the VPS. A merge in a
           # site's repo builds and ships it (deploy-site.yml); here we only build a site that has no image yet
           # (a new sites.json entry), then the VPS pulls and restarts each site. A failed site is a warning.
-          echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin >/dev/null
+          printf %s "$GRAVITY_PAT" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin >/dev/null
           while read -r S_NAME S_REPO S_REF S_URL; do
             docker manifest inspect "ghcr.io/rokctai/site-$S_NAME:latest" >/dev/null 2>&1 && continue
             SHA=$(git -c "http.extraheader=Authorization: Basic $(printf 'x-access-token:%s' "$GRAVITY_PAT" | base64 -w0)" ls-remote "$S_REPO" "refs/heads/$S_REF" | cut -c1-40)
