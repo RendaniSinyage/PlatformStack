@@ -1,28 +1,26 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-Traceback (most recent call last):
-  File "<frozen runpy>", line 203, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "/opt/pulsar/framework/pulsar/ignition/__main__.py", line 19, in <module>
-    sys.exit(main())
-             ~~~~^^
-  File "/opt/pulsar/framework/pulsar/ignition/cli.py", line 187, in main
-    dispatch(runner or Runner(a.root), a, out)
-    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/pulsar/framework/pulsar/ignition/cli.py", line 138, in dispatch
-    runner.migrate(a.site, engine=a.engine)
-    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/pulsar/framework/pulsar/ignition/runner.py", line 258, in migrate
-    self.ops.migrate(validate_site(site))
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/pulsar/framework/pulsar/ignition/frappe_ops.py", line 130, in migrate
-    self._connect(site)
-    ~~~~~~~~~~~~~^^^^^^
-  File "/opt/pulsar/framework/pulsar/ignition/frappe_ops.py", line 65, in _connect
-    frappe = self.load("frappe")
-  File "/opt/pulsar/framework/pulsar/ignition/frappe_ops.py", line 55, in __call__
-    return importlib.import_module(name)
-           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
-  File "/usr/local/lib/python3.13/importlib/__init__.py", line 88, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pulsar_migrations
+pg_user_mapping
+pg_statio_user_sequences
+pg_user
+pg_stat_xact_user_tables
+pg_stat_user_tables
+pg_statio_user_tables
+pg_stat_user_indexes
+pg_statio_user_indexes
+pg_stat_user_functions
+pg_stat_xact_user_functions
+pg_user_mappings
+user_defined_types
+_pg_user_mappings
+user_mapping_options
+user_mappings
+pulsar_queue
+pulsar_cron
+pulsar_cache
+tabPOS Profile User
+ERROR:  relation "tabUser" does not exist
+LINE 1: select name, creation, enabled, user_type from "tabUser" ord...
+                                                       ^
+SSH_EXIT=1
