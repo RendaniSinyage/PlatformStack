@@ -1,6 +1,5 @@
 #!/bin/bash
-Q(){ docker exec platform-db-1 sh -c "psql -U \${POSTGRES_USER:-postgres} -d p_platform_usesticks_com_a96ced1e -Atc \"$1\"" 2>&1; }
-for t in "tabError Log" "tabAPI Error Log" "tabTenant Error Log"; do echo "== $t"; Q "select count(*), max(creation) from \\\"$t\\\"" ; done
-echo "== Error Log cols"; Q "select column_name from information_schema.columns where table_name='tabError Log'" | tr '\n' ' '
-echo; echo "== Error Log by method"; Q "select method, count(*), max(creation) from \\\"tabError Log\\\" group by 1 order by 2 desc limit 10"
-echo "== latest email error"; Q "select left(error,1500) from \\\"tabError Log\\\" where error ilike '%receive_accounts%' or method ilike '%receive%' order by creation desc limit 1" | grep -viE 'password|secret|token'
+C=platform-app-worker-1
+F=$(docker exec $C sh -c 'find / -path /proc -prune -o -name error_capture.py -print 2>/dev/null | grep pulsar | head -1'); echo "$F"
+docker exec $C sh -c "grep -nE 'def |open\(|insert|Error Log|path|dir' $F | head -40"
+docker exec $C sh -c 'grep -rl fe5f13fb102c79f40ecc8cb4c7a3c12e / --include=*.log --include=*.json --include=*.jsonl 2>/dev/null | head -3'
