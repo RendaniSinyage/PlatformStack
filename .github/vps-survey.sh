@@ -1,14 +1,7 @@
 #!/bin/bash
-echo "== renewal conf (before)"; for d in mail.rokct.ai mail.juvo.app; do sudo docker exec platform-hub-cert-1 grep -E "authenticator|webroot_path|standalone" /etc/letsencrypt/renewal/$d.conf; done
-echo "== reissue via webroot"
-for d in mail.rokct.ai mail.juvo.app; do
-  sudo docker exec platform-hub-cert-1 certbot certonly --webroot -w /var/www/acme --non-interactive --agree-tos --register-unsafely-without-email --force-renewal --cert-name $d -d $d 2>&1 | grep -E "Successfully|saved|error|Detail|failed" | head -4
-  sudo docker exec platform-hub-cert-1 sh -c "openssl x509 -enddate -noout -in /etc/letsencrypt/live/$d/cert.pem"
-done
-echo "== gravity off"; cd /home/frappe/PlatformStack/platform && sudo docker stop gravity-syncer >/dev/null && sudo docker rm gravity-syncer >/dev/null && echo removed
-sudo docker rmi ghcr.io/rokctai/occultation/gravity:latest ghcr.io/rokctai/occultation/gravity:previous >/dev/null 2>&1; echo gravity images removed
-echo "== disk before"; df -h / | tail -1
-for i in $(sudo docker images --format '{{.Repository}}:{{.Tag}}' | grep -E '^rokct/site-'); do sudo docker rmi "$i" >/dev/null 2>&1 && echo "rm $i"; done
-sudo docker builder prune -af | tail -1
-sudo docker image prune -f | tail -1
-echo "== disk after"; df -h / | tail -1; sudo docker system df
+echo "== engine nets"; sudo docker inspect -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}} {{$v.Aliases}}; {{end}}' rokct-sticks-engine
+echo "== ingress nets"; sudo docker inspect -f '{{range $k,$v := .NetworkSettings.Networks}}{{$k}}; {{end}}' rokct-ingress
+echo "== ingress conf sticks"; sudo docker exec rokct-ingress sh -c 'grep -rn "sticks-engine" /etc/nginx/ | head -10'
+echo "== ingress resolve"; sudo docker exec rokct-ingress sh -c 'getent hosts sticks-engine rokct-sticks-engine; wget -qO- -T5 http://sticks-engine:3100/health 2>&1 | head -c 200; echo; wget -qO- -T5 http://rokct-sticks-engine:3100/health 2>&1 | head -c 200'
+echo "== engine listen"; sudo docker exec rokct-sticks-engine sh -c 'wget -qO- -T5 http://127.0.0.1:3100/health 2>&1 | head -c 200 || curl -s http://127.0.0.1:3100/health | head -c 200'
+echo "== ingress err"; sudo docker logs --since 30m rokct-ingress 2>&1 | grep -i "sticks-engine" | tail -5
