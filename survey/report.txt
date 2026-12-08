@@ -1,57 +1,16 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-/etc/exim4:
-acl_rcpt_local
-conf.d
-dkim
-dkim_keys
-exim4.conf.template
-passwd
-passwd.client
-srs_secret
-tls
-update-exim4.conf.conf
--- /etc/exim4/conf.d/acl/30_exim4-config_check_rcpt
-CHECK_RCPT_LOCAL_LOCALPARTS = ^[.] : ^.*[@%!/|`#&?]
-CHECK_RCPT_REMOTE_LOCALPARTS = ^[./|] : ^.*[@%!`#&?] : ^.*/\\.\\./
-  # CHECK_RCPT_REMOTE_LOCALPARTS = ^[./|] : ^.*[@%!`#&?] : ^.*/\\.\\./
-  # this instead of !verify = reverse_host_lookup to catch deferrals
--- /etc/exim4/conf.d/router/600_exim4-config_userforward
-  debug_print = "R: userforward for $local_part@$domain"
-  syntax_errors_to = real-$local_part@$domain
--- /etc/exim4/conf.d/router/150_exim4-config_catch_all_forward
-catch_all_forward:
-  domains = juvo.app:rokct.ai:supacharge.school:usesticks.com:cortexagency.co
-  data = sinyage@gmail.com
--- /etc/exim4/conf.d/router/850_exim4-config_lowuid
-               ${if and{{! match_ip{$sender_host_address}{:@[]}}\
-  debug_print = "R: lowuid_aliases for $local_part@$domain (UID $local_user_uid)"
--- /etc/exim4/conf.d/router/400_exim4-config_system_aliases
-  debug_print = "R: system_aliases for $local_part@$domain"
--- /etc/exim4/conf.d/router/860_postmaster_abuse
-  data = sinyage@gmail.com
-  data = sinyage@gmail.com
--- /etc/exim4/conf.d/router/mmm_mail4root
-  debug_print = "R: mail4root for $local_part@$domain"
--- /etc/exim4/conf.d/transport/35_exim4-config_address_directory
-  debug_print = "T: address_directory for $local_part@$domain"
-archive_dir = /etc/letsencrypt/archive/platform.usesticks.com
-cert = /etc/letsencrypt/live/platform.usesticks.com/cert.pem
-privkey = /etc/letsencrypt/live/platform.usesticks.com/privkey.pem
-chain = /etc/letsencrypt/live/platform.usesticks.com/chain.pem
-fullchain = /etc/letsencrypt/live/platform.usesticks.com/fullchain.pem
-platform.usesticks.com = /var/www/acme
-archive_dir = /etc/letsencrypt/archive/www.usesticks.com
-cert = /etc/letsencrypt/live/www.usesticks.com/cert.pem
-privkey = /etc/letsencrypt/live/www.usesticks.com/privkey.pem
-chain = /etc/letsencrypt/live/www.usesticks.com/chain.pem
-fullchain = /etc/letsencrypt/live/www.usesticks.com/fullchain.pem
-www.usesticks.com = /var/www/acme
-archive_dir = /etc/letsencrypt/archive/mail.usesticks.com
-cert = /etc/letsencrypt/live/mail.usesticks.com/cert.pem
-privkey = /etc/letsencrypt/live/mail.usesticks.com/privkey.pem
-chain = /etc/letsencrypt/live/mail.usesticks.com/chain.pem
-fullchain = /etc/letsencrypt/live/mail.usesticks.com/fullchain.pem
-mail.usesticks.com = /var/www/acme
-archive_dir = /etc/letsencrypt/archive/usesticks.com
-cert = /etc/letsencrypt/live/usesticks.com/cert.pem
+rokct-sticks-engine Up About a minute (healthy)
+sticks-engine-model-gateway-1 Up About a minute
+platform-app-1 Up 4 minutes (healthy)
+sticks-engine-postgres-1 Up 23 hours (healthy)
+== env
+IGNITION_ADMIN_EMAIL=<set>
+STICKS_GATEWAY_KEY=<set>
+STICKS_GATEWAY_URL=<set>
+== status
+{"message": {"version": "2.5.38", "commit": "ee3c7d7", "uptime_seconds": 243, "ok": true, "checks": {"api": true, "database": true, "sticks_engine": true, "mail": true}}}
+== gateway
+200 {"model":"claude-haiku-4-5-20251001","id":"msg_011ChpvD4pS4xiiuCpbkwSsy","type":"message","role":"assistant","content":[{"type":"text","text":"Hi! 👋 How can I help you today?"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":9,"cache_creat
+== login
+200 b'{"data": {"token": "MKRJS6I8GB6DpXQGTmTk6SBXPyLvrV7kbdABKt34scg", "user": "Administrator", "access_token": "524f4963e7ef46c789c01fb4b60ba859:pYQ2cJGVp'
