@@ -1,13 +1,12 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-rokct-sticks-engine|Up 17 minutes (healthy)
-rokct-ingress|Up 17 minutes
-platform-app-scheduler-1|Up 20 minutes
-platform-app-worker-1|Up 20 minutes
-platform-app-1|Up 20 minutes (healthy)
+rokct-sticks-engine|Up 22 minutes (healthy)
+platform-app-1|Up 25 minutes (healthy)
 sticks-engine-postgres-1|Up 21 hours (healthy)
+0
 ERROR:  relation "tabError Log" does not exist
 LINE 1: select method, count(*), max(creation) from "tabError Log" g...
                                                     ^
-0
-SSH_EXIT=1
+    self.ops.migrate(validate_site(site))
+  File "/opt/pulsar/framework/pulsar/ignition/frappe_ops.py", line 130, in migrate
+ERROR: ign migrate platform.usesticks.com failed; new tables or columns are missing
