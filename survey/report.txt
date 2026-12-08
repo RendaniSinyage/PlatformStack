@@ -1,12 +1,25 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-platform-site-supacharge-1 Up About a minute
-platform-site-hosting-1 Up About a minute
-platform-site-sticks-1 Up About a minute
-## hosting
-secret_set
-0
-## supacharge
-secret_set
-0
-SSH_EXIT=1
+### PORTS
+0.0.0.0:587 users:(("docker-proxy",pid=1255114,fd=8))
+0.0.0.0:25 users:(("docker-proxy",pid=1255077,fd=8))
+[::]:587 users:(("docker-proxy",pid=1255127,fd=8))
+[::]:25 users:(("docker-proxy",pid=1255084,fd=8))
+exim4 host: inactive
+platform-hub-mail-1 | Up 21 minutes
+[0;32m========================================[0m
+  Hostname:    [0;31m✗ MISMATCH[0m
+  PTR Record:  [0;31m✗ MISMATCH[0m
+  TLS Cert:    [0;32m✓ /etc/exim4/tls/fullchain.pem[0m
+  DKIM Keys:   [0;32m✓ Generated[0m
+  Port 25:     [0;32m✓ OK[0m
+[0;32m========================================[0m
+[0;32mConfiguration Complete.[0m
+### DKIM
+cortexagency.co
+juvo.app
+rokct.ai
+supacharge.school
+usesticks.com
+### banner
+220 mail.rokct.ai ESMTP Exim 4.96 Tue, 08 Dec 2026 00:24:40 +0000
