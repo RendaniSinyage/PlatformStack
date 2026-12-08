@@ -1,24 +1,24 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== platform-app-1
-PULSAR_SITE=platform.usesticks.com
-IGNITION_SMTP_HOST=mail.usesticks.com
-PULSAR_SITE_EXTRA={"app_role": "control", "tenant_domain": "usesticks.com", "tenant_engine": "pulsar", "host_name": "https://platform.usesticks.com", "tenants_data_path": "/srv/pulsar/tenants-data"}
-platform_default rokct_tenants 
-== platform-app-worker-1
-IGNITION_SMTP_HOST=mail.usesticks.com
-PULSAR_SITE=platform.usesticks.com
-PULSAR_SITE_EXTRA={"app_role": "control", "tenant_domain": "usesticks.com", "tenant_engine": "pulsar", "host_name": "https://platform.usesticks.com", "tenants_data_path": "/srv/pulsar/tenants-data"}
-IGNITION_SITE=platform.usesticks.com
-platform_default 
-== engine
-STICKS_ENGINE_URL=http://sticks-engine:3100
-STICKS_GATEWAY_URL=
-rokct_tenants sticks-engine_default 
-== ingress
-platform_default rokct_tenants 
-        rewrite ^/sticks-engine/(.*)$ /$1 break;
-    location /sticks-engine/ {
-    set $engine_up http://sticks-engine:3100;
-== tenants
-SSH_EXIT=1
+== engine env names
+STICKS_AUTO_MODELS
+== engine env set?
+ANTHROPIC_API_KEY empty
+OPENAI_API_KEY empty
+GEMINI_API_KEY empty
+OPENROUTER_API_KEY empty
+== secret files
+/data 
+ 
+44 better_auth_secret
+44 content_key
+49 db_password
+44 engine_secret
+44 meeting_key
+44 screen_secret
+44 supervisor_token
+44 updater_token
+== engine log key hints
+== cert dry
+Ask for help or search for solutions at https://community.letsencrypt.org. See the logfile /tmp/certbot-log-o5uho4y7/log or re-run Certbot with -v for more details.
+Ask for help or search for solutions at https://community.letsencrypt.org. See the logfile /tmp/certbot-log-n_qqem0k/log or re-run Certbot with -v for more details.
