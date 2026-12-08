@@ -1,0 +1,78 @@
+name: Deploy one site
+
+# A merge to main in a site's repo (sites.json) rebuilds and restarts only that site on the Master VPS
+# (Ray 2026-12-08). The site repo's own workflow sends repository_dispatch "site-deploy" with
+# client_payload.repo = "RokctAI/<repo>". The hub and other sites are not touched. Can also be run by hand.
+
+on:
+  repository_dispatch:
+    types: [site-deploy]
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "Site repo, e.g. RokctAI/polaris-web"
+        required: true
+        type: string
+
+concurrency:
+  group: deploy-site-${{ github.event.client_payload.repo || inputs.repo }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Checkout Occultation for Config Overrides
+        continue-on-error: true
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: RokctAI/Occultation
+          path: overrides/occultation
+          token: ${{ secrets.MONOREPO_PAT || github.token }}
+
+      - name: Restore Master VPS host key
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .vps-known-hosts
+          key: master-vps-known-hosts-${{ github.run_id }}
+          restore-keys: master-vps-known-hosts-
+
+      - name: Rebuild the site
+        env:
+          SITE_REPO: ${{ github.event.client_payload.repo || inputs.repo }}
+          SECRET_SSH_KEY: ${{ secrets.MASTER_VPS_SSH_KEY }}
+          SECRET_SSH_HOST: ${{ secrets.MASTER_VPS_HOST }}
+          GRAVITY_PAT: ${{ secrets.MONOREPO_PAT }}
+        run: |
+          set -e
+          case "$SITE_REPO" in RokctAI/*) ;; *) echo "::error::Not a RokctAI repo: $SITE_REPO"; exit 1;; esac
+          # The site sites.json names with this repo (case-insensitive); anything else is refused.
+          read -r S_NAME S_STATIC S_REF S_URL < <(python3 - "$SITE_REPO" <<'PY'
+          import json, sys
+          want = "https://github.com/" + sys.argv[1].lower()
+          for s in json.load(open("platform/sites/sites.json"))["sites"]:
+              if s["repo"].lower().rstrip("/") == want:
+                  print(s["name"], int(bool(s.get("static"))), s.get("ref", "main"), "https://" + s["domains"][0])
+                  break
+          PY
+          )
+          [ -n "$S_NAME" ] || { echo "::notice::$SITE_REPO is not a site in sites.json; nothing to deploy."; exit 0; }
+          . platform/scripts/vps_ssh.sh
+          if [ "$S_STATIC" = 1 ]; then
+            # Built here on the runner, never on the VPS; live copy swapped in one move (as deploy-master does).
+            d=$(mktemp -d)
+            git -C "$d" init -q && git -C "$d" fetch -q --depth 1 "https://github.com/$SITE_REPO" "$S_REF" && git -C "$d" checkout -q FETCH_HEAD
+            (cd "$d" && npm ci --no-audit --no-fund >/dev/null && NEXT_PUBLIC_SITE_URL="$S_URL" bash scripts/static-build.sh >/dev/null)
+            tar -C "$d/out" -cz . | RUN "set -e; s=/home/frappe/PlatformStack/platform/sites/static; mkdir -p \$s/.new-$S_NAME && tar -xz -C \$s/.new-$S_NAME && rm -rf \$s/.old-$S_NAME && if [ -d \$s/$S_NAME ]; then mv \$s/$S_NAME \$s/.old-$S_NAME; fi && mv \$s/.new-$S_NAME \$s/$S_NAME"
+          else
+            V=$(python3 platform/scripts/sites.py --build-list | awk -v r="https://github.com/$SITE_REPO" 'tolower($2)==tolower(r){print $1}')
+            SHA=$(git -c "http.extraheader=Authorization: Basic $(printf 'x-access-token:%s' "$GRAVITY_PAT" | base64 -w0)" ls-remote "https://github.com/$SITE_REPO" "refs/heads/$S_REF" | cut -c1-40)
+            # New container first; the old image is only cleared once the new one is running (Ray 2026-12-08).
+            RUN "cd /home/frappe/PlatformStack/platform && env $V=$SHA docker compose --profile sites up -d --build site-$S_NAME && docker image prune -f >/dev/null"
+          fi
+          echo "✅ $S_NAME deployed from $SITE_REPO"
