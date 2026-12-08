@@ -142,6 +142,7 @@ services:
       HUB_UPSTREAM: http://app:8000
     volumes:
       - ./pulsar/ingress/entrypoint.sh:/rokct/entrypoint.sh:ro
+      - ./pulsar/ingress/status:/rokct/status:ro
       - ./sites/routes:/rokct/routes:ro
       # Static sites (sites.json "static": true), built in CI by deploy-master: <name>/<en|af>.
       - ./sites/static:/srv/sites:ro
