@@ -1,12 +1,21 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== host exim fetola (all logs)
-2026-11-30 08:35:26 1xXwr6-0000000BqpZ-2bJQ <= jsimrie@fetola.co.za H=mail-westeuropeazon11021104.outbound.protection.outlook.com (AS8PR04CU009.outbound.protection.outlook.com) [52.101.70.104] P=esmtps X=TLS1.3:ECDHE_SECP384R1__ECDSA_SECP256R1_SHA256__AES_256_GCM:256 CV=no K S=36665 DKIM=fetola.co.za id=GV4PR02MB11374033DC294F936B179B7349B4E2@GV4PR02MB11374.eurprd02.prod.outlook.com     
-2026-11-30 09:33:58 1xXxll-0000000C01Z-1rGV <= jsimrie@fetola.co.za H=mail-northeuropeazon11020106.outbound.protection.outlook.com (DB3PR0202CU003.outbound.protection.outlook.com) [52.101.84.106] P=esmtps X=TLS1.3:ECDHE_SECP384R1__ECDSA_SECP256R1_SHA256__AES_256_GCM:256 CV=no K S=57577 DKIM=fetola.co.za id=GV4PR02MB113748883A7EBEEA92B891BF09B4E2@GV4PR02MB11374.eurprd02.prod.outlook.com     
-2026-11-30 09:34:00 1xXxln-0000000C01x-3u6s <= jsimrie@fetola.co.za H=mail-westeuropeazon11020118.outbound.protection.outlook.com (AM0PR83CU005.outbound.protection.outlook.com) [52.101.69.118] P=esmtps X=TLS1.3:ECDHE_SECP384R1__ECDSA_SECP256R1_SHA256__AES_256_GCM:256 CV=no K S=22642 DKIM=fetola.co.za id=GV4PR02MB11374EE4E5DBEB9EE6FB24E7E9B4E2@GV4PR02MB11374.eurprd02.prod.outlook.com     
-== host exim rejects since 20 Nov mentioning juvo
-2026-12-01 15:20:48 1xYPex-0000000GVBx-1vIc ** sinyage@gmail.com <hello@juvo.app> R=dnslookup T=remote_smtp_dkim H=gmail-smtp-in.l.google.com [192.178.223.26] X=TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256 CV=yes DN="CN=mx.google.com": SMTP error from remote mail server after pipelined end of data: 550-5.7.26 Your email has been blocked because the sender is unauthenticated.\n550-5.7.26 Gmail requires all senders to authenticate with either SPF or DKIM.\n550-5.7.26\n550-5.7.26  Authentication results:\n550-5.7.26  DKIM = did not pass\n550-5.7.26  SPF [sessiontelecoms.co.za] with ip: [<HOST>] = did not pass\n550-5.7.26\n550-5.7.26  For instructions on setting up authentication, go to\n550 5.7.26  https://support.google.com/mail/answer/81126#authentication ffacd0b85a97d-4ab742a2f01si72529010f8f.458 - gsmtp
-2026-12-03 13:34:33 1xZ6xD-00000005t5G-2ftP ** sinyage@gmail.com <hello@juvo.app> R=dnslookup T=remote_smtp_dkim H=gmail-smtp-in.l.google.com [192.178.223.26] X=TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256 CV=yes DN="CN=mx.google.com": SMTP error from remote mail server after end of data: 550-5.7.1 [<HOST>      12] Gmail has detected that this message is likely\n550-5.7.1 unsolicited mail. To reduce the amount of spam sent to Gmail, this\n550-5.7.1 message has been blocked. For more information, go to\n550 5.7.1  https://support.google.com/mail/?p=UnsolicitedMessageError ffacd0b85a97d-4ab70172ee6si81234713f8f.258 - gsmtp
-== hub-mail fetola
--- platform-hub-mail-1
-== hub-mail hello@juvo last
+== containers
+rokct-sticks-engine Up About an hour (healthy) ghcr.io/rokctai/occultation/sticks-engine:latest
+platform-app-worker-1 Up About an hour ghcr.io/rokctai/occultation/pulsar-hub:latest
+platform-app-scheduler-1 Up About an hour ghcr.io/rokctai/occultation/pulsar-hub:latest
+platform-app-1 Up About an hour (healthy) ghcr.io/rokctai/occultation/pulsar-hub:latest
+rokct-ingress Up About an hour nginx:1.27.3-alpine
+sticks-engine-postgres-1 Up 23 hours (healthy) ghcr.io/rokctai/occultation/rpanel-db:latest
+== app env names
+== engine env names
+STICKS_GATEWAY_URL=
+== status
+{"message": {"version": "2.5.38", "commit": "7c5a545", "uptime_seconds": 5104, "ok": true, "checks": {"api": true, "database": true, "mail": true}}}
+== gateway test
+sh: 1: wget: not found
+
+== admin login test
+sh: 1: curl: not found
+
+IGNITION_ADMIN_PASSWORD=
