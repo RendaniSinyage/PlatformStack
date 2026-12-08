@@ -1,4 +1,17 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-Another instance of Certbot is already running.
-Ask for help or search for solutions at https://community.letsencrypt.org. See the logfile /tmp/certbot-log-jx2b3hia/log or re-run Certbot with -v for more details.
+== certbot procs
+1
+== prev dry
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Processing /etc/letsencrypt/renewal/mail.rokct.ai.conf
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+== errlog
+ERROR:  relation "tabError Log" does not exist
+LINE 1: select count(*), max(creation) from "tabError Log"
+                                            ^
+== app started
+2026-12-08T16:23:28.950035151Z
+1
