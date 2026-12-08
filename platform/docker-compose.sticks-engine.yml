@@ -62,6 +62,8 @@ services:
       - path: ./gateway.env
         required: false
     volumes: [./model-gateway/default.conf.template:/etc/nginx/templates/default.conf.template:ro]
+    # default: the engine. rokct_models: the hub, which reads /health for its status page only (tenants never join).
+    networks: [default, rokct_models]
 
 volumes:
   sticks-engine-db:
@@ -69,4 +71,6 @@ volumes:
 
 networks:
   rokct_tenants:
+    external: true
+  rokct_models:
     external: true

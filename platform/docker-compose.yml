@@ -66,6 +66,24 @@ services:
       IGNITION_SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       IGNITION_SMTP_SENDER: ${SMTP_USERNAME:-}
       PULSAR_OCR_URL: ${PULSAR_OCR_URL:-http://rokct-ocr:8866}
+      # The status page's other layers (core site_status.py, Ray 2026-12-08): [group, name, url]; working when the url
+      # answers below 500. Only names show on the page. Tenant dockers go under "Tenants" by name once deployed.
+      STATUS_LAYERS: >-
+        [["AI","Model gateway","http://model-gateway:8080/health"],
+        ["Websites","usesticks.com","https://usesticks.com/"],
+        ["Websites","usesticks.com/funding","https://usesticks.com/funding"],
+        ["Websites","rokct.ai","https://rokct.ai/"],
+        ["Websites","cortexagency.co","https://cortexagency.co/"],
+        ["Payments","Card payments","https://www.payfast.co.za/"],
+        ["Payments","Saved cards and top-ups","https://api.payfast.co.za/ping"],
+        ["Payments","Voice calls billing","${PORTABILLING_URL:-}"]]
+      # Why the hub last started (redeploy, restart or after a failure) and the version before it (core #1864).
+      PULSAR_STATUS_FILE: /srv/pulsar/status-state.json
+      # Voice billing (PortaBilling at our carrier): the API's address and our login, from production.env. The row
+      # above stays hidden while PORTABILLING_URL is empty (core skips a row with no url).
+      PORTABILLING_URL: ${PORTABILLING_URL:-}
+      PORTABILLING_USERNAME: ${PORTABILLING_USERNAME:-}
+      PORTABILLING_PASSWORD: ${PORTABILLING_PASSWORD:-}
     deploy:
       resources:
         limits:
@@ -78,6 +96,7 @@ services:
     networks:
       - default
       - rokct_tenants
+      - rokct_models  # only to see the model gateway's /health for the status page (it holds no key)
     depends_on:
       db:
         condition: service_healthy
@@ -281,4 +300,7 @@ networks:
   # directories. Create once per host: `docker network create rokct_tenants`
   # (the Master VPS deploy step in .github/workflows/build.yml does this).
   rokct_tenants:
+    external: true
+  # The model gateway's network (docker-compose.sticks-engine.yml); the hub joins it only for the status check.
+  rokct_models:
     external: true

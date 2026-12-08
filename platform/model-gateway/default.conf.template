@@ -21,6 +21,11 @@ server {
         proxy_read_timeout 600s;
     }
 
-    location = /health { return 200 'ok'; }
+    # Down (503) while no provider key is set, so the hub's status page shows the gateway can't serve calls yet.
+    location = /health {
+        set $has_key "${GATEWAY_ANTHROPIC_KEY}";
+        if ($has_key = "") { return 503 'no provider key'; }
+        return 200 'ok';
+    }
     location / { return 404; }
 }
