@@ -822,9 +822,13 @@ jobs:
               'SERVER_AGENT_CERTBOT=docker run --rm -v /etc/letsencrypt:/etc/letsencrypt -v /var/www/acme:/var/www/acme certbot/certbot:v2.11.0' \
               > /etc/rokct/server-agent.env &&
             chmod 0644 /etc/rokct/server-agent.env &&
-            install -m 0755 scripts/weekly_clean.sh /etc/cron.weekly/rokct-docker-clean &&
+            install -m 0755 scripts/daily_clean.sh /etc/cron.daily/rokct-docker-clean &&
             (systemctl try-restart rokct-server-agent 2>/dev/null || true) &&
             (docker network create rokct_tenants 2>/dev/null || true) &&
+            # Keep the hub's current images as :previous for at least a day, for rollback (Ray 2026-12-08);
+            # daily_clean.sh removes them only once the stamp is a day old.
+            for img in \$(docker compose config --images | grep ':latest\$'); do docker tag \$img \${img%:latest}:previous 2>/dev/null || true; done &&
+            touch /etc/rokct/hub-previous.stamp &&
             docker compose pull &&
             if systemctl list-unit-files exim4.service postfix.service 2>/dev/null | grep -qE '^(exim4|postfix)'; then
               echo 'Host mail server found: stopping it, hub-mail owns ports 25 and 587' &&
