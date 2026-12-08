@@ -1,5 +1,6 @@
 #!/bin/bash
-Q(){ docker exec platform-db-1 sh -c "psql -U \${POSTGRES_USER:-postgres} -d p_platform_usesticks_com_a96ced1e -Atc \"$1\"" 2>&1; }
-Q "select table_name from information_schema.tables where table_name in ('tabEmail Account','tabCommunication','tabUnhandled Email','tabIMAP Folder','tabError Snapshot','tabScheduled Job Log')"
-Q "select count(*) from information_schema.tables where table_name like 'tab%'"
-docker exec platform-app-worker-1 sh -c 'sed -n 220,230p /opt/pulsar/framework/pulsar/email_receive.py'
+for f in mail.rokct.ai mail.juvo.app platform.usesticks.com; do echo "== $f"; sudo grep -vE 'key|account|server' /etc/letsencrypt/renewal/$f.conf; sudo openssl x509 -enddate -noout -in /etc/letsencrypt/live/$f/cert.pem; done
+echo "== log"; sudo grep -hE 'Detail|Type:|Domain:|Hint|authenticator' /var/log/letsencrypt/letsencrypt.log* 2>/dev/null | tail -12
+docker exec platform-hub-cert-1 sh -c 'grep -hE "Detail|Domain:|Type:" /var/log/letsencrypt/letsencrypt.log | tail -8'
+for h in mail.rokct.ai mail.juvo.app; do echo "== $h $(dig +short $h | tail -1)"; echo t > /var/www/acme/.well-known/acme-challenge/probe 2>/dev/null || sudo sh -c 'mkdir -p /var/www/acme/.well-known/acme-challenge; echo t > /var/www/acme/.well-known/acme-challenge/probe'; curl -s -o /dev/null -w "%{http_code}\n" http://$h/.well-known/acme-challenge/probe; done
+sudo rm -f /var/www/acme/.well-known/acme-challenge/probe
