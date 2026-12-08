@@ -90,7 +90,8 @@ render_sites() {
   # Shared page cache for every Next.js site. Their root layouts read cookies (session, language), so Next renders
   # every page on every hit with no-store; bots crawling public pages cost a full render each (rokct.ai was the top
   # resource user on Vercel with few real visits). Signed-out GET/HEAD pages are cached 5 minutes per host, path and
-  # rk-lang; signed-in requests, /api/ and answers that set a cookie are never cached.
+  # rk-lang (as $site_lang: nginx has no $cookie_ variable for a hyphenated name, so $cookie_rk_lang was always
+  # empty and one language was served to everyone); signed-in requests, /api/ and answers that set a cookie are never cached.
   echo "proxy_cache_path /var/cache/nginx/sites levels=1:2 keys_zone=sites:20m max_size=1g inactive=1h use_temp_path=off;"
   echo "map \$http_cookie \$site_signed_in { default 0; \"~*(authjs|next-auth)\\.session-token\" 1; }"
   grep -v '^#' "$ROUTES" | while read -r dom up; do
@@ -122,7 +123,7 @@ render_sites() {
         proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto \$scheme;
         proxy_cache sites;
-        proxy_cache_key \$scheme\$host\$request_uri:\$cookie_rk_lang:\$http_rsc:\$http_next_router_state_tree:\$http_next_router_prefetch;
+        proxy_cache_key \$scheme\$host\$request_uri:\$site_lang:\$http_rsc:\$http_next_router_state_tree:\$http_next_router_prefetch;
         proxy_ignore_headers Cache-Control Expires Vary;
         proxy_cache_valid 200 301 302 404 5m;
         proxy_cache_bypass \$site_signed_in;
