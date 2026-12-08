@@ -28,7 +28,9 @@ unset STICKS_GATEWAY_KEY
 # env"). The engine reads them as files; the private key comes base64 on one line (base64 -w0 key.pem).
 for pair in GITHUB_APP_ID:github_app_id GITHUB_APP_SLUG:github_app_slug GITHUB_APP_CLIENT_ID:github_app_client_id \
   GITHUB_APP_CLIENT_SECRET:github_app_client_secret; do
-  var="${pair%%:*}"; file="${pair#*:}"; val="$(printenv "$var" || true)"
+  var="${pair%%:*}"
+  file="${pair#*:}"
+  val="$(printenv "$var" || true)"
   if [ -n "$val" ]; then (umask 077 && printf '%s\n' "$val" >"$sec/$file"); fi
   unset "$var"
 done
