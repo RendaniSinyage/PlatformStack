@@ -1,5 +1,5 @@
 #!/bin/bash
-C=platform-app-worker-1
-F=$(docker exec $C sh -c 'find / -path /proc -prune -o -name error_capture.py -print 2>/dev/null | grep pulsar | head -1'); echo "$F"
-docker exec $C sh -c "grep -nE 'def |open\(|insert|Error Log|path|dir' $F | head -40"
-docker exec $C sh -c 'grep -rl fe5f13fb102c79f40ecc8cb4c7a3c12e / --include=*.log --include=*.json --include=*.jsonl 2>/dev/null | head -3'
+Q(){ docker exec platform-db-1 sh -c "psql -U \${POSTGRES_USER:-postgres} -d p_platform_usesticks_com_a96ced1e -Atc \"$1\"" 2>&1; }
+Q "select table_name from information_schema.tables where table_name in ('tabEmail Account','tabCommunication','tabUnhandled Email','tabIMAP Folder','tabError Snapshot','tabScheduled Job Log')"
+Q "select count(*) from information_schema.tables where table_name like 'tab%'"
+docker exec platform-app-worker-1 sh -c 'sed -n 220,230p /opt/pulsar/framework/pulsar/email_receive.py'
