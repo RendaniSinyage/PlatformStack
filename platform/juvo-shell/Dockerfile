@@ -51,7 +51,8 @@ RUN --mount=type=secret,id=site_env,required=false \
     && npm ci --no-audit --no-fund \
     && bash scripts/compose.sh \
     && npm run build \
-    && npm prune --omit=dev --no-audit --no-fund
+    && npm prune --omit=dev --no-audit --no-fund \
+    && mkdir -p showcase portfolio
 
 # --- Stage 2: runtime --------------------------------------------------------
 FROM node:24-bookworm-slim AS runtime
@@ -67,6 +68,10 @@ COPY --from=builder --chown=node:node /app/node_modules ./node_modules
 COPY --from=builder --chown=node:node /app/.next ./.next
 COPY --from=builder --chown=node:node /app/public ./public
 COPY --from=builder --chown=node:node /app/next.config.mjs ./
+# Content the shell reads from disk at request time (process.cwd()): the CORTEX
+# site's showcase/ cards and portfolio/ snapshot. Empty in shells without them.
+COPY --from=builder --chown=node:node /app/showcase ./showcase
+COPY --from=builder --chown=node:node /app/portfolio ./portfolio
 
 USER node
 EXPOSE 3000
