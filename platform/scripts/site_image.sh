@@ -18,6 +18,14 @@ docker build "$here/juvo-shell" \
   --label org.opencontainers.image.revision="$sha" \
   -t "$img:$sha" -t "$img:latest"
 rm -f "$tok"
-docker push -q "$img:$sha"
-docker push -q "$img:latest"
+# A package first pushed by this workflow's own token only accepts that token; one pushed with
+# MONOREPO_PAT only accepts the PAT. Try the current login, then the workflow token (FALLBACK_TOKEN).
+push() {
+  docker push -q "$img:$sha" && docker push -q "$img:latest"
+}
+if ! push; then
+  [ -n "${FALLBACK_TOKEN:-}" ] || exit 1
+  printf '%s' "$FALLBACK_TOKEN" | docker login ghcr.io -u "${GITHUB_ACTOR:-x}" --password-stdin >/dev/null
+  push
+fi
 echo "pushed $img:$sha"
