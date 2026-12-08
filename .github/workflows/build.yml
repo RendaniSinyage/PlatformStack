@@ -822,6 +822,7 @@ jobs:
               'SERVER_AGENT_CERTBOT=docker run --rm -v /etc/letsencrypt:/etc/letsencrypt -v /var/www/acme:/var/www/acme certbot/certbot:v2.11.0' \
               > /etc/rokct/server-agent.env &&
             chmod 0644 /etc/rokct/server-agent.env &&
+            install -m 0755 scripts/weekly_clean.sh /etc/cron.weekly/rokct-docker-clean &&
             (systemctl try-restart rokct-server-agent 2>/dev/null || true) &&
             (docker network create rokct_tenants 2>/dev/null || true) &&
             docker compose pull &&
