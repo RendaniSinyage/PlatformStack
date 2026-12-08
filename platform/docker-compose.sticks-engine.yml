@@ -31,6 +31,9 @@ services:
       STICKS_DB_PASSWORD: ${STICKS_DB_PASSWORD:?set STICKS_DB_PASSWORD}
       # The engine's public address; each tenant site's vhost forwards https://<site>/sticks-engine/ here.
       STICKS_ENGINE_URL: ${STICKS_ENGINE_URL:-http://sticks-engine:3100}
+      # Auto model router (cheapest first). Stays off until STICKS_GATEWAY_URL is set and gateway_key is in the secrets.
+      STICKS_AUTO_MODELS: ${STICKS_AUTO_MODELS:-anthropic/claude-haiku-5-5,anthropic/claude-sonnet-5-5,anthropic/claude-opus-5-5}
+      STICKS_GATEWAY_URL: ${STICKS_GATEWAY_URL:-}
     volumes: [sticks-engine-data:/data]
     depends_on:
       postgres: {condition: service_healthy}
