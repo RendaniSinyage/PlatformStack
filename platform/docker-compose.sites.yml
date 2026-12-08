@@ -212,6 +212,41 @@ services:
       resources:
         limits:
           memory: 512m
+  site-rokctai:
+    build:
+      context: ./juvo-shell
+      args:
+        SHELL_REPO: "https://github.com/RokctAI/rokctai_frontend"
+        SHELL_REF: "main"
+        NEXT_PUBLIC_SITE_URL: "https://rokct.ai"
+        SHELL_SHA: "${SITE_SHA_ROKCTAI:-}"
+      secrets:
+        - git_token
+        # Build-time env (NEXT_PUBLIC_* are inlined by Next.js), written by deploy-master
+        # from Occultation's website block (platform/scripts/site_env.py).
+        - source: site_env_rokctai
+          target: site_env
+    image: "rokct/site-rokctai:main"
+    pull_policy: build
+    # Started by deploy-master after the hub, one build at a time; a failed site never fails the hub.
+    profiles: ["sites"]
+    restart: unless-stopped
+    env_file:
+      - path: ./sites/rokctai.env
+        required: false
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+      - AUTH_TRUST_HOST=true
+    networks:
+      rokct_tenants:
+        aliases:
+          - site-rokctai
+    deploy:
+      resources:
+        limits:
+          memory: 512m
 secrets:
   git_token:
     # Optional: a token that can read private site repos, put on the VPS by deploy-master.
@@ -228,3 +263,5 @@ secrets:
     file: ./sites/sticks.env
   site_env_polaris:
     file: ./sites/polaris.env
+  site_env_rokctai:
+    file: ./sites/rokctai.env
