@@ -30,6 +30,8 @@ RUN apt-get update -qq \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
+# The ref's current commit (set by deploy-master): a new commit changes it, so this fetch is not served from cache.
+ARG SHELL_SHA=""
 RUN --mount=type=secret,id=git_token,required=false \
     git init -q . \
     && git remote add origin "${SHELL_REPO}" \

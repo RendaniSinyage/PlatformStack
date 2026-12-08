@@ -9,6 +9,7 @@ services:
         SHELL_REPO: "https://github.com/RokctAI/supacharge-web"
         SHELL_REF: "main"
         NEXT_PUBLIC_SITE_URL: "https://supacharge.school"
+        SHELL_SHA: "${SITE_SHA_SUPACHARGE:-}"
       secrets:
         - git_token
         # Build-time env (NEXT_PUBLIC_* are inlined by Next.js), written by deploy-master
@@ -43,6 +44,7 @@ services:
         SHELL_REPO: "https://github.com/RokctAI/Juvo-platforms"
         SHELL_REF: "main"
         NEXT_PUBLIC_SITE_URL: "https://juvo.cortexagency.co"
+        SHELL_SHA: "${SITE_SHA_JUVO_PLATFORMS:-}"
       secrets:
         - git_token
         # Build-time env (NEXT_PUBLIC_* are inlined by Next.js), written by deploy-master
@@ -77,6 +79,7 @@ services:
         SHELL_REPO: "https://github.com/RokctAI/hosting"
         SHELL_REF: "main"
         NEXT_PUBLIC_SITE_URL: "https://cortexagency.co"
+        SHELL_SHA: "${SITE_SHA_HOSTING:-}"
       secrets:
         - git_token
         # Build-time env (NEXT_PUBLIC_* are inlined by Next.js), written by deploy-master
@@ -111,6 +114,7 @@ services:
         SHELL_REPO: "https://github.com/RokctAI/telephony-frontend"
         SHELL_REF: "main"
         NEXT_PUBLIC_SITE_URL: "https://telephony.cortexagency.co"
+        SHELL_SHA: "${SITE_SHA_TELEPHONY:-}"
       secrets:
         - git_token
         # Build-time env (NEXT_PUBLIC_* are inlined by Next.js), written by deploy-master
@@ -145,6 +149,7 @@ services:
         SHELL_REPO: "https://github.com/RokctAI/sticks-web"
         SHELL_REF: "main"
         NEXT_PUBLIC_SITE_URL: "https://usesticks.com"
+        SHELL_SHA: "${SITE_SHA_STICKS:-}"
       secrets:
         - git_token
         # Build-time env (NEXT_PUBLIC_* are inlined by Next.js), written by deploy-master
@@ -179,6 +184,7 @@ services:
         SHELL_REPO: "https://github.com/RokctAI/polaris-web"
         SHELL_REF: "main"
         NEXT_PUBLIC_SITE_URL: "https://polaris.cortexagency.co"
+        SHELL_SHA: "${SITE_SHA_POLARIS:-}"
       secrets:
         - git_token
         # Build-time env (NEXT_PUBLIC_* are inlined by Next.js), written by deploy-master
