@@ -1,76 +1,95 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== containers
-db-service|Exited (255) 5 months ago
-gravity-syncer|Up 3 minutes
-platform-app-1|Up 3 minutes (healthy)
-platform-app-scheduler-1|Up 2 minutes
-platform-app-worker-1|Up 2 minutes
-platform-db-1|Up 18 hours (healthy)
-platform-hub-cert-1|Up 14 hours
-platform-hub-mail-1|Up 3 minutes
-platform-juvo-shell-1|Up 3 hours
-platform-ocr-1|Up 3 minutes (healthy)
-platform-redis-1|Up 18 hours
-platform-site-hosting-1|Up 24 minutes
-platform-site-juvo-platforms-1|Up 2 hours
-platform-site-polaris-1|Up 2 hours
-platform-site-rokctai-1|Up 2 hours
-platform-site-sticks-1|Up 27 minutes
-platform-site-supacharge-1|Up 2 hours
-platform-site-telephony-1|Up 2 hours
-rakazo-api-1|Up 4 hours (healthy)
-rakazo-bot-cmw3fmi8m7v1e4v2wo8v112er|Exited (0) 4 weeks ago
-rakazo-bot-team-4b0e24874064e84f9b8b3978133912da|Exited (0) 11 days ago
-rakazo-computer-1|Exited (0) 4 weeks ago
-rakazo-data-init-1|Exited (0) 4 weeks ago
-rakazo-migrate-1|Exited (0) 4 weeks ago
-rakazo-postgres-1|Up 3 weeks (healthy)
-rakazo-supervisor-1|Up 3 weeks (healthy)
-rakazo-web-1|Up 3 weeks
-rakazo-worker-1|Up 3 weeks (healthy)
-rokct-ingress|Up 17 seconds
-rokct-sticks-engine|Up 18 seconds (healthy)
-sticks-engine-postgres-1|Up 17 hours (healthy)
-== restart counts
-/rakazo-api-1 1
-== rokct-sticks-engine errors(6h)=6
-      1 14:55:12.475 INFO  http.request.completed service.name=rakazo-api request.id=d1ca1f53-784e-41e7-871a-1337955a3bac trace.id=90b8b3307d40c6deb2b9bd31772f573c span.id=106133b5b031d6ec error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=6
-      1 14:55:07.595 ERROR database access without a tenant or system context service.name=rakazo-api model=Run operation=count error=Error: Run.count ran outside runAsTenant/runAsSystem
-      1 14:55:07.563 ERROR database access without a tenant or system context service.name=rakazo-api model=Routine operation=findFirst error=Error: Routine.findFirst ran outside runAsTenant/runAsSystem
-      1 14:55:07.562 ERROR database access without a tenant or system context service.name=rakazo-api model=Run operation=findFirst error=Error: Run.findFirst ran outside runAsTenant/runAsSystem
-      1 14:55:07.554 ERROR database access without a tenant or system context service.name=rakazo-api model=Routine operation=findMany error=Error: Routine.findMany ran outside runAsTenant/runAsSystem
-      1 14:55:07.530 ERROR database access without a tenant or system context service.name=rakazo-api model=Run operation=findMany error=Error: Run.findMany ran outside runAsTenant/runAsSystem
-== platform-app-worker-1 errors(6h)=1
-      1 2026-12-08 14:54:41,919 pulsar.error_capture error fe5f13fb102c79f40ecc8cb4c7a3c12e at framework/pulsar/email_receive.py:receive_accounts:225 request=job-a3cb8ec163ad4fafa9a2a8ffefd0ee9c
-== platform-app-scheduler-1 errors(6h)=0
-== gravity-syncer errors(6h)=1
-      1 Error: No gravity.json found walking up from /workspace/Occultation (and /workspace/Occultation/gravity.json does not exist). Run 'gravity init' in your monorepo or set GRAVITY_CONFIG_PATH.
-== platform-app-1 errors(6h)=0
-== platform-hub-mail-1 errors(6h)=0
-== platform-ocr-1 errors(6h)=0
-== platform-juvo-shell-1 errors(6h)=0
-== platform-hub-cert-1 errors(6h)=2
-      1 Failed to renew certificate mail.rokct.ai with error: Some challenges have failed.
-      1 Failed to renew certificate mail.juvo.app with error: Some challenges have failed.
-== sticks-engine-postgres-1 errors(6h)=0
-== rokct-ingress errors(6h)=21
-      1 2026/12/08 13:13:22 [error] 18#18: *407 open() "/var/www/acme/.well-known/acme-challenge/TyeebbzreA5PvqeQasc-GVNFzHaGOpnJKNgBqfGWbQQ" failed (2: No such file or directory), client: 172.21.0.1, server: _, request: "GET /.well-known/acme-challenge/TyeebbzreA5PvqeQasc-GVNFzHaGOpnJKNgBqfGWbQQ HTTP/1.1", host: "mail.rokct.ai"
-      1 2026/12/08 13:13:19 [error] 18#18: *401 open() "/var/www/acme/.well-known/acme-challenge/sSyGJ3t-c71F9wjLgnFj43gLMdAB0IGCuZ05di_TfK4" failed (2: No such file or directory), client: 172.21.0.1, server: _, request: "GET /.well-known/acme-challenge/sSyGJ3t-c71F9wjLgnFj43gLMdAB0IGCuZ05di_TfK4 HTTP/1.1", host: "mail.juvo.app"
-      1 2026/12/08 11:16:31 [error] 20#20: unexpected DNS response for site-supacharge
-      1 2026/12/08 11:16:30 [error] 20#20: unexpected DNS response for site-supacharge
-      1 2026/12/08 09:58:31 [error] 16#16: *21 site-rokctai could not be resolved (2: Server failure), client: 160.79.106.137, server: rokct.ai, request: "GET / HTTP/1.1", host: "rokct.ai"
-      1 2026/12/08 09:49:50 [error] 19#19: *1964 site-rokctai could not be resolved (2: Server failure), client: 43.166.237.57, server: rokct.ai, request: "GET / HTTP/1.1", host: "rokct.ai", referrer: "http://rokct.ai"
-== platform-redis-1 errors(6h)=0
-== platform-db-1 errors(6h)=0
-== rakazo-worker-1 errors(6h)=2
-      1 {"timestamp":"2026-12-08T11:17:53.974Z","level":"error","message":"auxiliary reconciliation","service.name":"rakazo-worker","error":{"name":"Error","message":"timeout exceeded when trying to connect","stack":"Error: timeout exceeded when trying to connect\n    at /app/node_modules/.pnpm/<addr><addr>/node_modules/pg-pool/index.js:45:11\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processTimers (node:internal/timers:615:9)\n    at async PrismaPgAdapter.performIO (file:///app/node_modules/.pnpm/@<addr>/node_modules/@prisma/adapter-pg/dist/index.mjs:645:22)\n    at async PrismaPgAdapter.executeRaw (file:///app/node_modules/.pnpm/@<addr>/node_modules/@prisma/adapter-pg/dist/index.mjs:634:13)\n    at async <anonymous> (/app/node_modules/.pnpm/@<addr><addr><addr><addr><addr><addr><addr><addr>_7adk747sskjbda2wdr2ltqim6y/node_modules/@prisma/client-engine-runtime/src/interpreter/query-interpreter.ts:180:20)\n    at async e.run (/app/node_modules/.pnpm/@<addr><addr><addr><addr><addr><addr><addr><addr>_7adk747sskjbda2wdr2ltqim6y/node_modules/@prisma/client-engine-runtime/src/interpreter/query-interpreter.ts:115:40)\n    at async e.execute (/app/node_modules/.pnpm/@<addr><addr><addr><addr><addr><addr><addr><addr>_7adk747sskjbda2wdr2ltqim6y/node_modules/@prisma/client/src/runtime/core/engines/client/LocalExecutor.ts:81:12)\n    at async yr.request (/app/node_modules/.pnpm/@<addr><addr><addr><addr><addr><addr><addr><addr>_7adk747sskjbda2wdr2ltqim6y/node_modules/@prisma/client/src/runtime/core/engines/client/ClientEngine.ts:510:22)\n    at async Object.singleLoader (/app/node_modules/.pnpm/@<addr><addr><addr><addr><addr><addr><addr><addr>_7adk747sskjbda2wdr2ltqim6y/node_modules/@prisma/client/src/runtime/RequestHandler.ts:113:26)"}}
-      1 [core] ERROR: Error occurred fetching jobs; will try again on next poll interval. Error: Error: timeout exceeded when trying to connect
-== rakazo-api-1 errors(6h)=0
-== rakazo-web-1 errors(6h)=0
-== rakazo-supervisor-1 errors(6h)=0
-== rakazo-postgres-1 errors(6h)=0
-== disk
-/dev/sda1        72G   57G   16G  79% /
-               total        used        free      shared  buff/cache   available
-Mem:            7750        3944         207          29        3933        3806
+== certs
+* 
+mail.juvo.app
+mail.rokct.ai
+mail.usesticks.com
+platform.juvo.app
+platform.usesticks.com
+polaris.cortexagency.co
+rokct.ai
+southriver.cortexagency.co
+sticks.cortexagency.co
+supacharge.school
+telephony.cortexagency.co
+usesticks.com
+www.cortexagency.co
+www.usesticks.com
+cortexagency.co Mar  7 20:24:07 2027 GMT
+juvo.cortexagency.co Mar  7 23:29:00 2027 GMT
+mail.juvo.app Dec 11 16:36:43 2026 GMT
+mail.rokct.ai Dec 10 23:01:47 2026 GMT
+mail.usesticks.com Mar  8 00:08:55 2027 GMT
+platform.juvo.app Mar  8 00:09:05 2027 GMT
+platform.usesticks.com Mar  7 20:23:48 2027 GMT
+polaris.cortexagency.co Mar  7 23:29:32 2027 GMT
+rokct.ai Mar  8 07:39:16 2027 GMT
+southriver.cortexagency.co Mar  7 23:29:42 2027 GMT
+sticks.cortexagency.co Mar  7 23:29:23 2027 GMT
+supacharge.school Mar  7 20:23:56 2027 GMT
+telephony.cortexagency.co Mar  7 23:29:11 2027 GMT
+usesticks.com Mar  7 20:24:29 2027 GMT
+www.cortexagency.co Mar  7 20:24:17 2027 GMT
+www.usesticks.com Mar  7 20:24:38 2027 GMT
+== hub-cert log tail
+Requesting a certificate for mail.usesticks.com
+Certificate is saved at: /etc/letsencrypt/live/mail.usesticks.com/fullchain.pem
+Key is saved at:         /etc/letsencrypt/live/mail.usesticks.com/privkey.pem
+Failed to renew certificate mail.juvo.app with error: Some challenges have failed.
+Failed to renew certificate mail.rokct.ai with error: Some challenges have failed.
+  /etc/letsencrypt/live/mail.juvo.app/fullchain.pem (failure)
+  /etc/letsencrypt/live/mail.rokct.ai/fullchain.pem (failure)
+== dns
+mail.rokct.ai 2001:41d0:701:1100::56aa 
+mail.juvo.app 127.0.1.1 
+mail.usesticks.com 2001:41d0:701:1100::56aa 
+== disk by docker
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          32        22        26.36GB   19.27GB (73%)
+Containers      31        25        17.82MB   712.4kB (3%)
+Local Volumes   14        14        725.5MB   0B (0%)
+Build Cache     170       0         17.86GB   12.5GB
+== images
+busybox:1 4.45MB 6 months ago
+certbot/certbot:v2.11.0 117MB 2 years ago
+ghcr.io/elie222/rakazo/app:edge 4.09GB 4 weeks ago
+ghcr.io/elie222/rakazo/computer:edge 1.63GB 4 weeks ago
+ghcr.io/rokctai/occultation/gravity:latest 301MB 16 minutes ago
+ghcr.io/rokctai/occultation/gravity:previous 301MB 2 hours ago
+ghcr.io/rokctai/occultation/pulsar-hub:latest 962MB 24 minutes ago
+ghcr.io/rokctai/occultation/pulsar-hub:previous 962MB 2 hours ago
+ghcr.io/rokctai/occultation/pulsar-ocr:latest 1.66GB 18 minutes ago
+ghcr.io/rokctai/occultation/pulsar-ocr:previous 1.66GB 2 hours ago
+ghcr.io/rokctai/occultation/rpanel-db:latest 526MB 3 months ago
+ghcr.io/rokctai/occultation/rpanel-db:previous 526MB 3 months ago
+ghcr.io/rokctai/occultation/sticks-engine:latest 3.06GB 22 minutes ago
+ghcr.io/rokctai/site-hosting:latest 809MB 4 minutes ago
+ghcr.io/rokctai/site-juvo-platforms:latest 937MB 3 hours ago
+ghcr.io/rokctai/site-polaris:latest 765MB 3 hours ago
+ghcr.io/rokctai/site-rokctai:latest 1.78GB 3 hours ago
+ghcr.io/rokctai/site-sticks:latest 733MB 36 minutes ago
+ghcr.io/rokctai/site-supacharge:latest 1GB 3 hours ago
+ghcr.io/rokctai/site-telephony:latest 795MB 2 hours ago
+nginx:1.27.3-alpine 47MB 2 years ago
+pgvector/pgvector:pg15 432MB 9 months ago
+redis:7-alpine 39.6MB 4 weeks ago
+rokct/hub-mail:local 193MB 5 hours ago
+rokct/juvo-shell:main 937MB 3 hours ago
+rokct/site-hosting:main 809MB 4 hours ago
+rokct/site-juvo-platforms:main 937MB 5 hours ago
+rokct/site-polaris:main 765MB 4 hours ago
+rokct/site-rokctai:main 1.78GB 4 hours ago
+rokct/site-sticks:main 731MB 4 hours ago
+rokct/site-supacharge:main 1GB 4 hours ago
+rokct/site-telephony:main 795MB 4 hours ago
+== big dirs
+8.0K	/tmp
+16K	/home/hello
+156K	/home/ubuntu
+24M	/home/frappe
+1.5G	/var/log
+== worker email error
+2026-12-08 14:54:41,919 pulsar.error_capture error fe5f13fb102c79f40ecc8cb4c7a3c12e at framework/pulsar/email_receive.py:receive_accounts:225 request=job-a3cb8ec163ad4fafa9a2a8ffefd0ee9c
+== gravity
+ghcr.io/rokctai/occultation/gravity:latest platform /home/frappe/PlatformStack/platform always
