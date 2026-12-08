@@ -1,4 +1,12 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-2026-12-08T19:16:33.675177764Z
-2026-12-08 19:16:42,301 pulsar.ignition.runner migrated Pulsar site {"patches": [], "typed": {"columns": 2, "skipped": {"Support Settings": "child Support Search Source not loaded", "Task": "child Task Depends On not loaded"}, "tables": 3}}
+cortexagency.co
+juvo.app
+rokct.ai
+supacharge.school
+usesticks.com
+dkim._domainkey.usesticks.com. TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxT75e9I3gJcGXyCpXhOLtMAHEsMHWqFDSqdKBwbwf7S6uWZgSWss7iqXVDyD2p+24rA55cNjtJxJJhngfoNCH7muJd8/GtyEgB9L982gD8hinzL9ncp+umQgyRFARF33R8qJU31kTBhxurA/HB8I/8nyNO6xZb4Zpr3DmQsTjZlDC7WloTkqJNEpI2cszroAuyZgQ7ob56/1qY7f0r6zj0Qg/QGtFVoExmWIjAGsLhG8PnrjqkLW6JoVYYLvGH726L51qlVsSqGBtP9n/goY/gS9V+b/VjUFF93us4/bzchphBtNUohQwaL8lr67L+XYmG6s0+aQVsvdnK3qaI3ZiQIDAQAB"
+hello@juvo.app
+no-reply@rokct.ai
+"v=spf1 ip4:<HOST> ip6:2001:41d0:701:1100::56aa -all"
+"v=DMARC1; p=quarantine; rua=mailto:hello@juvo.app"
