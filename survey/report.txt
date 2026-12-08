@@ -1,58 +1,19 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== containers
-db-service|Exited (255) 5 months ago
-platform-app-1|Up 13 minutes (healthy)
-platform-app-scheduler-1|Up 13 minutes
-platform-app-worker-1|Up 13 minutes
-platform-db-1|Up 19 hours (healthy)
-platform-hub-cert-1|Up 15 hours
-platform-hub-mail-1|Up 13 minutes
-platform-juvo-shell-1|Up 13 minutes
-platform-ocr-1|Up 13 minutes (healthy)
-platform-redis-1|Up 19 hours
-platform-site-hosting-1|Up 21 minutes
-platform-site-juvo-platforms-1|Up 4 hours
-platform-site-polaris-1|Up 4 hours
-platform-site-rokctai-1|Up 2 minutes
-platform-site-sticks-1|Up 2 hours
-platform-site-supacharge-1|Up 4 hours
-platform-site-telephony-1|Up 4 hours
-rakazo-api-1|Up 5 hours (healthy)
-rakazo-bot-cmw3fmi8m7v1e4v2wo8v112er|Exited (0) 4 weeks ago
-rakazo-bot-team-4b0e24874064e84f9b8b3978133912da|Exited (0) 11 days ago
-rakazo-computer-1|Exited (0) 4 weeks ago
-rakazo-data-init-1|Exited (0) 4 weeks ago
-rakazo-migrate-1|Exited (0) 4 weeks ago
-rakazo-postgres-1|Up 3 weeks (healthy)
-rakazo-supervisor-1|Up 3 weeks (healthy)
-rakazo-web-1|Up 3 weeks
-rakazo-worker-1|Up 3 weeks (healthy)
-rokct-ingress|Up 10 minutes
-rokct-sticks-engine|Up 10 minutes (healthy)
-sticks-engine-postgres-1|Up 19 hours (healthy)
-== restarts
-/rakazo-api-1 1
-== mail
-220 mail.usesticks.com ESMTP Exim 4.96 Tue, 08 Dec 2026 16:36:54 +0000
-== certs
-== disk
-Filesystem      Size  Used Avail Use% Mounted on
-/dev/sda1        72G   35G   38G  48% /
-== mem
-               total        used        free      shared  buff/cache   available
-Mem:            7750        3184         378          26        4519        4566
-Swap:           4095        1388        2707
-NAME      TYPE SIZE USED PRIO
-/swapfile file   4G 1.4G   -2
-== container log errors (24h)
-rokct-sticks-engine 48 | last: 16:36:41.304 INFO  http.request.completed service.name=rakazo-api request.id=9cecabf4-5e1f-4d07-8cd8-6e6efd16c5e2 trace.id=8848627a468de5a5d2496e47dc9a5fcd span
-platform-app-worker-1 4 | last: 2026-12-08 16:36:39,691 pulsar.error_capture error fe5f13fb102c79f40ecc8cb4c7a3c12e at framework/pulsar/email_receive.py:receive_accounts:225 request=job-9ae4a2
-platform-app-1 2 | last: 2026-12-08 16:28:27,156 pulsar.error_capture error fe5f13fb102c79f40ecc8cb4c7a3c12e at framework/pulsar/email_receive.py:receive_accounts:225 request=job-6ea017
-platform-site-sticks-1 3 | last: Error: Failed to find Server Action "x". This request might be from an older or newer deployment.
-platform-site-supacharge-1 20 | last: Error: site-shots: no repo (set SITE_SHOTS_REPO)
-platform-hub-cert-1 2 | last: Failed to renew certificate mail.rokct.ai with error: Some challenges have failed.
-rakazo-worker-1 38 | last: {"timestamp":"2026-12-08T11:17:53.974Z","level":"error","message":"auxiliary reconciliation","service.name":"rakazo-worker","error":{"name":"Error","message":"t
-== error log tables
-db=
-Error response from daemon: No such container: sh
+ghcr.io/rokctai/occultation/rpanel-db:latest
+postgres
+p_platform_usesticks_com_a96ced1e
+p_platform_usesticks_com_a96ced1e|tabTenant Error Log
+p_platform_usesticks_com_a96ced1e|tabAPI Error Log
+== email_receive traceback
+2026-12-08 16:28:37,417 pulsar.error_capture error fe5f13fb102c79f40ecc8cb4c7a3c12e at framework/pulsar/email_receive.py:receive_accounts:225 request=job-9ae4a2446ad04400842cda72b7f42362
+2026-12-08 16:29:37,650 pulsar.error_capture error fe5f13fb102c79f40ecc8cb4c7a3c12e at framework/pulsar/email_receive.py:receive_accounts:225 request=job-9ae4a2446ad04400842cda72b7f42362
+2026-12-08 16:31:38,267 pulsar.error_capture error fe5f13fb102c79f40ecc8cb4c7a3c12e at framework/pulsar/email_receive.py:receive_accounts:225 request=job-9ae4a2446ad04400842cda72b7f42362
+2026-12-08 16:36:39,691 pulsar.error_capture error fe5f13fb102c79f40ecc8cb4c7a3c12e at framework/pulsar/email_receive.py:receive_accounts:225 request=job-9ae4a2446ad04400842cda72b7f42362
+== hub-cert
+Failed to renew certificate mail.juvo.app with error: Some challenges have failed.
+Failed to renew certificate mail.rokct.ai with error: Some challenges have failed.
+All renewals failed. The following certificates could not be renewed:
+  /etc/letsencrypt/live/mail.juvo.app/fullchain.pem (failure)
+  /etc/letsencrypt/live/mail.rokct.ai/fullchain.pem (failure)
+2 renew failure(s), 0 parse failure(s)
