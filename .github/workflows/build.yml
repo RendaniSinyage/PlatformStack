@@ -713,6 +713,7 @@ jobs:
             install -m 0755 scripts/daily_clean.sh /etc/cron.daily/rokct-docker-clean &&
             (systemctl try-restart rokct-server-agent 2>/dev/null || true) &&
             (docker network create rokct_tenants 2>/dev/null || true) &&
+            (docker network create rokct_models 2>/dev/null || true) &&
             (docker volume create sticks-engine_sticks-engine-data >/dev/null) &&
             # Keep the hub's current images as :previous for at least a day, for rollback (Ray 2026-12-08);
             # daily_clean.sh removes them only once the stamp is a day old.

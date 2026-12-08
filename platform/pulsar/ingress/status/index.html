@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Sticks platform status</title>
 <!-- The hub's front page (Ray 2026-12-08, render approved, dark mode only). Reads /api/method/status (core
-     pulsar/site_status.py): version, uptime and ok/down per part. Served by rokct-ingress at / of the hub domain. -->
+     pulsar/site_status.py): version, uptime and ok/down per part, grouped by layer (Hub, AI, Websites, Payments, Tenants). Served by rokct-ingress at / of the hub domain. -->
 <style>
 :root{color-scheme:dark}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f1115;color:#e6e8ec}
@@ -18,6 +18,8 @@ h1{font-size:22px;margin:0 0 4px}
 .row:first-child{border-top:0}
 .k{color:#a3abb8}.v{font-weight:600}
 .st{display:flex;align-items:center;gap:8px}.ok{color:#6ee7a0}.bad{color:#fca5a5}
+.grp{color:#8b93a1;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:24px 4px 0}
+.grp+.card{margin-top:8px}
 .foot{color:#6b7280;font-size:12px;margin-top:18px;text-align:center}
 </style></head><body><div class="wrap">
 <h1>Sticks platform</h1>
@@ -27,11 +29,10 @@ h1{font-size:22px;margin:0 0 4px}
  <div class="row"><span class="k">Version</span><span class="v" id="ver">–</span></div>
  <div class="row"><span class="k">Up for</span><span class="v" id="up">–</span></div>
 </div>
-<div class="card" id="checks"></div>
+<div id="checks"></div>
 <div class="foot" id="foot"></div>
 </div>
 <script>
-var NAMES={api:"API",database:"Database",sticks_engine:"Sticks engine",mail:"Mail"};
 document.getElementById("host").textContent=location.hostname;
 function span(s){var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
   function p(n,w){return n+" "+w+(n===1?"":"s");}
@@ -44,10 +45,13 @@ function show(s){
   document.getElementById("ver").textContent=[s.version,s.commit].filter(Boolean).join(" · ")||"–";
   document.getElementById("up").textContent=span(s.uptime_seconds||0);
   var box=document.getElementById("checks");box.textContent="";
-  Object.keys(s.checks||{}).forEach(function(k){
-    var r=el("div","row"),v=el("span","v st "+(s.checks[k]?"ok":"bad"));
-    v.appendChild(el("span","dot"));v.appendChild(el("span","",s.checks[k]?"Working":"Down"));
-    r.appendChild(el("span","k",NAMES[k]||k));r.appendChild(v);box.appendChild(r);});
+  var groups=s.groups||[];
+  groups.forEach(function(g){
+    box.appendChild(el("div","grp",g.name));var card=el("div","card");box.appendChild(card);
+    Object.keys(g.checks).forEach(function(k){var c=g.checks[k],ok=(c===true||(c&&c.ok)),r=el("div","row"),
+      v=el("span","v st "+(ok?"ok":"bad"));v.appendChild(el("span","dot"));
+      v.appendChild(el("span","",(c&&c.note)||(ok?"Working":"Down")));
+      r.appendChild(el("span","k",k));r.appendChild(v);card.appendChild(r);});});
 }
 function down(){var b=document.getElementById("banner");b.className="banner down";
   document.getElementById("headline").textContent="The hub is not answering";}
