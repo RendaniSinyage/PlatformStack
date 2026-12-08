@@ -1,31 +1,76 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== hub-mail logs
-dkim._domainkey.usesticks.com. TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxT75e9I3gJcGXyCpXhOLtMAHEsMHWqFDSqdKBwbwf7S6uWZgSWss7iqXVDyD2p+24rA55cNjtJxJJhngfoNCH7muJd8/GtyEgB9L982gD8hinzL9ncp+umQgyRFARF33R8qJU31kTBhxurA/HB8I/8nyNO6xZb4Zpr3DmQsTjZlDC7WloTkqJNEpI2cszroAuyZgQ7ob56/1qY7f0r6zj0Qg/QGtFVoExmWIjAGsLhG8PnrjqkLW6JoVYYLvGH726L51qlVsSqGBtP9n/goY/gS9V+b/VjUFF93us4/bzchphBtNUohQwaL8lr67L+XYmG6s0+aQVsvdnK3qaI3ZiQIDAQAB"
-[0;34mcortexagency.co:[0m
-dkim._domainkey.cortexagency.co. TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2NHt4I9b+aP8jhx2beTYSNHce51vHGm1p64lJ/8Ggvqf0LgaU1q9/vGdWvG3UAuwPJg43dQgDxKIapRcEV884L2IES51cuwHQO3+KmYzd3zlkEIMiwSw6BdpcVgbSZTXHZvg2yOcB5rwwRGSu3wLJt8xgHgG4izQquRUHiTKRnxJqMqxeW3J8ehUjPNvP9exssAlGqxRuF08TGXcyAn7F1byB2yghV8Nci19dgCGrrj3jMxde2IfjXTLrFRWyuW5b6rvWWG3rNPw3SR05yxZJurRclwR4tgmShNcBelpqGGfD6qi9SuGdEJzYCoLto0pu//DMWKG0pdXjsDlC0QKGwIDAQAB"
-[0;34mSPF (one per sending domain):[0m
-  juvo.app. TXT "v=spf1 a mx ip4:<HOST> ~all"
-  rokct.ai. TXT "v=spf1 a mx ip4:<HOST> ~all"
-  supacharge.school. TXT "v=spf1 a mx ip4:<HOST> ~all"
-  usesticks.com. TXT "v=spf1 a mx ip4:<HOST> ~all"
-  cortexagency.co. TXT "v=spf1 a mx ip4:<HOST> ~all"
-[0;34mDMARC (one per sending domain):[0m
-  _dmarc.juvo.app. TXT "v=DMARC1; p=quarantine; rua=mailto:sinyage@gmail.com; fo=1"
-  _dmarc.rokct.ai. TXT "v=DMARC1; p=quarantine; rua=mailto:sinyage@gmail.com; fo=1"
-  _dmarc.supacharge.school. TXT "v=DMARC1; p=quarantine; rua=mailto:sinyage@gmail.com; fo=1"
-  _dmarc.usesticks.com. TXT "v=DMARC1; p=quarantine; rua=mailto:sinyage@gmail.com; fo=1"
-  _dmarc.cortexagency.co. TXT "v=DMARC1; p=quarantine; rua=mailto:sinyage@gmail.com; fo=1"
-[0;32m========================================[0m
-[0;32m   CONFIGURATION SUMMARY[0m
-[0;32m========================================[0m
-  Hostname:    [0;31m✗ MISMATCH[0m
-  PTR Record:  [0;31m✗ MISMATCH[0m
-  TLS Cert:    [0;32m✓ /etc/exim4/tls/fullchain.pem[0m
-  DKIM Keys:   [0;32m✓ Generated[0m
-  Port 25:     [0;32m✓ OK[0m
-[0;32m========================================[0m
-[0;32mConfiguration Complete.[0m
-== hub-mail queue
-== smtp banner
-220 mail.usesticks.com ESMTP Exim 4.96 Tue, 08 Dec 2026 14:35:32 +0000
+== containers
+db-service|Exited (255) 5 months ago
+gravity-syncer|Up 3 minutes
+platform-app-1|Up 3 minutes (healthy)
+platform-app-scheduler-1|Up 2 minutes
+platform-app-worker-1|Up 2 minutes
+platform-db-1|Up 18 hours (healthy)
+platform-hub-cert-1|Up 14 hours
+platform-hub-mail-1|Up 3 minutes
+platform-juvo-shell-1|Up 3 hours
+platform-ocr-1|Up 3 minutes (healthy)
+platform-redis-1|Up 18 hours
+platform-site-hosting-1|Up 24 minutes
+platform-site-juvo-platforms-1|Up 2 hours
+platform-site-polaris-1|Up 2 hours
+platform-site-rokctai-1|Up 2 hours
+platform-site-sticks-1|Up 27 minutes
+platform-site-supacharge-1|Up 2 hours
+platform-site-telephony-1|Up 2 hours
+rakazo-api-1|Up 4 hours (healthy)
+rakazo-bot-cmw3fmi8m7v1e4v2wo8v112er|Exited (0) 4 weeks ago
+rakazo-bot-team-4b0e24874064e84f9b8b3978133912da|Exited (0) 11 days ago
+rakazo-computer-1|Exited (0) 4 weeks ago
+rakazo-data-init-1|Exited (0) 4 weeks ago
+rakazo-migrate-1|Exited (0) 4 weeks ago
+rakazo-postgres-1|Up 3 weeks (healthy)
+rakazo-supervisor-1|Up 3 weeks (healthy)
+rakazo-web-1|Up 3 weeks
+rakazo-worker-1|Up 3 weeks (healthy)
+rokct-ingress|Up 17 seconds
+rokct-sticks-engine|Up 18 seconds (healthy)
+sticks-engine-postgres-1|Up 17 hours (healthy)
+== restart counts
+/rakazo-api-1 1
+== rokct-sticks-engine errors(6h)=6
+      1 14:55:12.475 INFO  http.request.completed service.name=rakazo-api request.id=d1ca1f53-784e-41e7-871a-1337955a3bac trace.id=90b8b3307d40c6deb2b9bd31772f573c span.id=106133b5b031d6ec error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=6
+      1 14:55:07.595 ERROR database access without a tenant or system context service.name=rakazo-api model=Run operation=count error=Error: Run.count ran outside runAsTenant/runAsSystem
+      1 14:55:07.563 ERROR database access without a tenant or system context service.name=rakazo-api model=Routine operation=findFirst error=Error: Routine.findFirst ran outside runAsTenant/runAsSystem
+      1 14:55:07.562 ERROR database access without a tenant or system context service.name=rakazo-api model=Run operation=findFirst error=Error: Run.findFirst ran outside runAsTenant/runAsSystem
+      1 14:55:07.554 ERROR database access without a tenant or system context service.name=rakazo-api model=Routine operation=findMany error=Error: Routine.findMany ran outside runAsTenant/runAsSystem
+      1 14:55:07.530 ERROR database access without a tenant or system context service.name=rakazo-api model=Run operation=findMany error=Error: Run.findMany ran outside runAsTenant/runAsSystem
+== platform-app-worker-1 errors(6h)=1
+      1 2026-12-08 14:54:41,919 pulsar.error_capture error fe5f13fb102c79f40ecc8cb4c7a3c12e at framework/pulsar/email_receive.py:receive_accounts:225 request=job-a3cb8ec163ad4fafa9a2a8ffefd0ee9c
+== platform-app-scheduler-1 errors(6h)=0
+== gravity-syncer errors(6h)=1
+      1 Error: No gravity.json found walking up from /workspace/Occultation (and /workspace/Occultation/gravity.json does not exist). Run 'gravity init' in your monorepo or set GRAVITY_CONFIG_PATH.
+== platform-app-1 errors(6h)=0
+== platform-hub-mail-1 errors(6h)=0
+== platform-ocr-1 errors(6h)=0
+== platform-juvo-shell-1 errors(6h)=0
+== platform-hub-cert-1 errors(6h)=2
+      1 Failed to renew certificate mail.rokct.ai with error: Some challenges have failed.
+      1 Failed to renew certificate mail.juvo.app with error: Some challenges have failed.
+== sticks-engine-postgres-1 errors(6h)=0
+== rokct-ingress errors(6h)=21
+      1 2026/12/08 13:13:22 [error] 18#18: *407 open() "/var/www/acme/.well-known/acme-challenge/TyeebbzreA5PvqeQasc-GVNFzHaGOpnJKNgBqfGWbQQ" failed (2: No such file or directory), client: 172.21.0.1, server: _, request: "GET /.well-known/acme-challenge/TyeebbzreA5PvqeQasc-GVNFzHaGOpnJKNgBqfGWbQQ HTTP/1.1", host: "mail.rokct.ai"
+      1 2026/12/08 13:13:19 [error] 18#18: *401 open() "/var/www/acme/.well-known/acme-challenge/sSyGJ3t-c71F9wjLgnFj43gLMdAB0IGCuZ05di_TfK4" failed (2: No such file or directory), client: 172.21.0.1, server: _, request: "GET /.well-known/acme-challenge/sSyGJ3t-c71F9wjLgnFj43gLMdAB0IGCuZ05di_TfK4 HTTP/1.1", host: "mail.juvo.app"
+      1 2026/12/08 11:16:31 [error] 20#20: unexpected DNS response for site-supacharge
+      1 2026/12/08 11:16:30 [error] 20#20: unexpected DNS response for site-supacharge
+      1 2026/12/08 09:58:31 [error] 16#16: *21 site-rokctai could not be resolved (2: Server failure), client: 160.79.106.137, server: rokct.ai, request: "GET / HTTP/1.1", host: "rokct.ai"
+      1 2026/12/08 09:49:50 [error] 19#19: *1964 site-rokctai could not be resolved (2: Server failure), client: 43.166.237.57, server: rokct.ai, request: "GET / HTTP/1.1", host: "rokct.ai", referrer: "http://rokct.ai"
+== platform-redis-1 errors(6h)=0
+== platform-db-1 errors(6h)=0
+== rakazo-worker-1 errors(6h)=2
+      1 {"timestamp":"2026-12-08T11:17:53.974Z","level":"error","message":"auxiliary reconciliation","service.name":"rakazo-worker","error":{"name":"Error","message":"timeout exceeded when trying to connect","stack":"Error: timeout exceeded when trying to connect\n    at /app/node_modules/.pnpm/<addr><addr>/node_modules/pg-pool/index.js:45:11\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processTimers (node:internal/timers:615:9)\n    at async PrismaPgAdapter.performIO (file:///app/node_modules/.pnpm/@<addr>/node_modules/@prisma/adapter-pg/dist/index.mjs:645:22)\n    at async PrismaPgAdapter.executeRaw (file:///app/node_modules/.pnpm/@<addr>/node_modules/@prisma/adapter-pg/dist/index.mjs:634:13)\n    at async <anonymous> (/app/node_modules/.pnpm/@<addr><addr><addr><addr><addr><addr><addr><addr>_7adk747sskjbda2wdr2ltqim6y/node_modules/@prisma/client-engine-runtime/src/interpreter/query-interpreter.ts:180:20)\n    at async e.run (/app/node_modules/.pnpm/@<addr><addr><addr><addr><addr><addr><addr><addr>_7adk747sskjbda2wdr2ltqim6y/node_modules/@prisma/client-engine-runtime/src/interpreter/query-interpreter.ts:115:40)\n    at async e.execute (/app/node_modules/.pnpm/@<addr><addr><addr><addr><addr><addr><addr><addr>_7adk747sskjbda2wdr2ltqim6y/node_modules/@prisma/client/src/runtime/core/engines/client/LocalExecutor.ts:81:12)\n    at async yr.request (/app/node_modules/.pnpm/@<addr><addr><addr><addr><addr><addr><addr><addr>_7adk747sskjbda2wdr2ltqim6y/node_modules/@prisma/client/src/runtime/core/engines/client/ClientEngine.ts:510:22)\n    at async Object.singleLoader (/app/node_modules/.pnpm/@<addr><addr><addr><addr><addr><addr><addr><addr>_7adk747sskjbda2wdr2ltqim6y/node_modules/@prisma/client/src/runtime/RequestHandler.ts:113:26)"}}
+      1 [core] ERROR: Error occurred fetching jobs; will try again on next poll interval. Error: Error: timeout exceeded when trying to connect
+== rakazo-api-1 errors(6h)=0
+== rakazo-web-1 errors(6h)=0
+== rakazo-supervisor-1 errors(6h)=0
+== rakazo-postgres-1 errors(6h)=0
+== disk
+/dev/sda1        72G   57G   16G  79% /
+               total        used        free      shared  buff/cache   available
+Mem:            7750        3944         207          29        3933        3806
