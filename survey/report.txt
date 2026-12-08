@@ -1,24 +1,56 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
- 01:31:02 up 25 days, 12:59,  3 users,  load average: 46.08, 47.94, 35.54
-               total        used        free      shared  buff/cache   available
-Mem:            7750        7351         111          12         559         398
-Swap:           4095        4095           0
-platform-hub-mail-1 | Up 27 minutes | rokct/hub-mail:local
-platform-site-telephony-1 | Up About an hour | rokct/site-telephony:main
-platform-site-supacharge-1 | Up About an hour | rokct/site-supacharge:main
-platform-site-polaris-1 | Up About an hour | rokct/site-polaris:main
-platform-site-hosting-1 | Up About an hour | rokct/site-hosting:main
-platform-site-juvo-platforms-1 | Up About an hour | rokct/site-juvo-platforms:main
-platform-site-sticks-1 | Up About an hour | rokct/site-sticks:main
-rokct-ingress | Up 24 minutes | nginx:1.27.3-alpine
-### OOM
-### build procs
-USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
-root     1347955 18.3 11.7 22807356 935444 ?     Sl   01:11   4:32 node /app/node_modules/.bin/next build
-root     1349288 17.3 11.2 21758400 894492 ?     Sl   01:11   4:15 node /app/node_modules/.bin/next build
-root     1349002 18.1 11.2 22807036 894316 ?     Sl   01:11   4:29 node /app/node_modules/.bin/next build
-root     1348793 18.1 11.0 22807216 880020 ?     Sl   01:11   4:29 node /app/node_modules/.bin/next build
-root     1350482 16.0  9.1 21496316 723148 ?     Sl   01:12   3:47 node /app/node_modules/.bin/next build
-### mail
-220 mail.usesticks.com ESMTP Exim 4.96 Tue, 08 Dec 2026 01:35:46 +0000
+== df
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        72G   70G  1.7G  98% /
+/dev/sda1        72G   70G  1.7G  98% /
+== docker system df
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          63        21        49.67GB   17.34GB (34%)
+Containers      30        24        8.473MB   712.4kB (8%)
+Local Volumes   14        14        724.1MB   0B (0%)
+Build Cache     131       0         11.58GB   7.452GB
+== images
+busybox:1 4.45MB 6 months ago
+certbot/certbot:v2.11.0 117MB 2 years ago
+ghcr.io/elie222/rakazo/app:edge 4.09GB 4 weeks ago
+ghcr.io/elie222/rakazo/computer:edge 1.63GB 4 weeks ago
+ghcr.io/rokctai/occultation/gravity:latest 301MB 26 minutes ago
+ghcr.io/rokctai/occultation/pulsar-hub:latest 962MB 34 minutes ago
+ghcr.io/rokctai/occultation/pulsar-ocr:latest 1.66GB 28 minutes ago
+ghcr.io/rokctai/occultation/rpanel-db:latest 526MB 3 months ago
+ghcr.io/rokctai/occultation/sticks-engine:latest 3.06GB 33 minutes ago
+nginx:1.27.3-alpine 47MB 2 years ago
+pgvector/pgvector:pg15 432MB 9 months ago
+redis:7-alpine 39.6MB 4 weeks ago
+rokct/hub-mail:local 193MB 9 hours ago
+rokct/juvo-shell:main 937MB 8 hours ago
+rokct/site-hosting:main 809MB 4 hours ago
+rokct/site-juvo-platforms:main 937MB 4 hours ago
+rokct/site-polaris:main 765MB 4 hours ago
+rokct/site-sticks:main 731MB 17 minutes ago
+rokct/site-supacharge:main 1GB 4 hours ago
+rokct/site-telephony:main 795MB 4 hours ago
+== dangling
+43
+== big dirs
+4.0K	/home/ubuntu/setup-rakazo.sh
+8.0K	/tmp
+56K	/home/ubuntu/rakazo
+1.5G	/var/log
+== volumes
+145b015a58e6d460f7463368a981ffb16c8056770dda57e4a68c9f28584e909c   1         0B
+VOLUME NAME                                                        LINKS     SIZE
+platform_control-exim4-mailboxes                                   1         0B
+platform_control-exim4-spool                                       1         0B
+platform_control-redis-data                                        1         0B
+sticks-engine_sticks-engine-data                                   1         357B
+platform_pulsar-hub-data                                           3         726B
+platform_control-exim4-logs                                        1         29.39kB
+platform_control-exim4-config                                      1         171.1kB
+rakazo_webassets                                                   1         39.25MB
+64e41189d99ce58af4a242ea84c556266f7fc7359577c283f7ca5f0014e02b2d   1         40.46MB
+sticks-engine_sticks-engine-db                                     1         74.24MB
+rakazo_pgdata                                                      1         95.9MB
+platform_control-db-data                                           1         138.9MB
+rakazo_appdata                                                     6         335.1MB
