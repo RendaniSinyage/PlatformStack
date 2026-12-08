@@ -28,7 +28,7 @@ WEBROOT="${ACME_WEBROOT:-/var/www/acme}"
 CONF=/etc/nginx/conf.d/00-hub.conf
 SITES_CONF=/etc/nginx/conf.d/10-sites.conf
 ROUTES="${SITES_ROUTES:-/rokct/routes/routes.list}"
-mkdir -p "$WEBROOT" /etc/nginx/conf.d
+mkdir -p "$WEBROOT" /etc/nginx/conf.d /var/cache/nginx/sites
 
 render() {
   live="/etc/letsencrypt/live/$SITE_NAME"
@@ -87,6 +87,12 @@ render_sites() {
   [ -f "$ROUTES" ] || return 0
   # Static sites: one copy per language under /srv/sites/<name>/<en|af>, picked by the rk-lang cookie.
   echo "map \$http_cookie \$site_lang { default en; \"~(^|;\\s*)rk-lang=af(;|\$)\" af; }"
+  # Shared page cache for every Next.js site. Their root layouts read cookies (session, language), so Next renders
+  # every page on every hit with no-store; bots crawling public pages cost a full render each (rokct.ai was the top
+  # resource user on Vercel with few real visits). Signed-out GET/HEAD pages are cached 5 minutes per host, path and
+  # rk-lang; signed-in requests, /api/ and answers that set a cookie are never cached.
+  echo "proxy_cache_path /var/cache/nginx/sites levels=1:2 keys_zone=sites:20m max_size=1g inactive=1h use_temp_path=off;"
+  echo "map \$http_cookie \$site_signed_in { default 0; \"~*(authjs|next-auth)\\.session-token\" 1; }"
   grep -v '^#' "$ROUTES" | while read -r dom up; do
     [ -n "$dom" ] && [ -n "$up" ] || continue
     live="/etc/letsencrypt/live/$dom"
@@ -100,13 +106,31 @@ render_sites() {
     *)
       proxy="    resolver 127.0.0.11 valid=1s;
     set \$site_up $up;
-    location / {
+    location /api/ {
         proxy_pass \$site_up;
         proxy_http_version 1.1;
         proxy_set_header Host \$host;
         proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto \$scheme;
         proxy_buffering off;
+        client_max_body_size 50m;
+    }
+    location / {
+        proxy_pass \$site_up;
+        proxy_http_version 1.1;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_cache sites;
+        proxy_cache_key \$scheme\$host\$request_uri:\$cookie_rk_lang:\$http_rsc:\$http_next_router_state_tree:\$http_next_router_prefetch;
+        proxy_ignore_headers Cache-Control Expires Vary;
+        proxy_cache_valid 200 301 302 404 5m;
+        proxy_cache_bypass \$site_signed_in;
+        proxy_no_cache \$site_signed_in \$upstream_http_set_cookie;
+        proxy_cache_use_stale error timeout updating http_502 http_503;
+        proxy_cache_lock on;
+        add_header X-Site-Cache \$upstream_cache_status always;
+        client_max_body_size 50m;
     }"
       ;;
     esac
