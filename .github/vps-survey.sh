@@ -1,10 +1,14 @@
 #!/bin/bash
-echo "== certs"; for d in /etc/letsencrypt/live/*/; do n=$(basename $d); e=$(sudo openssl x509 -enddate -noout -in $d/cert.pem 2>/dev/null|cut -d= -f2); echo "$n $e"; done 2>/dev/null
-sudo docker exec platform-hub-cert-1 sh -c 'ls /etc/letsencrypt/live 2>/dev/null; for d in /etc/letsencrypt/live/*/; do echo "$(basename $d) $(openssl x509 -enddate -noout -in $d/cert.pem | cut -d= -f2)"; done' 2>&1 | tail -30
-echo "== hub-cert log tail"; sudo docker logs --since 24h platform-hub-cert-1 2>&1 | grep -iE "mail\.|challenge|detail|Domain:|Type:" | tail -15
-echo "== dns"; for h in mail.rokct.ai mail.juvo.app mail.usesticks.com; do echo "$h $(getent hosts $h | awk '{print $1}' | tr '\n' ' ')"; done
-echo "== disk by docker"; sudo docker system df
-echo "== images"; sudo docker images --format '{{.Repository}}:{{.Tag}} {{.Size}} {{.CreatedSince}}' | sort | head -60
-echo "== big dirs"; sudo du -xsh /var/lib/docker/* 2>/dev/null | sort -h | tail -6; sudo du -xsh /home/* /var/log /tmp 2>/dev/null | sort -h | tail -6
-echo "== worker email error"; sudo docker logs --since 3h platform-app-worker-1 2>&1 | grep -B3 -A15 "email_receive" | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/<addr>/g; s/(password|token|secret)[^ ]*/\1=<x>/Ig' | head -40
-echo "== gravity"; sudo docker inspect -f '{{.Config.Image}} {{index .Config.Labels "com.docker.compose.project"}} {{index .Config.Labels "com.docker.compose.project.working_dir"}} {{.HostConfig.RestartPolicy.Name}}' gravity-syncer
+echo "== renewal conf (before)"; for d in mail.rokct.ai mail.juvo.app; do sudo docker exec platform-hub-cert-1 grep -E "authenticator|webroot_path|standalone" /etc/letsencrypt/renewal/$d.conf; done
+echo "== reissue via webroot"
+for d in mail.rokct.ai mail.juvo.app; do
+  sudo docker exec platform-hub-cert-1 certbot certonly --webroot -w /var/www/acme --non-interactive --agree-tos --register-unsafely-without-email --force-renewal --cert-name $d -d $d 2>&1 | grep -E "Successfully|saved|error|Detail|failed" | head -4
+  sudo docker exec platform-hub-cert-1 sh -c "openssl x509 -enddate -noout -in /etc/letsencrypt/live/$d/cert.pem"
+done
+echo "== gravity off"; cd /home/frappe/PlatformStack/platform && sudo docker stop gravity-syncer >/dev/null && sudo docker rm gravity-syncer >/dev/null && echo removed
+sudo docker rmi ghcr.io/rokctai/occultation/gravity:latest ghcr.io/rokctai/occultation/gravity:previous >/dev/null 2>&1; echo gravity images removed
+echo "== disk before"; df -h / | tail -1
+for i in $(sudo docker images --format '{{.Repository}}:{{.Tag}}' | grep -E '^rokct/site-'); do sudo docker rmi "$i" >/dev/null 2>&1 && echo "rm $i"; done
+sudo docker builder prune -af | tail -1
+sudo docker image prune -f | tail -1
+echo "== disk after"; df -h / | tail -1; sudo docker system df
