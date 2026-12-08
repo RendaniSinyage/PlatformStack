@@ -660,6 +660,15 @@ jobs:
               | RUN "umask 077; cat > /home/frappe/PlatformStack/platform/gateway.env"
             echo "✅ Model gateway keys copied (values not shown)"
           fi
+          # The Sticks GitHub App (sticks-server docs/github-app.md): STICKS_GITHUB_APP_* in production.env go to
+          # platform/github-app.env as GITHUB_APP_*, which only the engine reads. Rewritten whole each deploy; values
+          # never shown. The private key is one line of base64 (base64 -w0 key.pem).
+          if [ -f "$ENV_FILE" ]; then
+            for k in ID SLUG CLIENT_ID CLIENT_SECRET PRIVATE_KEY_B64; do
+              printf 'GITHUB_APP_%s=%s\n' "$k" "$(grep -E "^STICKS_GITHUB_APP_${k}=" "$ENV_FILE" | tail -1 | cut -d= -f2- | sed 's/\r$//; s/^"\(.*\)"$/\1/')"
+            done | RUN "umask 077; cat > /home/frappe/PlatformStack/platform/github-app.env"
+            echo "✅ GitHub App keys copied (values not shown)"
+          fi
           # Static sites (sites.json "static": true): built here on the GitHub runner, never on the VPS
           # (the site repo's scripts/static-build.sh: out/en and out/af), then shipped as files. The live
           # copy is swapped in one move and the previous one kept as .old-<name>. A failed site is a warning.
