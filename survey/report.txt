@@ -1,13 +1,22 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== before
-/dev/sda1        72G   70G  1.7G  98% /
-Total reclaimed space: 32.3GB
-Total:	11.58GB
-== after
-/dev/sda1        72G   28G   45G  39% /
-TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
-Images          21        21        17.06GB   17.06GB (100%)
-Containers      30        24        8.473MB   712.4kB (8%)
-Local Volumes   14        14        724.1MB   0B (0%)
-Build Cache     0         0         0B        0B
+== exim4
+inactive
+== ports 25/587
+LISTEN 0      4096         0.0.0.0:587       0.0.0.0:*    users:(("docker-proxy",pid=2307477,fd=8))              
+LISTEN 0      4096         0.0.0.0:25        0.0.0.0:*    users:(("docker-proxy",pid=2307456,fd=8))              
+LISTEN 0      4096            [::]:587          [::]:*    users:(("docker-proxy",pid=2307484,fd=8))              
+LISTEN 0      4096            [::]:25           [::]:*    users:(("docker-proxy",pid=2307462,fd=8))              
+== hub-mail
+platform-hub-mail-1 Up About an hour
+== mailq
+4
+== recent mainlog
+== site containers
+platform-site-hosting-1 ghcr.io/rokctai/site-hosting:latest Up 2 minutes
+platform-site-sticks-1 ghcr.io/rokctai/site-sticks:latest Up 6 minutes
+platform-site-telephony-1 ghcr.io/rokctai/site-telephony:latest Up 2 hours
+platform-site-rokctai-1 ghcr.io/rokctai/site-rokctai:latest Up 2 hours
+platform-site-juvo-platforms-1 ghcr.io/rokctai/site-juvo-platforms:latest Up 2 hours
+platform-site-supacharge-1 ghcr.io/rokctai/site-supacharge:latest Up 2 hours
+platform-site-polaris-1 ghcr.io/rokctai/site-polaris:latest Up 2 hours
