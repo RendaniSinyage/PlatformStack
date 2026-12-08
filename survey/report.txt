@@ -1,22 +1,31 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== exim4
-inactive
-== ports 25/587
-LISTEN 0      4096         0.0.0.0:587       0.0.0.0:*    users:(("docker-proxy",pid=2307477,fd=8))              
-LISTEN 0      4096         0.0.0.0:25        0.0.0.0:*    users:(("docker-proxy",pid=2307456,fd=8))              
-LISTEN 0      4096            [::]:587          [::]:*    users:(("docker-proxy",pid=2307484,fd=8))              
-LISTEN 0      4096            [::]:25           [::]:*    users:(("docker-proxy",pid=2307462,fd=8))              
-== hub-mail
-platform-hub-mail-1 Up About an hour
-== mailq
-4
-== recent mainlog
-== site containers
-platform-site-hosting-1 ghcr.io/rokctai/site-hosting:latest Up 2 minutes
-platform-site-sticks-1 ghcr.io/rokctai/site-sticks:latest Up 6 minutes
-platform-site-telephony-1 ghcr.io/rokctai/site-telephony:latest Up 2 hours
-platform-site-rokctai-1 ghcr.io/rokctai/site-rokctai:latest Up 2 hours
-platform-site-juvo-platforms-1 ghcr.io/rokctai/site-juvo-platforms:latest Up 2 hours
-platform-site-supacharge-1 ghcr.io/rokctai/site-supacharge:latest Up 2 hours
-platform-site-polaris-1 ghcr.io/rokctai/site-polaris:latest Up 2 hours
+== hub-mail logs
+dkim._domainkey.usesticks.com. TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxT75e9I3gJcGXyCpXhOLtMAHEsMHWqFDSqdKBwbwf7S6uWZgSWss7iqXVDyD2p+24rA55cNjtJxJJhngfoNCH7muJd8/GtyEgB9L982gD8hinzL9ncp+umQgyRFARF33R8qJU31kTBhxurA/HB8I/8nyNO6xZb4Zpr3DmQsTjZlDC7WloTkqJNEpI2cszroAuyZgQ7ob56/1qY7f0r6zj0Qg/QGtFVoExmWIjAGsLhG8PnrjqkLW6JoVYYLvGH726L51qlVsSqGBtP9n/goY/gS9V+b/VjUFF93us4/bzchphBtNUohQwaL8lr67L+XYmG6s0+aQVsvdnK3qaI3ZiQIDAQAB"
+[0;34mcortexagency.co:[0m
+dkim._domainkey.cortexagency.co. TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2NHt4I9b+aP8jhx2beTYSNHce51vHGm1p64lJ/8Ggvqf0LgaU1q9/vGdWvG3UAuwPJg43dQgDxKIapRcEV884L2IES51cuwHQO3+KmYzd3zlkEIMiwSw6BdpcVgbSZTXHZvg2yOcB5rwwRGSu3wLJt8xgHgG4izQquRUHiTKRnxJqMqxeW3J8ehUjPNvP9exssAlGqxRuF08TGXcyAn7F1byB2yghV8Nci19dgCGrrj3jMxde2IfjXTLrFRWyuW5b6rvWWG3rNPw3SR05yxZJurRclwR4tgmShNcBelpqGGfD6qi9SuGdEJzYCoLto0pu//DMWKG0pdXjsDlC0QKGwIDAQAB"
+[0;34mSPF (one per sending domain):[0m
+  juvo.app. TXT "v=spf1 a mx ip4:<HOST> ~all"
+  rokct.ai. TXT "v=spf1 a mx ip4:<HOST> ~all"
+  supacharge.school. TXT "v=spf1 a mx ip4:<HOST> ~all"
+  usesticks.com. TXT "v=spf1 a mx ip4:<HOST> ~all"
+  cortexagency.co. TXT "v=spf1 a mx ip4:<HOST> ~all"
+[0;34mDMARC (one per sending domain):[0m
+  _dmarc.juvo.app. TXT "v=DMARC1; p=quarantine; rua=mailto:sinyage@gmail.com; fo=1"
+  _dmarc.rokct.ai. TXT "v=DMARC1; p=quarantine; rua=mailto:sinyage@gmail.com; fo=1"
+  _dmarc.supacharge.school. TXT "v=DMARC1; p=quarantine; rua=mailto:sinyage@gmail.com; fo=1"
+  _dmarc.usesticks.com. TXT "v=DMARC1; p=quarantine; rua=mailto:sinyage@gmail.com; fo=1"
+  _dmarc.cortexagency.co. TXT "v=DMARC1; p=quarantine; rua=mailto:sinyage@gmail.com; fo=1"
+[0;32m========================================[0m
+[0;32m   CONFIGURATION SUMMARY[0m
+[0;32m========================================[0m
+  Hostname:    [0;31m✗ MISMATCH[0m
+  PTR Record:  [0;31m✗ MISMATCH[0m
+  TLS Cert:    [0;32m✓ /etc/exim4/tls/fullchain.pem[0m
+  DKIM Keys:   [0;32m✓ Generated[0m
+  Port 25:     [0;32m✓ OK[0m
+[0;32m========================================[0m
+[0;32mConfiguration Complete.[0m
+== hub-mail queue
+== smtp banner
+220 mail.usesticks.com ESMTP Exim 4.96 Tue, 08 Dec 2026 14:35:32 +0000
