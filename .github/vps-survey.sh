@@ -1,3 +1,6 @@
 S="sudo -n"
-$S docker ps --format '{{.Names}} {{.Status}}' | grep -E "site-(hosting|supacharge|sticks)"
-for c in hosting supacharge; do echo "## $c"; $S docker exec platform-site-$c-1 sh -c 'test -n "$AUTH_SECRET" && echo secret_set'; curl -s -o /dev/null --resolve cortexagency.co:443:127.0.0.1 https://cortexagency.co/ ; curl -s -o /dev/null --resolve supacharge.school:443:127.0.0.1 https://supacharge.school/; sleep 1; $S docker logs --since 1m platform-site-$c-1 2>&1 | grep -ciE "MissingSecret|UntrustedHost"; done
+echo "### PORTS"; $S ss -Hltnp 'sport = :25 or sport = :587' | awk '{print $4, $6}'; echo "exim4 host: $(systemctl is-active exim4)"
+$S docker ps -a --format '{{.Names}} | {{.Status}}' | grep -E "hub-mail"
+$S docker logs --tail 8 platform-hub-mail-1 2>&1 | cut -c1-200
+echo "### DKIM"; $S docker exec platform-hub-mail-1 ls /etc/exim4/dkim 2>&1 | head -5
+echo "### banner"; timeout 5 bash -c 'exec 3<>/dev/tcp/127.0.0.1/25; head -1 <&3'
