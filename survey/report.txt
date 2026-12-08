@@ -1,24 +1,2 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== engine env names
-STICKS_AUTO_MODELS
-== engine env set?
-ANTHROPIC_API_KEY empty
-OPENAI_API_KEY empty
-GEMINI_API_KEY empty
-OPENROUTER_API_KEY empty
-== secret files
-/data 
- 
-44 better_auth_secret
-44 content_key
-49 db_password
-44 engine_secret
-44 meeting_key
-44 screen_secret
-44 supervisor_token
-44 updater_token
-== engine log key hints
-== cert dry
-Ask for help or search for solutions at https://community.letsencrypt.org. See the logfile /tmp/certbot-log-o5uho4y7/log or re-run Certbot with -v for more details.
-Ask for help or search for solutions at https://community.letsencrypt.org. See the logfile /tmp/certbot-log-n_qqem0k/log or re-run Certbot with -v for more details.
