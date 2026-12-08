@@ -1,20 +1,40 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== tabError Log
-ERROR:  relation "tabError Log" does not exist
-LINE 1: select count(*), max(creation) from "tabError Log"
-                                            ^
-== tabAPI Error Log
-0|
-== tabTenant Error Log
-0|
-== Error Log cols
-
-== Error Log by method
-ERROR:  relation "tabError Log" does not exist
-LINE 1: select method, count(*), max(creation) from "tabError Log" g...
-                                                    ^
-== latest email error
-ERROR:  relation "tabError Log" does not exist
-LINE 1: select left(error,1500) from "tabError Log" where error ilik...
-                                     ^
+/opt/pulsar/framework/pulsar/error_capture.py
+17:An Error Log row written here holds:
+18:  method       the culprit "path/to/file.py:function:line" (the innermost frame in our own code)
+22:  metadata     JSON: app version, commit, request path (no query string), HTTP method, user id hash,
+49:ERROR_LOG = "Error Log"
+58:_PKG_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # .../pulsar (repo dir holding pulsar/)
+83:def message_for(exc_type, text):
+89:def clean_message(text):
+102:def _rel(path):
+103:    path = os.path.abspath(path or "")
+105:        if marker in path:
+106:            return path.split(marker, 1)[1]
+107:    if path.startswith(_PKG_ROOT + os.sep):
+108:        return os.path.relpath(path, os.path.dirname(_PKG_ROOT))
+109:    parts = path.split(os.sep)
+110:    return os.sep.join(parts[-3:])  # never a full host path
+113:def _ours(path):
+114:    p = os.path.abspath(path or "")
+115:    return "site-packages" not in p and "dist-packages" not in p and not p.startswith(os.path.dirname(os.__file__))
+118:def frames_of(exc):
+126:def culprit(frames):
+134:def fingerprint(exc_type, frames):
+139:def user_hash(user):
+145:def version():
+149:def request_id(incoming=None):
+156:def sanitized_form(form):
+170:def form_for_metadata(form):
+177:def build(exc, request_id=None, path=None, http_method=None, user=None, reference_doctype=None,
+179:    """The clean Error Log row for exc (not saved)."""
+191:            "path": (path or "").split("?", 1)[0] or None, "http_method": http_method, "user": user_hash(user)}
+201:def capture(store, exc, **kw):
+202:    """Write the clean row for exc to the site's Error Log. Never raises; returns the row (or None)."""
+211:            store.insert(ERROR_LOG, dict(row, name=uuid.uuid4().hex[:16], creation=now, modified=now, docstatus=0))
+218:def with_request_id(headers):
+229:# -- the error dashboard (tenant: its own Error Log; hub: every tenant's Tenant Error Log) ----------------------------
+230:def summarize(rows, now, tenants_total=None, tenants_down=None, limit=200):
+249:                                  "commit": None, "request_id": None, "path": None, "frames": []})
+259:                     path=meta.get("path"), frames=[f for f in meta.get("frames") or [] if f.get("ours")],
