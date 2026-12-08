@@ -1,7 +1,12 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-### RESTORE HOST MAIL (Ray yes, until hub-mail fixed)
-Created symlink '/etc/systemd/system/multi-user.target.wants/exim4.service' → '/usr/lib/systemd/system/exim4.service'.
-active
-0.0.0.0:587 users:(("exim4",pid=1222474,fd=5))
-0.0.0.0:25 users:(("exim4",pid=1222474,fd=4))
+platform-site-supacharge-1 Up About a minute
+platform-site-hosting-1 Up About a minute
+platform-site-sticks-1 Up About a minute
+## hosting
+secret_set
+0
+## supacharge
+secret_set
+0
+SSH_EXIT=1
