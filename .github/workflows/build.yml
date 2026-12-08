@@ -250,15 +250,6 @@ jobs:
           path: docker-context/overrides/vector
           token: ${{ secrets.MONOREPO_PAT || github.token }}
 
-      - name: Checkout Gravity Repository
-        if: github.repository_owner == 'RokctAI'
-        continue-on-error: true
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          repository: RokctAI/gravity
-          path: docker-context/gravity
-          token: ${{ secrets.MONOREPO_PAT || github.token }}
-
       - name: Log in to GHCR
         uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
@@ -495,18 +486,6 @@ jobs:
             ghcr.io/rokctai/occultation/rpanel-db:latest
             ghcr.io/rokctai/occultation/rpanel-db:${{ steps.meta.outputs.version }}
 
-      - name: Build and Push Gravity
-        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
-        with:
-          context: docker-context/gravity
-          file: docker-context/gravity/Dockerfile
-          push: true
-          tags: |
-            ghcr.io/rokctai/occultation/gravity:latest
-            ghcr.io/rokctai/occultation/gravity:${{ steps.meta.outputs.version }}
-          build-args: |
-            MONOREPO_PAT=${{ secrets.MONOREPO_PAT || secrets.GITHUB_TOKEN }}
-
   upgrade-test:
     needs: [pipeline, docker-release]
     # Pulsar blue-green job (needs the shared-workflows PR with the engine input merged first).
@@ -626,8 +605,8 @@ jobs:
         env:
           SECRET_SSH_KEY: ${{ secrets.MASTER_VPS_SSH_KEY }}
           SECRET_SSH_HOST: ${{ secrets.MASTER_VPS_HOST }}
-          # gravity (gravity-syncer) clones and pushes with the org's MONOREPO_PAT; copied to platform/.env below
-          GRAVITY_PAT: ${{ secrets.MONOREPO_PAT }}
+          # the hub uses the org's MONOREPO_PAT (tenant app builds); copied to platform/.env below
+          MONOREPO_PAT: ${{ secrets.MONOREPO_PAT }}
         run: |
           . platform/scripts/vps_ssh.sh
 
@@ -645,7 +624,7 @@ jobs:
           # TENANT_DOMAIN: moving the platform to another domain is one change in production.env.
           HUB_ENV_KEYS='^(SMTP_(SERVER|PORT|USERNAME|PASSWORD)|DB_ROOT_PASSWORD|ADMIN_PASSWORD|EMAIL_ENCRYPTION_KEY|PLATFORM_DOMAIN|TENANT_DOMAIN)='
           if [ -f "$ENV_FILE" ] && grep -qE "$HUB_ENV_KEYS" "$ENV_FILE"; then
-            { grep -E "$HUB_ENV_KEYS" "$ENV_FILE"; [ -n "${GRAVITY_PAT:-}" ] && printf 'MONOREPO_PAT=%s\n' "$GRAVITY_PAT"; true; } | sed 's/\r$//; s/^DB_ROOT_PASSWORD=/DB_PASSWORD=/; s/^PLATFORM_DOMAIN=/SITE_NAME=/' | RUN \
+            { grep -E "$HUB_ENV_KEYS" "$ENV_FILE"; [ -n "${MONOREPO_PAT:-}" ] && printf 'MONOREPO_PAT=%s\n' "$MONOREPO_PAT"; true; } | sed 's/\r$//; s/^DB_ROOT_PASSWORD=/DB_PASSWORD=/; s/^PLATFORM_DOMAIN=/SITE_NAME=/' | RUN \
               "python3 -c 'import sys,os
           p=\"/home/frappe/PlatformStack/platform/.env\"
           new=dict(l.rstrip(\"\\n\").split(\"=\",1) for l in sys.stdin if \"=\" in l)
@@ -713,8 +692,8 @@ jobs:
             [ -s .auth_secret_\$n ] || openssl rand -base64 32 > .auth_secret_\$n; \
             grep -q '^AUTH_SECRET=' \$f || echo AUTH_SECRET=\$(cat .auth_secret_\$n) >> \$f; done"
           echo "✅ Sites runner files copied ($(grep -vc '^#' platform/sites/routes/routes.list || true) domain(s))"
-          # Private GHCR images (gravity): log the VPS in with MONOREPO_PAT over stdin, never printed.
-          printf '%s' "$GRAVITY_PAT" | RUN "docker login ghcr.io -u '$GITHUB_ACTOR' --password-stdin >/dev/null"
+          # Private GHCR images (sites): log the VPS in with MONOREPO_PAT over stdin, never printed.
+          printf '%s' "$MONOREPO_PAT" | RUN "docker login ghcr.io -u '$GITHUB_ACTOR' --password-stdin >/dev/null"
           RUN "
             cd /home/frappe/PlatformStack/platform &&
             mkdir -p /etc/nginx/conf.d /etc/letsencrypt /var/www/acme /etc/rokct &&
@@ -771,11 +750,11 @@ jobs:
           # Next.js sites (Ray 2026-12-08): built in GitHub CI and pushed to GHCR, never on the VPS. A merge in a
           # site's repo builds and ships it (deploy-site.yml); here we only build a site that has no image yet
           # (a new sites.json entry), then the VPS pulls and restarts each site. A failed site is a warning.
-          printf %s "$GRAVITY_PAT" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin >/dev/null
+          printf %s "$MONOREPO_PAT" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin >/dev/null
           while read -r S_NAME S_REPO S_REF S_URL; do
             docker manifest inspect "ghcr.io/rokctai/site-$S_NAME:latest" >/dev/null 2>&1 && continue
-            SHA=$(git -c "http.extraheader=Authorization: Basic $(printf 'x-access-token:%s' "$GRAVITY_PAT" | base64 -w0)" ls-remote "$S_REPO" "refs/heads/$S_REF" | cut -c1-40)
-            GIT_TOKEN="$GRAVITY_PAT" FALLBACK_TOKEN="${{ github.token }}" bash platform/scripts/site_image.sh "$S_NAME" "$S_REPO" "$SHA" "$S_URL" \
+            SHA=$(git -c "http.extraheader=Authorization: Basic $(printf 'x-access-token:%s' "$MONOREPO_PAT" | base64 -w0)" ls-remote "$S_REPO" "refs/heads/$S_REF" | cut -c1-40)
+            GIT_TOKEN="$MONOREPO_PAT" FALLBACK_TOKEN="${{ github.token }}" bash platform/scripts/site_image.sh "$S_NAME" "$S_REPO" "$SHA" "$S_URL" \
               || echo "::warning title=Sites runner::site-$S_NAME failed to build"
           done < <(python3 platform/scripts/sites.py --image-list)
           rm -rf "$SITE_ENV_DIR"
