@@ -1,3 +1,17 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-cleared
+http://model-gateway:8080/ ERR URLError
+http://sticks-engine-model-gateway-1:8080/ ERR URLError
+https://usesticks.com/ 200
+https://usesticks.com/funding 200
+https://rokct.ai/ 200
+https://cortexagency.co/ 200
+https://www.payfast.co.za/ ERR 403
+https://api.payfast.co.za/ping ERR 401
+https://platform.usesticks.com/ 200
+PULSAR_CONF_PAYFAST_TOKEN=
+PULSAR_CONF_PAYFAST_PASS_PHRASE=
+PULSAR_CONF_PAYFAST_MERCHANT_KEY=
+PULSAR_CONF_PAYFAST_MERCHANT_ID=
+sticks-engine_default 
+platform_default rokct_tenants 
