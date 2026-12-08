@@ -873,9 +873,13 @@ jobs:
             cd /home/frappe/PlatformStack/platform &&
             # One site at a time: COMPOSE_PARALLEL_LIMIT does not limit builds, and several Next.js builds at once
             # filled RAM and swap on the 8 GB VPS (load 46, SSH dropped, every site 502).
+            # Each rebuild leaves the old image untagged and adds build cache; clear both around the builds,
+            # or the 72 GB disk fills (2026-12-08: 43 dangling images + 11.6 GB cache, rokct.ai build hit ENOSPC).
+            docker image prune -f >/dev/null && docker builder prune -f --keep-storage 4GB >/dev/null &&
             for svc in \$(docker compose --profile sites config --services | grep '^site-'); do
               env $SITE_SHAS docker compose --profile sites up -d --build \$svc || echo \"::warning title=Sites runner::\$svc failed to build or start\"
             done
+            docker image prune -f >/dev/null && docker builder prune -f --keep-storage 4GB >/dev/null
           " || echo "::warning title=Sites runner::A Next.js site failed to build or start; the hub deploy is unaffected. See the deploy log."
           echo "✅ Control plane successfully deployed and restarted on Master VPS!"
 
