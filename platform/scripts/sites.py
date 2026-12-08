@@ -108,6 +108,8 @@ def render_compose(sites):
             "      - HOSTNAME=0.0.0.0",
             # Auth.js behind rokct-ingress: trust the forwarded Host or every page logs UntrustedHost.
             "      - AUTH_TRUST_HOST=true",
+            # Site shots (base_sdk): the shell's own repo, which Vercel used to supply (VERCEL_GIT_REPO_*).
+            f"      - SITE_SHOTS_REPO={s['repo'].split('github.com/', 1)[1]}",
             "    networks:",
             "      rokct_tenants:",
             "        aliases:",
