@@ -10,14 +10,14 @@ SSH_HOST="$SECRET_SSH_HOST"
 ENV_FILE="overrides/occultation/.env/production.env"
 if [ -f "$ENV_FILE" ]; then
   echo "🔍 Scanning $ENV_FILE for Host and SSH Key credentials..."
-  
+
   FILE_HOST=$(grep -E "^(MASTER_VPS_HOST|CONTROL_VPS_IP|VPS_HOST|VPS_IP)=" "$ENV_FILE" | head -1 | cut -d'=' -f2- | tr -d "'\"\r")
-  case "$FILE_HOST" in your_*) FILE_HOST="" ;; esac  # template placeholder, not a host
+  case "$FILE_HOST" in your_*) FILE_HOST="" ;; esac # template placeholder, not a host
   if [ -n "$FILE_HOST" ]; then
     SSH_HOST="$FILE_HOST"
     echo "✅ Found Host IP in production.env"
   fi
-  
+
   FILE_KEY=$(grep -E "^(MASTER_VPS_SSH_KEY|CONTROL_VPS_SSH_KEY|VPS_SSH_KEY|SSH_KEY)=" "$ENV_FILE" | head -1 | cut -d'=' -f2- | tr -d "'\"\r")
   # MASTER_VPS_SSH_KEY_B64: the whole key file as one line of base64 (base64 -w0 <keyfile>); wins when set.
   FILE_KEY_B64=$(grep -E "^MASTER_VPS_SSH_KEY_B64=" "$ENV_FILE" | head -1 | cut -d'=' -f2- | tr -d "'\"\r ")
@@ -60,7 +60,7 @@ if [ -n "$SSH_KEY" ]; then
   SSH="ssh -o StrictHostKeyChecking=no"
   mkdir -p ~/.ssh
   # Support single-line env-file storage: expand literal \n sequences into newlines.
-  printf '%b\n' "$SSH_KEY" > ~/.ssh/id_rsa
+  printf '%b\n' "$SSH_KEY" >~/.ssh/id_rsa
   chmod 600 ~/.ssh/id_rsa
 
   if ! grep -q "PRIVATE KEY" ~/.ssh/id_rsa; then
@@ -82,7 +82,7 @@ KH="$GITHUB_WORKSPACE/.vps-known-hosts/master"
 mkdir -p "$(dirname "$KH")"
 touch "$KH"
 if ! ssh-keygen -F "$SSH_HOST" -f "$KH" >/dev/null 2>&1; then
-  ssh-keyscan -T 15 -t ed25519,ecdsa,rsa "$SSH_HOST" 2>/dev/null >> "$KH"
+  ssh-keyscan -T 15 -t ed25519,ecdsa,rsa "$SSH_HOST" 2>/dev/null >>"$KH"
   if ! ssh-keygen -F "$SSH_HOST" -f "$KH" >/dev/null 2>&1; then
     echo "::error title=Master VPS host key::Could not read the VPS host key (ssh-keyscan). Is the host reachable on port 22?"
     exit 1
@@ -94,6 +94,7 @@ SSH="${SSH/StrictHostKeyChecking=no/StrictHostKeyChecking=yes -o UserKnownHostsF
 # writes /etc, /home/frappe and runs systemctl). printf %q quotes the command once for the remote shell;
 # stdin is passed through.
 RUN() {
-  if [ "$SSH_USER" = root ]; then $SSH "$SSH_USER@$SSH_HOST" "$1"
+  if [ "$SSH_USER" = root ]; then
+    $SSH "$SSH_USER@$SSH_HOST" "$1"
   else $SSH "$SSH_USER@$SSH_HOST" "sudo -n bash -c $(printf %q "$1")"; fi
 }
