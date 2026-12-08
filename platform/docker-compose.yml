@@ -53,6 +53,8 @@ services:
       IGNITION_DB_ROOT_USER: postgres
       IGNITION_DB_ROOT_PASSWORD: ${DB_PASSWORD:-admin}
       IGNITION_ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
+      # The email the hub admin signs in with (Sticks app signs in by email; core #1862, control #308).
+      IGNITION_ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       PULSAR_SITE: ${SITE_NAME:-platform.usesticks.com}
       PULSAR_SITE_EXTRA: '{"app_role": "control", "tenant_domain": "${TENANT_DOMAIN:-usesticks.com}", "tenant_engine": "pulsar", "host_name": "https://${SITE_NAME:-platform.usesticks.com}", "tenants_data_path": "/srv/pulsar/tenants-data"}'
       EMAIL_ENCRYPTION_KEY: ${EMAIL_ENCRYPTION_KEY:-}
