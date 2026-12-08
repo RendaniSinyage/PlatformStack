@@ -24,6 +24,16 @@ done
 # The model gateway key (docker-compose.sticks-engine.yml model-gateway checks it); the engine reads secrets/gateway_key.
 if [ -n "${STICKS_GATEWAY_KEY:-}" ]; then (umask 077 && printf '%s\n' "$STICKS_GATEWAY_KEY" >"$sec/gateway_key"); fi
 unset STICKS_GATEWAY_KEY
+# The Sticks GitHub App (sticks-server docs/github-app.md), from sticks-engine.env if set (Ray 2026-12-08: "put in
+# env"). The engine reads them as files; the private key comes base64 on one line (base64 -w0 key.pem).
+for pair in GITHUB_APP_ID:github_app_id GITHUB_APP_SLUG:github_app_slug GITHUB_APP_CLIENT_ID:github_app_client_id \
+  GITHUB_APP_CLIENT_SECRET:github_app_client_secret; do
+  var="${pair%%:*}"; file="${pair#*:}"; val="$(printenv "$var" || true)"
+  if [ -n "$val" ]; then (umask 077 && printf '%s\n' "$val" >"$sec/$file"); fi
+  unset "$var"
+done
+if [ -n "${GITHUB_APP_PRIVATE_KEY_B64:-}" ]; then (umask 077 && printf '%s' "$GITHUB_APP_PRIVATE_KEY_B64" | base64 -d >"$sec/github_app_private_key"); fi
+unset GITHUB_APP_PRIVATE_KEY_B64
 export PGPASSWORD="$STICKS_DB_PASSWORD"
 until pg_isready -q -h "$STICKS_DB_HOST" -p "$STICKS_DB_PORT" -U "$STICKS_DB_USER"; do sleep 2; done
 q() { psql -qAt -h "$STICKS_DB_HOST" -p "$STICKS_DB_PORT" -U "$STICKS_DB_USER" -d postgres -c "$1"; }
