@@ -1,7 +1,4 @@
 #!/bin/bash
-echo "== exim4"; systemctl is-active exim4
-echo "== ports 25/587"; sudo ss -ltnp | grep -E ':(25|587) ' 
-echo "== hub-mail"; sudo docker ps -a --format '{{.Names}} {{.Status}}' | grep -i mail
-echo "== mailq"; sudo exim -bpc 2>/dev/null
-echo "== recent mainlog"; sudo tail -5 /var/log/exim4/mainlog 2>/dev/null
-echo "== site containers"; sudo docker ps --format '{{.Names}} {{.Image}} {{.Status}}' | grep site-
+echo "== hub-mail logs"; sudo docker logs --since 90m platform-hub-mail-1 2>&1 | grep -viE "^$" | tail -25
+echo "== hub-mail queue"; sudo docker exec platform-hub-mail-1 sh -c 'exim -bp 2>/dev/null | head -20 || postqueue -p | head -20'
+echo "== smtp banner"; timeout 5 bash -c 'exec 3<>/dev/tcp/127.0.0.1/25; head -1 <&3'
