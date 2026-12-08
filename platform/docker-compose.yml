@@ -140,7 +140,6 @@ services:
     environment:
       SITE_NAME: ${SITE_NAME:-platform.usesticks.com}
       HUB_UPSTREAM: http://app:8000
-      HUB_ENGINE_UPSTREAM: http://app:3100
     volumes:
       - ./pulsar/ingress/entrypoint.sh:/rokct/entrypoint.sh:ro
       - ./sites/routes:/rokct/routes:ro
