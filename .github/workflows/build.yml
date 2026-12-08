@@ -572,10 +572,34 @@ jobs:
             fi
           done
 
+  # When the Master VPS gets a new release (Ray 2026-12-08): platform/deploy-mode.txt says every-merge (now, while
+  # building), weekly or monthly (once stable; the Sunday cron run deploys, monthly only in the month's first week).
+  # A commit whose message has [emergency] (a security fix) and a manual run always deploy.
+  deploy-gate:
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.gate.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          mode=$(tr -d '[:space:]' < platform/deploy-mode.txt 2>/dev/null || echo every-merge)
+          deploy=false
+          case "$MESSAGE" in *"[emergency]"*) deploy=true; echo "Emergency release: deploying now" ;; esac
+          [ "$EVENT" = workflow_dispatch ] && deploy=true
+          [ "$mode" = every-merge ] && deploy=true
+          [ "$mode" = weekly ] && [ "$EVENT" = schedule ] && deploy=true
+          [ "$mode" = monthly ] && [ "$EVENT" = schedule ] && [ "$(date -u +%-d)" -le 7 ] && deploy=true
+          echo "Deploy mode $mode, event $EVENT: deploy=$deploy"
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
+
   deploy-master:
     name: "Deploy to Master VPS"
-    needs: [docker-release, upgrade-test]
-    if: always() && needs.docker-release.result == 'success' && (needs.upgrade-test.result == 'success' || needs.upgrade-test.result == 'skipped') && github.ref_name == 'main'
+    needs: [docker-release, upgrade-test, deploy-gate]
+    if: always() && needs.docker-release.result == 'success' && (needs.upgrade-test.result == 'success' || needs.upgrade-test.result == 'skipped') && github.ref_name == 'main' && needs.deploy-gate.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     # Deliberately NO continue-on-error here: if the deploy cannot run (missing or
     # invalid SSH credentials, unreachable VPS, failed compose pull/up) this job
@@ -749,6 +773,26 @@ jobs:
             DBPW=\$(docker compose config --format json | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"services\"][\"db\"][\"environment\"][\"POSTGRES_PASSWORD\"])') &&
             printf '%s\\n' \"ALTER USER postgres PASSWORD :'pw';\" | docker compose exec -T db psql -q -U postgres -v pw=\"\$DBPW\" >/dev/null &&
             echo 'Postgres password matches DB_PASSWORD (an existing volume keeps its old one otherwise)' &&
+            # No-downtime hub switch (Ray 2026-12-08): start the new hub beside the old one, wait until it is
+            # healthy, then remove the old one. The ingress resolves app by DNS per request (valid=1s), so it sends
+            # traffic to whichever is up. If the new one never gets healthy it is removed and the old one keeps serving.
+            old=\$(docker compose ps -q app) &&
+            if [ -n \"\$old\" ]; then
+              docker compose up -d --no-deps --no-recreate --scale app=2 app &&
+              new=\$(docker compose ps -q app | grep -v \"\$old\" | head -1) &&
+              ok= && for i in \$(seq 90); do
+                h=\$(docker inspect -f '{{.State.Health.Status}}' \"\$new\" 2>/dev/null || echo gone)
+                [ \"\$h\" = healthy ] && ok=1 && break
+                [ \"\$h\" = unhealthy ] || [ \"\$h\" = gone ] && break
+                sleep 4
+              done &&
+              if [ -z \"\$ok\" ]; then
+                echo '::error title=Hub not healthy::The new hub did not become healthy; the old one keeps serving' &&
+                docker logs --tail 80 \"\$new\" 2>&1 | tail -80; docker rm -f \"\$new\" >/dev/null; exit 1
+              fi &&
+              docker stop -t 20 \"\$old\" >/dev/null && docker rm \"\$old\" >/dev/null &&
+              docker compose up -d --no-deps --no-recreate --scale app=1 app
+            fi &&
             docker compose up -d &&
             (test -s sticks-engine.env || printf 'STICKS_DB_PASSWORD=%s\\n' \$(openssl rand -hex 24) > sticks-engine.env) &&
             chmod 600 sticks-engine.env &&
