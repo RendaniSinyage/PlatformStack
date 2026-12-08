@@ -652,6 +652,14 @@ jobs:
               | RUN "umask 077; cat > /home/frappe/PlatformStack/platform/site-conf.env.tmp && mv /home/frappe/PlatformStack/platform/site-conf.env.tmp /home/frappe/PlatformStack/platform/site-conf.env"
             echo "✅ Hub site-config keys (gateways, OVH) copied (values not shown)"
           fi
+          # Sticks model gateway (docker-compose.sticks-engine.yml model-gateway): the provider keys from production.env
+          # go only to platform/gateway.env, never to the engine. Rewritten whole each deploy over stdin; an empty
+          # value means the gateway answers 503 for that provider. Values never shown.
+          if [ -f "$ENV_FILE" ]; then
+            { printf 'GATEWAY_ANTHROPIC_KEY=%s\n' "$(grep -E '^STICKS_GATEWAY_ANTHROPIC_KEY=' "$ENV_FILE" | tail -1 | cut -d= -f2- | sed 's/\r$//; s/^"\(.*\)"$/\1/')"; } \
+              | RUN "umask 077; cat > /home/frappe/PlatformStack/platform/gateway.env"
+            echo "✅ Model gateway keys copied (values not shown)"
+          fi
           # Static sites (sites.json "static": true): built here on the GitHub runner, never on the VPS
           # (the site repo's scripts/static-build.sh: out/en and out/af), then shipped as files. The live
           # copy is swapped in one move and the previous one kept as .old-<name>. A failed site is a warning.
@@ -676,7 +684,7 @@ jobs:
           done
           # Next.js sites (platform/sites, PlatformStack sites runner): ship the generated compose, the route list
           # and the ingress scripts that read it, so a site added in sites.json goes live on this deploy.
-          tar -C platform -cz docker-compose.yml docker-compose.sites.yml docker-compose.sticks-engine.yml sites/sites.json sites/routes \
+          tar -C platform -cz docker-compose.yml docker-compose.sites.yml docker-compose.sticks-engine.yml model-gateway sites/sites.json sites/routes \
             pulsar/ingress juvo-shell mail scripts | RUN \
             "mkdir -p /home/frappe/PlatformStack/platform && tar -xz -C /home/frappe/PlatformStack/platform"
           # Per-site env (Ray, 2026-11-27): Occultation keeps one website block with ${APP_*} placeholders;
@@ -742,6 +750,7 @@ jobs:
             docker compose up -d &&
             (test -s sticks-engine.env || printf 'STICKS_DB_PASSWORD=%s\\n' \$(openssl rand -hex 24) > sticks-engine.env) &&
             chmod 600 sticks-engine.env &&
+            (grep -q '^STICKS_GATEWAY_KEY=' sticks-engine.env || printf 'STICKS_GATEWAY_KEY=%s\\n' \$(openssl rand -hex 32) >> sticks-engine.env) &&
             docker compose -f docker-compose.sticks-engine.yml --env-file sticks-engine.env pull &&
             docker compose -f docker-compose.sticks-engine.yml --env-file sticks-engine.env up -d &&
             echo 'Restarting rokct-ingress so it reads the shipped ingress script and the new container addresses' &&
