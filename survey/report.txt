@@ -1,26 +1,12 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-pulsar_migrations
-pg_user_mapping
-pg_statio_user_sequences
-pg_user
-pg_stat_xact_user_tables
-pg_stat_user_tables
-pg_statio_user_tables
-pg_stat_user_indexes
-pg_statio_user_indexes
-pg_stat_user_functions
-pg_stat_xact_user_functions
-pg_user_mappings
-user_defined_types
-_pg_user_mappings
-user_mapping_options
-user_mappings
-pulsar_queue
-pulsar_cron
-pulsar_cache
-tabPOS Profile User
-ERROR:  relation "tabUser" does not exist
-LINE 1: select name, creation, enabled, user_type from "tabUser" ord...
-                                                       ^
-SSH_EXIT=1
+== pulsar users
+Administrator|1
+== User docs
+Administrator|||1
+Guest|||1
+== subs
+== engine users
+ERROR:  syntax error at or near "\"
+LINE 1: ... pg_database where not datistemplate and datname<>\x27postgr...
+                                                             ^
