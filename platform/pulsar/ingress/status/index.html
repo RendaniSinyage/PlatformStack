@@ -28,6 +28,8 @@ h1{font-size:22px;margin:0 0 4px}
 <div class="card">
  <div class="row"><span class="k">Version</span><span class="v" id="ver">–</span></div>
  <div class="row"><span class="k">Up for</span><span class="v" id="up">–</span></div>
+ <div class="row" id="lastrow" hidden><span class="k">Last start</span><span class="v" id="last">–</span></div>
+ <div class="row" id="prevrow" hidden><span class="k">Previous version</span><span class="v" id="prev">–</span></div>
 </div>
 <div id="checks"></div>
 <div class="foot" id="foot"></div>
@@ -44,6 +46,11 @@ function show(s){
   document.getElementById("headline").textContent=s.ok?"All systems working":"Something is down";
   document.getElementById("ver").textContent=[s.version,s.commit].filter(Boolean).join(" · ")||"–";
   document.getElementById("up").textContent=span(s.uptime_seconds||0);
+  var L=s.last_start,R={redeploy:"Redeploy",restart:"Restart",failure:"After a failure"};
+  document.getElementById("lastrow").hidden=!L;document.getElementById("prevrow").hidden=!(L&&L.previous_version);
+  if(L){var le=document.getElementById("last");le.className="v"+(L.reason==="failure"?" bad":"");
+    le.textContent=(R[L.reason]||L.reason)+" · "+new Date(L.at*1000).toLocaleString([], {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+    document.getElementById("prev").textContent=L.previous_version||"";}
   var box=document.getElementById("checks");box.textContent="";
   var groups=s.groups||[];
   groups.forEach(function(g){

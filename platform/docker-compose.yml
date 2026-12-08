@@ -77,6 +77,8 @@ services:
         ["Payments","Card payments","https://www.payfast.co.za/"],
         ["Payments","Saved cards and top-ups","https://api.payfast.co.za/ping"],
         ["Payments","Voice calls billing","${PORTABILLING_URL:-}"]]
+      # Why the hub last started (redeploy, restart or after a failure) and the version before it (core #1864).
+      PULSAR_STATUS_FILE: /srv/pulsar/status-state.json
       # Voice billing (PortaBilling at our carrier): the API's address and our login, from production.env. The row
       # above stays hidden while PORTABILLING_URL is empty (core skips a row with no url).
       PORTABILLING_URL: ${PORTABILLING_URL:-}
