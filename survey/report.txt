@@ -1,20 +1,8 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== engine nets
-rokct_tenants [rokct-sticks-engine sticks-engine sticks-engine]; sticks-engine_default [rokct-sticks-engine sticks-engine]; 
-== ingress nets
-platform_default; rokct_tenants; 
-== ingress conf sticks
-/etc/nginx/conf.d/00-hub.conf:14:    location /sticks-engine/ {
-/etc/nginx/conf.d/00-hub.conf:15:        rewrite ^/sticks-engine/(.*)$ /$1 break;
-== ingress resolve
-172.20.0.9        sticks-engine  sticks-engine
-172.20.0.9        rokct-sticks-engine  rokct-sticks-engine
-{"ok":true}
-{"ok":true}== engine listen
-sh: 1: wget: not found
-== ingress err
-160.79.106.229 - - [08/Dec/2026:15:14:10 +0000] "GET /sticks-engine/ HTTP/1.1" 502 157 "-" "curl/8.5.0" "-"
-2026/12/08 15:14:10 [error] 17#17: *1316 connect() failed (111: Connection refused) while connecting to upstream, client: 160.79.106.229, server: platform.usesticks.com, request: "GET /sticks-engine/ HTTP/1.1", upstream: "http://172.21.0.6:3100/", host: "platform.usesticks.com"
-160.79.106.254 - - [08/Dec/2026:15:14:11 +0000] "GET /sticks-engine/api/auth/ok HTTP/1.1" 502 157 "-" "curl/8.5.0" "-"
-2026/12/08 15:14:11 [error] 17#17: *1319 connect() failed (111: Connection refused) while connecting to upstream, client: 160.79.106.254, server: platform.usesticks.com, request: "GET /sticks-engine/api/auth/ok HTTP/1.1", upstream: "http://172.21.0.6:3100/api/auth/ok", host: "platform.usesticks.com"
+rokct-sticks-engine Up 8 minutes (healthy)
+rokct-ingress Up 8 minutes
+platform-hub-mail-1 Up 11 minutes
+sticks-engine-postgres-1 Up 18 hours (healthy)
+220 mail.usesticks.com ESMTP Exim 4.96 Tue, 08 Dec 2026 15:53:44 +0000
+/dev/sda1        72G   35G   37G  49% /
