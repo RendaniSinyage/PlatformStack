@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Sticks platform status</title>
+<!-- The hub's front page (Ray 2026-12-08, render approved, dark mode only). Reads /api/method/status (core
+     pulsar/site_status.py): version, uptime and ok/down per part. Served by rokct-ingress at / of the hub domain. -->
+<style>
+:root{color-scheme:dark}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f1115;color:#e6e8ec}
+.wrap{max-width:560px;margin:72px auto;padding:0 20px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:#8b93a1;font-size:14px;margin-bottom:28px}
+.banner{display:flex;align-items:center;gap:10px;border-radius:12px;padding:14px 16px;font-weight:600;
+  background:#132a1d;border:1px solid #1f5136;color:#6ee7a0}
+.banner.down{background:#2c1517;border-color:#5b2328;color:#fca5a5}
+.banner.wait{background:#1a1d24;border-color:#2a2f3a;color:#8b93a1}
+.dot{width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
+.card{background:#171a21;border:1px solid #262b35;border-radius:12px;margin-top:16px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-top:1px solid #20242d;font-size:15px}
+.row:first-child{border-top:0}
+.k{color:#a3abb8}.v{font-weight:600}
+.st{display:flex;align-items:center;gap:8px}.ok{color:#6ee7a0}.bad{color:#fca5a5}
+.foot{color:#6b7280;font-size:12px;margin-top:18px;text-align:center}
+</style></head><body><div class="wrap">
+<h1>Sticks platform</h1>
+<div class="sub" id="host"></div>
+<div class="banner wait" id="banner"><span class="dot"></span><span id="headline">Checking…</span></div>
+<div class="card">
+ <div class="row"><span class="k">Version</span><span class="v" id="ver">–</span></div>
+ <div class="row"><span class="k">Up for</span><span class="v" id="up">–</span></div>
+</div>
+<div class="card" id="checks"></div>
+<div class="foot" id="foot"></div>
+</div>
+<script>
+var NAMES={api:"API",database:"Database",sticks_engine:"Sticks engine",mail:"Mail"};
+document.getElementById("host").textContent=location.hostname;
+function span(s){var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+  function p(n,w){return n+" "+w+(n===1?"":"s");}
+  return d?p(d,"day")+", "+p(h,"hour"):h?p(h,"hour")+", "+p(m,"minute"):p(m,"minute");}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function show(s){
+  var b=document.getElementById("banner");
+  b.className="banner"+(s.ok?"":" down");
+  document.getElementById("headline").textContent=s.ok?"All systems working":"Something is down";
+  document.getElementById("ver").textContent=[s.version,s.commit].filter(Boolean).join(" · ")||"–";
+  document.getElementById("up").textContent=span(s.uptime_seconds||0);
+  var box=document.getElementById("checks");box.textContent="";
+  Object.keys(s.checks||{}).forEach(function(k){
+    var r=el("div","row"),v=el("span","v st "+(s.checks[k]?"ok":"bad"));
+    v.appendChild(el("span","dot"));v.appendChild(el("span","",s.checks[k]?"Working":"Down"));
+    r.appendChild(el("span","k",NAMES[k]||k));r.appendChild(v);box.appendChild(r);});
+}
+function down(){var b=document.getElementById("banner");b.className="banner down";
+  document.getElementById("headline").textContent="The hub is not answering";}
+function load(){
+  fetch("/api/method/status",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(j){show(j.message||{});},down)
+    .then(function(){document.getElementById("foot").textContent="Checked "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+" · refreshes every minute";});
+}
+load();setInterval(load,60000);
+</script></body></html>

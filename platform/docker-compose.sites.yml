@@ -15,6 +15,7 @@ services:
       - PORT=3000
       - HOSTNAME=0.0.0.0
       - AUTH_TRUST_HOST=true
+      - SITE_SHOTS_REPO=RokctAI/supacharge-web
     networks:
       rokct_tenants:
         aliases:
@@ -36,6 +37,7 @@ services:
       - PORT=3000
       - HOSTNAME=0.0.0.0
       - AUTH_TRUST_HOST=true
+      - SITE_SHOTS_REPO=RokctAI/Juvo-platforms
     networks:
       rokct_tenants:
         aliases:
@@ -57,6 +59,7 @@ services:
       - PORT=3000
       - HOSTNAME=0.0.0.0
       - AUTH_TRUST_HOST=true
+      - SITE_SHOTS_REPO=RokctAI/hosting
     networks:
       rokct_tenants:
         aliases:
@@ -78,6 +81,7 @@ services:
       - PORT=3000
       - HOSTNAME=0.0.0.0
       - AUTH_TRUST_HOST=true
+      - SITE_SHOTS_REPO=RokctAI/telephony-frontend
     networks:
       rokct_tenants:
         aliases:
@@ -99,6 +103,7 @@ services:
       - PORT=3000
       - HOSTNAME=0.0.0.0
       - AUTH_TRUST_HOST=true
+      - SITE_SHOTS_REPO=RokctAI/sticks-web
     networks:
       rokct_tenants:
         aliases:
@@ -120,6 +125,7 @@ services:
       - PORT=3000
       - HOSTNAME=0.0.0.0
       - AUTH_TRUST_HOST=true
+      - SITE_SHOTS_REPO=RokctAI/polaris-web
     networks:
       rokct_tenants:
         aliases:
@@ -141,6 +147,7 @@ services:
       - PORT=3000
       - HOSTNAME=0.0.0.0
       - AUTH_TRUST_HOST=true
+      - SITE_SHOTS_REPO=RokctAI/rokctai_frontend
     networks:
       rokct_tenants:
         aliases:

@@ -50,6 +50,8 @@ render() {
         proxy_read_timeout 300s;
         client_max_body_size 50m;
     }
+    # The hub's front page: a public status page (status/index.html) reading /api/method/status.
+    location = / { root /rokct/status; try_files /index.html =404; add_header Cache-Control no-store; }
     location / {
         proxy_pass \$hub_up;
         proxy_set_header Host \$host;
