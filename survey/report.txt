@@ -1,14 +1,62 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-1028
+== mail.rokct.ai
+# renew_before_expiry = 30 days
+version = 2.11.0
+archive_dir = /etc/letsencrypt/archive/mail.rokct.ai
+cert = /etc/letsencrypt/live/mail.rokct.ai/cert.pem
+chain = /etc/letsencrypt/live/mail.rokct.ai/chain.pem
+fullchain = /etc/letsencrypt/live/mail.rokct.ai/fullchain.pem
 
-def receive_accounts(store, connect=connect_imap, now=None, user="Administrator"):
-    """Pull every enabled IMAP Email Account. Returns {account name: counts or error text}."""
-    now = _now(now)
-    out = {}
-    for account in sorted(store.rows_of("Email Account"), key=lambda r: r["name"]):
-        if not (_flag(account.get("enable_incoming")) and _flag(account.get("use_imap"))):
-            continue
-        try:
-            imap = connect(account)
-        except ReceiveError as exc:
+# Options used in the renewal process
+[renewalparams]
+authenticator = webroot
+webroot_path = /var/www/acme,
+[[webroot_map]]
+mail.rokct.ai = /var/www/acme
+notAfter=Mar  8 14:07:25 2027 GMT
+== mail.juvo.app
+# renew_before_expiry = 30 days
+version = 2.11.0
+archive_dir = /etc/letsencrypt/archive/mail.juvo.app
+cert = /etc/letsencrypt/live/mail.juvo.app/cert.pem
+chain = /etc/letsencrypt/live/mail.juvo.app/chain.pem
+fullchain = /etc/letsencrypt/live/mail.juvo.app/fullchain.pem
+
+# Options used in the renewal process
+[renewalparams]
+authenticator = webroot
+webroot_path = /var/www/acme,
+[[webroot_map]]
+mail.juvo.app = /var/www/acme
+notAfter=Mar  8 14:07:33 2027 GMT
+== platform.usesticks.com
+# renew_before_expiry = 30 days
+version = 2.11.0
+archive_dir = /etc/letsencrypt/archive/platform.usesticks.com
+cert = /etc/letsencrypt/live/platform.usesticks.com/cert.pem
+chain = /etc/letsencrypt/live/platform.usesticks.com/chain.pem
+fullchain = /etc/letsencrypt/live/platform.usesticks.com/fullchain.pem
+
+# Options used in the renewal process
+[renewalparams]
+authenticator = webroot
+webroot_path = /var/www/acme,
+[[webroot_map]]
+platform.usesticks.com = /var/www/acme
+notAfter=Mar  7 20:23:48 2027 GMT
+== log
+Content-Type: application/json
+Content-Type: application/json
+Content-Type: application/json
+Content-Type: application/json
+Content-Type: application/json
+Content-Type: application/json
+Content-Type: application/json
+Content-Type: application/pem-certificate-chain
+== mail.rokct.ai <HOST>
+bash: line 5: /var/www/acme/.well-known/acme-challenge/probe: No such file or directory
+200
+== mail.juvo.app 127.0.1.1
+bash: line 5: /var/www/acme/.well-known/acme-challenge/probe: Permission denied
+200
