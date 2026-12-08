@@ -314,14 +314,14 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: sticks-engine-out
-          key: sticks-engine-08945b02bbd3cf563db8a62a683b7261513deb92
+          key: sticks-engine-289df965656953531a86ab382d7aa7a8ce7624c0
 
       - name: Build Sticks engine (pinned)
         if: steps.sticks_cache.outputs.cache-hit != 'true'
         timeout-minutes: 20
         env:
           GIT_TOKEN: ${{ secrets.MONOREPO_PAT || github.token }}
-          STICKS_SERVER_REF: 08945b02bbd3cf563db8a62a683b7261513deb92
+          STICKS_SERVER_REF: 289df965656953531a86ab382d7aa7a8ce7624c0
         run: |
           set -eu
           git init -q sticks-server
@@ -344,7 +344,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: sticks-engine-out
-          key: sticks-engine-08945b02bbd3cf563db8a62a683b7261513deb92
+          key: sticks-engine-289df965656953531a86ab382d7aa7a8ce7624c0
 
       - name: Build and Push Pulsar Hub
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
