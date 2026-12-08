@@ -73,10 +73,8 @@ jobs:
           else
             SHA=$(git -c "http.extraheader=Authorization: Basic $(printf 'x-access-token:%s' "$GRAVITY_PAT" | base64 -w0)" ls-remote "https://github.com/$SITE_REPO" "refs/heads/$S_REF" | cut -c1-40)
             echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin >/dev/null
-            ENV_DIR=$(mktemp -d)
-            if [ -f "$ENV_FILE" ]; then python3 platform/scripts/site_env.py "$ENV_FILE" "$ENV_DIR"; else python3 platform/scripts/site_env.py /dev/null "$ENV_DIR"; fi
-            GIT_TOKEN="$GRAVITY_PAT" bash platform/scripts/site_image.sh "$S_NAME" "https://github.com/$SITE_REPO" "$SHA" "$S_URL" "$ENV_DIR/$S_NAME.env"
-            rm -rf "$ENV_DIR"
+            # No env or secrets go into the image (Ray 2026-12-08); the VPS adds them at run time via env_file.
+            GIT_TOKEN="$GRAVITY_PAT" bash platform/scripts/site_image.sh "$S_NAME" "https://github.com/$SITE_REPO" "$SHA" "$S_URL"
             # The VPS pulls the image CI just built; new container first, then the replaced image is cleared.
             RUN "cd /home/frappe/PlatformStack/platform && docker compose --profile sites pull -q site-$S_NAME && docker compose --profile sites up -d site-$S_NAME && docker image prune -f >/dev/null"
           fi

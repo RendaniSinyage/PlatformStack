@@ -773,7 +773,7 @@ jobs:
           while read -r S_NAME S_REPO S_REF S_URL; do
             docker manifest inspect "ghcr.io/rokctai/site-$S_NAME:latest" >/dev/null 2>&1 && continue
             SHA=$(git -c "http.extraheader=Authorization: Basic $(printf 'x-access-token:%s' "$GRAVITY_PAT" | base64 -w0)" ls-remote "$S_REPO" "refs/heads/$S_REF" | cut -c1-40)
-            GIT_TOKEN="$GRAVITY_PAT" bash platform/scripts/site_image.sh "$S_NAME" "$S_REPO" "$SHA" "$S_URL" "$SITE_ENV_DIR/$S_NAME.env" \
+            GIT_TOKEN="$GRAVITY_PAT" bash platform/scripts/site_image.sh "$S_NAME" "$S_REPO" "$SHA" "$S_URL" \
               || echo "::warning title=Sites runner::site-$S_NAME failed to build"
           done < <(python3 platform/scripts/sites.py --image-list)
           rm -rf "$SITE_ENV_DIR"
