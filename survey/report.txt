@@ -1,56 +1,13 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== df
-Filesystem      Size  Used Avail Use% Mounted on
+== before
 /dev/sda1        72G   70G  1.7G  98% /
-/dev/sda1        72G   70G  1.7G  98% /
-== docker system df
+Total reclaimed space: 32.3GB
+Total:	11.58GB
+== after
+/dev/sda1        72G   28G   45G  39% /
 TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
-Images          63        21        49.67GB   17.34GB (34%)
+Images          21        21        17.06GB   17.06GB (100%)
 Containers      30        24        8.473MB   712.4kB (8%)
 Local Volumes   14        14        724.1MB   0B (0%)
-Build Cache     131       0         11.58GB   7.452GB
-== images
-busybox:1 4.45MB 6 months ago
-certbot/certbot:v2.11.0 117MB 2 years ago
-ghcr.io/elie222/rakazo/app:edge 4.09GB 4 weeks ago
-ghcr.io/elie222/rakazo/computer:edge 1.63GB 4 weeks ago
-ghcr.io/rokctai/occultation/gravity:latest 301MB 26 minutes ago
-ghcr.io/rokctai/occultation/pulsar-hub:latest 962MB 34 minutes ago
-ghcr.io/rokctai/occultation/pulsar-ocr:latest 1.66GB 28 minutes ago
-ghcr.io/rokctai/occultation/rpanel-db:latest 526MB 3 months ago
-ghcr.io/rokctai/occultation/sticks-engine:latest 3.06GB 33 minutes ago
-nginx:1.27.3-alpine 47MB 2 years ago
-pgvector/pgvector:pg15 432MB 9 months ago
-redis:7-alpine 39.6MB 4 weeks ago
-rokct/hub-mail:local 193MB 9 hours ago
-rokct/juvo-shell:main 937MB 8 hours ago
-rokct/site-hosting:main 809MB 4 hours ago
-rokct/site-juvo-platforms:main 937MB 4 hours ago
-rokct/site-polaris:main 765MB 4 hours ago
-rokct/site-sticks:main 731MB 17 minutes ago
-rokct/site-supacharge:main 1GB 4 hours ago
-rokct/site-telephony:main 795MB 4 hours ago
-== dangling
-43
-== big dirs
-4.0K	/home/ubuntu/setup-rakazo.sh
-8.0K	/tmp
-56K	/home/ubuntu/rakazo
-1.5G	/var/log
-== volumes
-145b015a58e6d460f7463368a981ffb16c8056770dda57e4a68c9f28584e909c   1         0B
-VOLUME NAME                                                        LINKS     SIZE
-platform_control-exim4-mailboxes                                   1         0B
-platform_control-exim4-spool                                       1         0B
-platform_control-redis-data                                        1         0B
-sticks-engine_sticks-engine-data                                   1         357B
-platform_pulsar-hub-data                                           3         726B
-platform_control-exim4-logs                                        1         29.39kB
-platform_control-exim4-config                                      1         171.1kB
-rakazo_webassets                                                   1         39.25MB
-64e41189d99ce58af4a242ea84c556266f7fc7359577c283f7ca5f0014e02b2d   1         40.46MB
-sticks-engine_sticks-engine-db                                     1         74.24MB
-rakazo_pgdata                                                      1         95.9MB
-platform_control-db-data                                           1         138.9MB
-rakazo_appdata                                                     6         335.1MB
+Build Cache     0         0         0B        0B
