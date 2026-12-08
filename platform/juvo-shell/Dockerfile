@@ -36,7 +36,7 @@ RUN --mount=type=secret,id=git_token,required=false \
     git init -q . \
     && git remote add origin "${SHELL_REPO}" \
     && if [ -s /run/secrets/git_token ]; then \
-         git -c http.extraheader="Authorization: Bearer $(cat /run/secrets/git_token)" fetch -q --depth 1 origin "${SHELL_REF}"; \
+         git -c http.extraheader="Authorization: Basic $(printf 'x-access-token:%s' "$(cat /run/secrets/git_token)" | base64 -w0)" fetch -q --depth 1 origin "${SHELL_REF}"; \
        else \
          git fetch -q --depth 1 origin "${SHELL_REF}"; \
        fi \
