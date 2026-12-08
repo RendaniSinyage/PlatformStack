@@ -863,9 +863,15 @@ jobs:
             docker compose restart ingress
           "
           # Next.js sites (compose profile "sites"): after the hub is up, one build at a time; a failure is a warning.
+          # Each site's current commit (SITE_SHA_<NAME>), so a new commit on its ref is rebuilt, not served from cache.
+          SITE_SHAS=""
+          while read -r V REPO REF; do
+            SHA=$(git -c "http.extraheader=Authorization: Basic $(printf 'x-access-token:%s' "$GRAVITY_PAT" | base64 -w0)" ls-remote "$REPO" "refs/heads/$REF" 2>/dev/null | cut -c1-40)
+            [ -n "$SHA" ] && SITE_SHAS="$SITE_SHAS $V=$SHA"
+          done < <(python3 platform/scripts/sites.py --build-list)
           RUN "
             cd /home/frappe/PlatformStack/platform &&
-            COMPOSE_PARALLEL_LIMIT=1 docker compose --profile sites up -d --build
+            env $SITE_SHAS COMPOSE_PARALLEL_LIMIT=1 docker compose --profile sites up -d --build
           " || echo "::warning title=Sites runner::A Next.js site failed to build or start; the hub deploy is unaffected. See the deploy log."
           echo "✅ Control plane successfully deployed and restarted on Master VPS!"
 

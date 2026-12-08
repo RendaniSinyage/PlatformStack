@@ -98,6 +98,9 @@ def render_compose(sites):
             f"        SHELL_REPO: {json.dumps(s['repo'])}",
             f"        SHELL_REF: {json.dumps(ref)}",
             f"        NEXT_PUBLIC_SITE_URL: {json.dumps(url)}",
+            # The deploy sets SITE_SHA_<NAME> to the ref's current commit, so a new commit rebuilds the site
+            # instead of reusing Docker's cached fetch of the same ref.
+            f"        SHELL_SHA: \"${{{sha_var(n)}:-}}\"",
             "      secrets:",
             "        - git_token",
             "        # Build-time env (NEXT_PUBLIC_* are inlined by Next.js), written by deploy-master",
@@ -149,9 +152,19 @@ def render_routes(sites):
     return "\n".join(lines) + "\n"
 
 
+def sha_var(name):
+    """The env var the deploy fills with a site's current commit (SITE_SHA_<NAME>)."""
+    return "SITE_SHA_" + re.sub(r"[^A-Z0-9]", "_", name.upper())
+
+
 def main(argv):
     sites = load()
     want = {COMPOSE: render_compose(sites), ROUTES: render_routes(sites)}
+    if "--build-list" in argv:
+        for s in sites:
+            if not s.get("static"):
+                print(sha_var(s["name"]), s["repo"], s.get("ref", "main"))
+        return 0
     if "--static-list" in argv:
         for s in sites:
             if s.get("static"):
