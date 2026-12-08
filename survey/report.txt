@@ -1,12 +1,28 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-rokct-sticks-engine|Up 22 minutes (healthy)
-platform-app-1|Up 25 minutes (healthy)
-sticks-engine-postgres-1|Up 21 hours (healthy)
-0
-ERROR:  relation "tabError Log" does not exist
-LINE 1: select method, count(*), max(creation) from "tabError Log" g...
-                                                    ^
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/pulsar/framework/pulsar/ignition/__main__.py", line 19, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/opt/pulsar/framework/pulsar/ignition/cli.py", line 187, in main
+    dispatch(runner or Runner(a.root), a, out)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pulsar/framework/pulsar/ignition/cli.py", line 138, in dispatch
+    runner.migrate(a.site, engine=a.engine)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pulsar/framework/pulsar/ignition/runner.py", line 258, in migrate
     self.ops.migrate(validate_site(site))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
   File "/opt/pulsar/framework/pulsar/ignition/frappe_ops.py", line 130, in migrate
-ERROR: ign migrate platform.usesticks.com failed; new tables or columns are missing
+    self._connect(site)
+    ~~~~~~~~~~~~~^^^^^^
+  File "/opt/pulsar/framework/pulsar/ignition/frappe_ops.py", line 65, in _connect
+    frappe = self.load("frappe")
+  File "/opt/pulsar/framework/pulsar/ignition/frappe_ops.py", line 55, in __call__
+    return importlib.import_module(name)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
