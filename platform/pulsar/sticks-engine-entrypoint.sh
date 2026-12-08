@@ -21,6 +21,9 @@ done
 : "${STICKS_DB_PASSWORD:?set STICKS_DB_PASSWORD (the platform Postgres password)}"
 # The engine reads the database password from the secrets folder (sticks-server readSecret("db_password")).
 (umask 077 && printf '%s\n' "$STICKS_DB_PASSWORD" >"$sec/db_password")
+# The model gateway key (docker-compose.sticks-engine.yml model-gateway checks it); the engine reads secrets/gateway_key.
+if [ -n "${STICKS_GATEWAY_KEY:-}" ]; then (umask 077 && printf '%s\n' "$STICKS_GATEWAY_KEY" >"$sec/gateway_key"); fi
+unset STICKS_GATEWAY_KEY
 export PGPASSWORD="$STICKS_DB_PASSWORD"
 until pg_isready -q -h "$STICKS_DB_HOST" -p "$STICKS_DB_PORT" -U "$STICKS_DB_USER"; do sleep 2; done
 q() { psql -qAt -h "$STICKS_DB_HOST" -p "$STICKS_DB_PORT" -U "$STICKS_DB_USER" -d postgres -c "$1"; }

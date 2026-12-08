@@ -1,0 +1,26 @@
+# Sticks model gateway (sticks-server docs/gateway-protocol.md): a pass-through to each provider's own API under
+# /<provider>/. The engine sends its gateway key where the provider key would go; we check it and swap in the
+# real key, which only this container holds (Occultation production.env STICKS_GATEWAY_ANTHROPIC_KEY).
+# Reached only on the engine stack's private network; never published or routed by the ingress.
+server {
+    listen 8080;
+    client_max_body_size 50m;
+
+    location /anthropic/ {
+        if ($http_x_api_key != "${GATEWAY_KEY}") { return 401 '{"error":"unknown gateway key"}'; }
+        set $provider_key "${GATEWAY_ANTHROPIC_KEY}";
+        if ($provider_key = "") { return 503 '{"error":"no Anthropic key on the gateway"}'; }
+        proxy_pass https://api.anthropic.com/;
+        proxy_ssl_server_name on;
+        proxy_set_header Host api.anthropic.com;
+        proxy_set_header x-api-key $provider_key;
+        proxy_set_header Authorization "";
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_buffering off;
+        proxy_read_timeout 600s;
+    }
+
+    location = /health { return 200 'ok'; }
+    location / { return 404; }
+}
