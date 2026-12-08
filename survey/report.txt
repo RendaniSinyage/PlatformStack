@@ -1,19 +1,20 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-ghcr.io/rokctai/occultation/rpanel-db:latest
-postgres
-p_platform_usesticks_com_a96ced1e
-p_platform_usesticks_com_a96ced1e|tabTenant Error Log
-p_platform_usesticks_com_a96ced1e|tabAPI Error Log
-== email_receive traceback
-2026-12-08 16:28:37,417 pulsar.error_capture error fe5f13fb102c79f40ecc8cb4c7a3c12e at framework/pulsar/email_receive.py:receive_accounts:225 request=job-9ae4a2446ad04400842cda72b7f42362
-2026-12-08 16:29:37,650 pulsar.error_capture error fe5f13fb102c79f40ecc8cb4c7a3c12e at framework/pulsar/email_receive.py:receive_accounts:225 request=job-9ae4a2446ad04400842cda72b7f42362
-2026-12-08 16:31:38,267 pulsar.error_capture error fe5f13fb102c79f40ecc8cb4c7a3c12e at framework/pulsar/email_receive.py:receive_accounts:225 request=job-9ae4a2446ad04400842cda72b7f42362
-2026-12-08 16:36:39,691 pulsar.error_capture error fe5f13fb102c79f40ecc8cb4c7a3c12e at framework/pulsar/email_receive.py:receive_accounts:225 request=job-9ae4a2446ad04400842cda72b7f42362
-== hub-cert
-Failed to renew certificate mail.juvo.app with error: Some challenges have failed.
-Failed to renew certificate mail.rokct.ai with error: Some challenges have failed.
-All renewals failed. The following certificates could not be renewed:
-  /etc/letsencrypt/live/mail.juvo.app/fullchain.pem (failure)
-  /etc/letsencrypt/live/mail.rokct.ai/fullchain.pem (failure)
-2 renew failure(s), 0 parse failure(s)
+== tabError Log
+ERROR:  relation "tabError Log" does not exist
+LINE 1: select count(*), max(creation) from "tabError Log"
+                                            ^
+== tabAPI Error Log
+0|
+== tabTenant Error Log
+0|
+== Error Log cols
+
+== Error Log by method
+ERROR:  relation "tabError Log" does not exist
+LINE 1: select method, count(*), max(creation) from "tabError Log" g...
+                                                    ^
+== latest email error
+ERROR:  relation "tabError Log" does not exist
+LINE 1: select left(error,1500) from "tabError Log" where error ilik...
+                                     ^
