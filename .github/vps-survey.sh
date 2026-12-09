@@ -8,6 +8,7 @@ def post(url, body, h={}):
     except urllib.error.HTTPError as e: return e.code, (e.read()[:300]).decode(errors="replace")
 s, b = post("https://platform.usesticks.com/api/method/login", {"usr": os.environ["IGNITION_ADMIN_EMAIL"], "pwd": os.environ["IGNITION_ADMIN_PASSWORD"]})
 m = b.get("message") if isinstance(b, dict) and isinstance(b.get("message"), dict) else b
+if isinstance(m, dict) and isinstance(m.get("data"), dict): print("data keys", sorted(m["data"].keys())); m = m["data"]
 print("login", s, sorted(m.keys()) if isinstance(m, dict) else m)
 t = m.get("token") if isinstance(m, dict) else None
 if t:
