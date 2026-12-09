@@ -317,14 +317,14 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: sticks-engine-out
-          key: sticks-engine-f2b9332fc072a7718a1c40ab890e2535e4baf90f
+          key: sticks-engine-1e562a2b509416fb173f6f6e1858e3aee89e5dd7
 
       - name: Build Sticks engine (pinned)
         if: steps.sticks_cache.outputs.cache-hit != 'true'
         timeout-minutes: 20
         env:
           GIT_TOKEN: ${{ secrets.MONOREPO_PAT || github.token }}
-          STICKS_SERVER_REF: f2b9332fc072a7718a1c40ab890e2535e4baf90f
+          STICKS_SERVER_REF: 1e562a2b509416fb173f6f6e1858e3aee89e5dd7
         run: |
           set -eu
           git init -q sticks-server
@@ -347,7 +347,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: sticks-engine-out
-          key: sticks-engine-f2b9332fc072a7718a1c40ab890e2535e4baf90f
+          key: sticks-engine-1e562a2b509416fb173f6f6e1858e3aee89e5dd7
 
       # Layer cache in GitHub's cache: an image whose inputs did not change rebuilds from cache in seconds, so a
       # merge rebuilds only what changed. Needs the docker-container builder (the default driver can't export it).
@@ -712,6 +712,12 @@ jobs:
               printf 'GITHUB_APP_%s=%s\n' "$k" "$(grep -E "^STICKS_GITHUB_APP_${k}=" "$ENV_FILE" | tail -1 | cut -d= -f2- | sed 's/\r$//; s/^"\(.*\)"$/\1/')"
             done | RUN "umask 077; cat > /home/frappe/PlatformStack/platform/github-app.env"
             echo "✅ GitHub App keys copied (values not shown)"
+          fi
+          # The hub owner's email for their Sticks profile (sticks-server #210): ADMIN_EMAIL -> engine-hub.env.
+          if [ -f "$ENV_FILE" ]; then
+            printf 'HUB_ADMIN_EMAIL=%s\n' "$(grep -E '^ADMIN_EMAIL=' "$ENV_FILE" | tail -1 | cut -d= -f2- | sed 's/\r$//; s/^"\(.*\)"$/\1/')" \
+              | RUN "umask 077; cat > /home/frappe/PlatformStack/platform/engine-hub.env"
+            echo "✅ Hub admin email copied for the engine"
           fi
           # Static sites (sites.json "static": true): built here on the GitHub runner, never on the VPS
           # (the site repo's scripts/static-build.sh: out/en and out/af), then shipped as files. The live

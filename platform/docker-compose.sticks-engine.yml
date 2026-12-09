@@ -42,6 +42,9 @@ services:
     env_file:
       - path: github-app.env
         required: false
+      # HUB_ADMIN_EMAIL: the hub owner's ADMIN_EMAIL, shown on their Sticks profile (sticks-server #210).
+      - path: engine-hub.env
+        required: false
     volumes: [sticks-engine-data:/data]
     depends_on:
       postgres: {condition: service_healthy}
