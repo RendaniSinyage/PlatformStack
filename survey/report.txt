@@ -1,27 +1,2 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-app=platform-app-3
-STICKS_TENANT=hub
-STICKS_TENANT_COMPANY=Sticks
-STICKS_ENGINE_URL=http://sticks-engine:3100
-STICKS_TENANT_SITE=platform.usesticks.com
-STICKS_ENGINE_SECRET_FILE=/sticks-engine/secrets/engine_secret
-STICKS_PULSAR_LISTEN=0.0.0.0:8001
---
-STICKS_TENANT=hub
-STICKS_TENANT_COMPANY=Sticks
-STICKS_TENANT_SITE=platform.usesticks.com
---
-STICKS_TENANT=hub
-STICKS_TENANT_COMPANY=Sticks
-STICKS_TENANT_SITE=platform.usesticks.com
---
-2
-postgres
-sticks_shared
-postgres=CTc/postgres
-rakazo_app=c/postgres
-template0
-postgres=CTc/postgres
-template1
-postgres=CTc/postgres
