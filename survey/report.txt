@@ -1,5 +1,23 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-2
-reloaded
-yes
+platform-app-worker-1 Up About an hour
+platform-app-scheduler-1 Up About an hour
+platform-app-1 Up About an hour (healthy)
+== platform-app-worker-1
+== platform-app-scheduler-1
+== platform-app-1
+127.0.0.1 - - [09/Dec/2026 06:52:57] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [09/Dec/2026 06:53:12] "GET /api/method/ping HTTP/1.1" 200 19
+2026-12-09 06:53:13,917 pulsar.fx.control.link_workspace {'event': 'link_workspace_send', 'found': True}
+172.21.0.7 - - [09/Dec/2026 06:53:13] "POST /api/v1/method/rokct.platform.api HTTP/1.0" 200 31
+127.0.0.1 - - [09/Dec/2026 06:53:28] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [09/Dec/2026 06:53:44] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [09/Dec/2026 06:53:59] "GET /api/method/ping HTTP/1.1" 200 19
+172.21.0.7 - - [09/Dec/2026 06:54:05] "POST /api/v1/method/rokct.platform.api HTTP/1.0" 200 55
+127.0.0.1 - - [09/Dec/2026 06:54:15] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [09/Dec/2026 06:54:30] "GET /api/method/ping HTTP/1.1" 200 19
+172.21.0.7 - - [09/Dec/2026 06:54:41] "POST /api/method/login HTTP/1.0" 200 330
+127.0.0.1 - - [09/Dec/2026 06:54:46] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [09/Dec/2026 06:55:02] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [09/Dec/2026 06:55:17] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [09/Dec/2026 06:55:33] "GET /api/method/ping HTTP/1.1" 200 19
