@@ -1,4 +1,5 @@
 #!/bin/bash
+docker exec sticks-engine-postgres-1 psql -U postgres -d sticks_shared -Atc "INSERT INTO threads (id, \"spaceId\", \"botId\", \"userId\", \"createdAt\") SELECT gen_random_uuid()::text, \"spaceId\", id, \"userId\", now() FROM bots WHERE \"spawnKey\"='sticks-hub-lead' ON CONFLICT (\"botId\") DO NOTHING"
 docker exec -i $(docker ps --format "{{.Names}}" | grep -E "^platform-app-[0-9]+$" | head -1) python3 - <<'PY'
 import os, json, urllib.request
 def post(url, body, h={}):
