@@ -55,6 +55,10 @@ services:
       IGNITION_ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
       # The email the hub admin signs in with (Sticks app signs in by email; core #1862, control #308).
       IGNITION_ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      # The hub is its own Sticks tenant, so its admin can sign in to the Sticks app (core registers it at start).
+      STICKS_TENANT: hub
+      STICKS_TENANT_SITE: ${SITE_NAME:-platform.usesticks.com}
+      STICKS_TENANT_COMPANY: Sticks
       PULSAR_SITE: ${SITE_NAME:-platform.usesticks.com}
       PULSAR_SITE_EXTRA: '{"app_role": "control", "tenant_domain": "${TENANT_DOMAIN:-usesticks.com}", "tenant_engine": "pulsar", "host_name": "https://${SITE_NAME:-platform.usesticks.com}", "tenants_data_path": "/srv/pulsar/tenants-data"}'
       EMAIL_ENCRYPTION_KEY: ${EMAIL_ENCRYPTION_KEY:-}
