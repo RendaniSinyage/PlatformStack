@@ -1,6 +1,20 @@
 #!/bin/bash
-docker ps --format '{{.Names}}' | grep -iE "engine|ingress"
-E=$(docker ps --format '{{.Names}}' | grep -i "sticks-engine" | grep -v gateway | head -1); echo "engine=$E"
-docker logs --since 15m $E 2>&1 | grep -v "health" | tail -40 | sed -E 's/[A-Za-z0-9._%+-]+@gmail\.com/***@gmail.com/g'
-I=$(docker ps --format '{{.Names}}' | grep -i ingress | head -1)
-docker logs --since 10m $I 2>&1 | grep -vE "ping|/health|status" | grep -E "\" (4|5)[0-9][0-9] " | tail -30
+docker exec platform-app-1 python3 - <<'PY'
+import os, json, urllib.request
+def post(url, body, h={}):
+    r = urllib.request.Request(url, json.dumps(body).encode(), {"content-type":"application/json", **h})
+    try:
+        with urllib.request.urlopen(r, timeout=20) as f: return f.status, json.loads(f.read() or b"{}")
+    except urllib.error.HTTPError as e: return e.code, (e.read()[:300]).decode(errors="replace")
+s, b = post("https://platform.usesticks.com/api/method/login", {"usr": os.environ["IGNITION_ADMIN_EMAIL"], "pwd": os.environ["IGNITION_ADMIN_PASSWORD"]})
+m = b.get("message") if isinstance(b, dict) and isinstance(b.get("message"), dict) else b
+print("login", s, sorted(m.keys()) if isinstance(m, dict) else m)
+t = m.get("token") if isinstance(m, dict) else None
+if t:
+    s2, b2 = post("https://platform.usesticks.com/api/v1/method/rokct.platform.api", {"cmd":"api.sticks.engine_token","payload":{}}, {"authorization":"Bearer "+t})
+    print("engine_token", s2, sorted((b2.get("message") or b2).keys()) if isinstance(b2, dict) else b2)
+    et = (b2.get("message") or b2).get("token") if isinstance(b2, dict) else None
+    if et:
+        s3, b3 = post("https://platform.usesticks.com/sticks-engine/internal/pulsar/sign-in", {}, {"authorization":"Bearer "+et, "origin":"rakazo://"})
+        print("engine sign-in", s3, b3 if not isinstance(b3, dict) else sorted(b3.keys()))
+PY
