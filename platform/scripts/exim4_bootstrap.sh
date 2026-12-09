@@ -138,7 +138,8 @@ if [ "${TLS_CERT_EXISTS}" = "1" ] && [ ! -w "$(dirname "$(readlink -f "${TLS_CER
   mkdir -p /etc/exim4/tls
   cp -L "${TLS_CERT}" /etc/exim4/tls/fullchain.pem
   cp -L "${TLS_KEY}" /etc/exim4/tls/privkey.pem
-  chgrp "${EXIM_USER}" /etc/exim4/tls/fullchain.pem /etc/exim4/tls/privkey.pem
+  chgrp "${EXIM_USER}" /etc/exim4/tls /etc/exim4/tls/fullchain.pem /etc/exim4/tls/privkey.pem
+  chmod 750 /etc/exim4/tls
   chmod 644 /etc/exim4/tls/fullchain.pem
   chmod 640 /etc/exim4/tls/privkey.pem
   TLS_CERT=/etc/exim4/tls/fullchain.pem
@@ -210,7 +211,7 @@ plain_server:
   driver = plaintext
   public_name = PLAIN
   server_prompts = :
-  server_condition = ${if crypteq{$auth3}{${extract{2}{:}{${lookup{$auth2}lsearch{/etc/exim4/passwd}{$value}fail}}}}{yes}{no}}
+  server_condition = ${if crypteq{$auth3}{${extract{1}{:}{${lookup{$auth2}lsearch{/etc/exim4/passwd}{$value}fail}}}}{yes}{no}}
   server_set_id = $auth2
   server_advertise_condition = ${if def:tls_in_cipher}
 
@@ -218,7 +219,7 @@ login_server:
   driver = plaintext
   public_name = LOGIN
   server_prompts = Username:: : Password::
-  server_condition = ${if crypteq{$auth2}{${extract{2}{:}{${lookup{$auth1}lsearch{/etc/exim4/passwd}{$value}fail}}}}{yes}{no}}
+  server_condition = ${if crypteq{$auth2}{${extract{1}{:}{${lookup{$auth1}lsearch{/etc/exim4/passwd}{$value}fail}}}}{yes}{no}}
   server_set_id = $auth1
   server_advertise_condition = ${if def:tls_in_cipher}
 EOF
