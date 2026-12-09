@@ -1,5 +1,5 @@
 #!/bin/bash
-docker exec -i platform-app-1 python3 - <<'PY'
+docker exec -i $(docker ps --format "{{.Names}}" | grep -E "^platform-app-[0-9]+$" | head -1) python3 - <<'PY'
 import os, json, urllib.request
 def post(url, body, h={}):
     r = urllib.request.Request(url, json.dumps(body).encode(), {"content-type":"application/json", **h})
@@ -21,4 +21,4 @@ if t:
 PY
 M=platform-hub-mail-1
 docker exec $M sh -c 'ls -ld /etc/exim4/tls; grep -c "extract{1}" /etc/exim4/conf.d/auth/10_server_auth'
-docker logs --since 30m platform-app-1 2>&1 | grep -i "engine registration\|sticks-register" | tail -3
+docker logs --since 30m $(docker ps --format "{{.Names}}" | grep -E "^platform-app-[0-9]+$" | head -1) 2>&1 | grep -i "engine registration\|sticks-register" | tail -3
