@@ -1,29 +1,5 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-no
-found
-pass-has-special
-drwxr-xr-x 5 root root 4096 Dec  9 05:53 /etc/exim4
-/etc/exim4/conf.d/auth/10_server_auth:2:  driver = plaintext
-/etc/exim4/conf.d/auth/10_server_auth:3:  public_name = PLAIN
-/etc/exim4/conf.d/auth/10_server_auth:5:  server_condition = ${if crypteq{$auth3}{${extract{2}{:}{${lookup{$auth2}lsearch{/etc/exim4/passwd}{$value}fail}}}}{yes}{no}}
-/etc/exim4/conf.d/auth/10_server_auth:7:  server_advertise_condition = ${if def:tls_in_cipher}
-/etc/exim4/conf.d/auth/10_server_auth:10:  driver = plaintext
-/etc/exim4/conf.d/auth/10_server_auth:11:  public_name = LOGIN
-/etc/exim4/conf.d/auth/10_server_auth:13:  server_condition = ${if crypteq{$auth2}{${extract{2}{:}{${lookup{$auth1}lsearch{/etc/exim4/passwd}{$value}fail}}}}{yes}{no}}
-/etc/exim4/conf.d/auth/10_server_auth:15:  server_advertise_condition = ${if def:tls_in_cipher}
-/etc/exim4/conf.d/auth/30_exim4-config_examples:33:#   driver = plaintext
-/etc/exim4/conf.d/auth/30_exim4-config_examples:34:#   public_name = PLAIN
-/etc/exim4/conf.d/auth/30_exim4-config_examples:35:#   server_condition = "${if crypteq{$auth3}{${extract{1}{:}{${lookup{$auth2}lsearch{CONFDIR/passwd}{$value}{*:*}}}}}{1}{0}}"
-/etc/exim4/conf.d/auth/30_exim4-config_examples:39:#   server_advertise_condition = ${if eq{$tls_in_cipher}{}{}{*}}
-/etc/exim4/conf.d/auth/30_exim4-config_examples:45:# server_condition setting for both authenticators.
-/etc/exim4/conf.d/auth/30_exim4-config_examples:48:#   driver = plaintext
-/etc/exim4/conf.d/auth/30_exim4-config_examples:49:#   public_name = LOGIN
-/etc/exim4/conf.d/auth/30_exim4-config_examples:51:#   server_condition = "${if crypteq{$auth2}{${extract{1}{:}{${lookup{$auth1}lsearch{CONFDIR/passwd}{$value}{*:*}}}}}{1}{0}}"
-/etc/exim4/conf.d/auth/30_exim4-config_examples:54:#   server_advertise_condition = ${if eq{$tls_in_cipher}{}{}{*}}
-/etc/exim4/conf.d/auth/30_exim4-config_examples:58:#   driver = cram_md5
-/etc/exim4/conf.d/auth/30_exim4-config_examples:59:#   public_name = CRAM-MD5
-/etc/exim4/conf.d/auth/30_exim4-config_examples:66:#   driver = cram_md5
-00_exim4-config_header
-10_server_auth
-30_exim4-config_examples
+2
+reloaded
+yes
