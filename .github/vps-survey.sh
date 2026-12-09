@@ -1,3 +1,6 @@
 #!/bin/bash
-docker ps --format '{{.Names}} {{.Status}}' | grep platform-app
-for c in $(docker ps --format '{{.Names}}' | grep -E '^platform-app'); do echo "== $c"; docker logs --since 15m $c 2>&1 | grep -iE -B2 -A12 "link_workspace|Traceback" | tail -60 | sed -E 's/[A-Za-z0-9._%+-]+@gmail\.com/***@gmail.com/g'; done
+docker ps --format '{{.Names}}' | grep -iE "engine|ingress"
+E=$(docker ps --format '{{.Names}}' | grep -i "sticks-engine" | grep -v gateway | head -1); echo "engine=$E"
+docker logs --since 15m $E 2>&1 | grep -v "health" | tail -40 | sed -E 's/[A-Za-z0-9._%+-]+@gmail\.com/***@gmail.com/g'
+I=$(docker ps --format '{{.Names}}' | grep -i ingress | head -1)
+docker logs --since 10m $I 2>&1 | grep -vE "ping|/health|status" | grep -E "\" (4|5)[0-9][0-9] " | tail -30
