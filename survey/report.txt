@@ -1,5 +1,8 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-Error response from daemon: No such container: platform-app-1
+data keys ['access_token', 'expires_at', 'refresh_token', 'token', 'token_type', 'user']
+login 200 ['access_token', 'expires_at', 'refresh_token', 'token', 'token_type', 'user']
+engine_token 200 ['expires', 'token']
+engine sign-in 401 {"error":"unauthorized"}
 drwxr-x--- 2 root Debian-exim 4096 Dec  7 22:26 /etc/exim4/tls
 2
