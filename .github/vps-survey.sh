@@ -19,4 +19,5 @@ if t:
         s3, b3 = post("https://platform.usesticks.com/sticks-engine/internal/pulsar/sign-in", {}, {"authorization":"Bearer "+et, "origin":"rakazo://"})
         print("engine sign-in", s3, b3 if not isinstance(b3, dict) else sorted(b3.keys()))
 PY
-docker logs --since 20m rokct-sticks-engine 2>&1 | grep -oE "http.method=[A-Z]+ http.route=/internal/[^ ]+ http.status=[0-9]+" | sort | uniq -c
+docker exec sticks-engine-postgres-1 psql -U postgres -d sticks_shared -Atc "select count(*) from bots where \"spawnKey\"='sticks-hub-lead'"
+docker inspect rokct-sticks-engine --format '{{.State.StartedAt}}'
