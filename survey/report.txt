@@ -1,28 +1,4 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-total 20
-drwx------ 2 root root        4096 Dec  7 22:26 .
-drwxr-xr-x 5 root root        4096 Dec  9 05:53 ..
--rw-r--r-- 1 root Debian-exim 4837 Dec  9 05:53 fullchain.pem
--rw-r----- 1 root Debian-exim  241 Dec  9 05:53 privkey.pem
-uid=100(Debian-exim) gid=102(Debian-exim) groups=102(Debian-exim)
-/etc/exim4/conf.d/main/01_tls_paths:1:tls_certificate = /etc/exim4/tls/fullchain.pem
-/etc/exim4/conf.d/main/01_tls_paths:2:tls_privatekey = /etc/exim4/tls/privkey.pem
-/etc/exim4/conf.d/main/03_exim4-config_tlsoptions:29:#tls_certificate = MAIN_TLS_CERTKEY
-/etc/exim4/conf.d/main/03_exim4-config_tlsoptions:34:#tls_certificate = MAIN_TLS_CERTIFICATE
-/etc/exim4/conf.d/main/03_exim4-config_tlsoptions:39:tls_privatekey = MAIN_TLS_PRIVATEKEY
-/etc/exim4/conf.d/main/01_exim4-config_listmacrosdefs:80:MAIN_LOG_SELECTOR = +smtp_protocol_error +smtp_syntax_error +tls_certificate_verified +tls_peerdn
-/etc/exim4/conf.d/transport/30_exim4-config_remote_smtp:51:tls_certificate = REMOTE_SMTP_TLS_CERTIFICATE
-/etc/exim4/conf.d/transport/30_exim4-config_remote_smtp:54:tls_privatekey = REMOTE_SMTP_PRIVATEKEY
-/etc/exim4/conf.d/transport/30_exim4-config_remote_smtp_smarthost:44:tls_certificate = REMOTE_SMTP_SMARTHOST_TLS_CERTIFICATE
-/etc/exim4/conf.d/transport/30_exim4-config_remote_smtp_smarthost:47:tls_privatekey = REMOTE_SMTP_SMARTHOST_PRIVATEKEY
-/var/lib/docker/volumes/platform_control-exim4-config/_data -> /etc/exim4
-/var/lib/docker/volumes/platform_control-exim4-spool/_data -> /var/spool/exim4
-/var/lib/docker/volumes/platform_control-exim4-logs/_data -> /var/log/exim4
-/var/lib/docker/volumes/platform_control-exim4-mailboxes/_data -> /var/mail
-/etc/letsencrypt -> /etc/letsencrypt
-
------BEGIN CERTIFICATE-----
-MI
-exim-cannot-read-key
-head: cannot open '/etc/exim4/tls/privkey.pem' for reading: Permission denied
+drwxr-x--- 2 root Debian-exim 4096 Dec  7 22:26 /etc/exim4/tls
+exim-can-read-key
