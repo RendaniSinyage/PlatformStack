@@ -1,61 +1,9 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-[09/Dec/2026:10:54:40 "POST /sticks-engine/rpc/tickets/list 200
-[09/Dec/2026:10:54:40 "POST /sticks-engine/api/v1/method/rokct.platform.api 404
-[09/Dec/2026:10:54:40 "POST /sticks-engine/rpc/bots/list 404
-[09/Dec/2026:10:54:40 "POST /sticks-engine/rpc/me 200
-[09/Dec/2026:10:54:40 "POST /sticks-engine/rpc/bots/list 404
-[09/Dec/2026:10:54:40 "POST /sticks-engine/rpc/tickets/list 200
-[09/Dec/2026:10:54:40 "POST /sticks-engine/rpc/tickets/list 200
-[09/Dec/2026:10:54:40 "GET /sticks-engine/internal/storage? 200
-[09/Dec/2026:10:54:40 "POST /sticks-engine/rpc/tickets/list 200
-[09/Dec/2026:10:54:40 "POST /sticks-engine/rpc/bots/list 404
-[09/Dec/2026:10:54:40 "POST /sticks-engine/api/v1/method/rokct.platform.api 404
-[09/Dec/2026:10:54:40 "GET /sticks-engine/internal/credits? 200
-[09/Dec/2026:10:54:40 "GET /sticks-engine/internal/storage? 200
-[09/Dec/2026:10:54:40 "GET /sticks-engine/internal/credits? 200
-[09/Dec/2026:10:54:40 "POST /sticks-engine/rpc/preferences/adoptTimezone 200
-[09/Dec/2026:10:54:40 "POST /sticks-engine/api/v1/method/rokct.platform.api 404
-[09/Dec/2026:10:54:41 "POST /sticks-engine/rpc/bots/get 404
-[09/Dec/2026:10:54:41 "POST /sticks-engine/api/v1/method/rokct.platform.api 404
-[09/Dec/2026:10:54:41 "POST /sticks-engine/rpc/bots/get 404
-[09/Dec/2026:10:54:43 "POST /sticks-engine/api/v1/method/rokct.platform.api 404
-[09/Dec/2026:10:54:43 "POST /sticks-engine/rpc/bots/list 404
-[09/Dec/2026:10:54:44 "POST /sticks-engine/api/v1/method/rokct.platform.api 404
-[09/Dec/2026:10:54:44 "POST /sticks-engine/rpc/bots/list 404
-[09/Dec/2026:10:54:44 "POST /sticks-engine/rpc/bots/list 404
-[09/Dec/2026:10:54:45 "POST /sticks-engine/rpc/bots/get 404
-[09/Dec/2026:10:54:45 "POST /sticks-engine/api/v1/method/rokct.platform.api 404
-[09/Dec/2026:10:54:46 "POST /sticks-engine/rpc/tickets/list 200
-[09/Dec/2026:10:54:46 "GET /sticks-engine/internal/storage? 200
-[09/Dec/2026:10:54:46 "POST /sticks-engine/rpc/bots/list 404
-[09/Dec/2026:10:54:46 "POST /sticks-engine/rpc/tickets/list 200
-[09/Dec/2026:10:54:46 "POST /sticks-engine/rpc/tickets/list 200
-[09/Dec/2026:10:54:46 "POST /sticks-engine/rpc/tickets/list 200
-[09/Dec/2026:10:54:46 "GET /sticks-engine/internal/credits? 200
-[09/Dec/2026:10:54:46 "GET /sticks-engine/internal/credits? 200
-[09/Dec/2026:10:54:46 "GET /sticks-engine/internal/storage? 200
-[09/Dec/2026:10:54:46 "POST /sticks-engine/rpc/bots/list 404
-[09/Dec/2026:10:54:46 "GET /sticks-engine/internal/storage? 200
-[09/Dec/2026:10:54:46 "POST /sticks-engine/rpc/tickets/list 200
-[09/Dec/2026:10:54:46 "GET /sticks-engine/internal/credits? 200
-[09/Dec/2026:10:54:46 "POST /sticks-engine/rpc/tickets/list 200
---- engine errors
-     27 http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404
-     33 http.method=POST http.route=/rpc/* http.status=404
---- hub tracebacks (platform-app-5)
-172.21.0.7 - - [09/Dec/2026 10:44:10] "GET /.well-known/openid-configuration HTTP/1.0" 404 22
-172.21.0.7 - - [09/Dec/2026 10:46:02] "GET /favicon.ico HTTP/1.0" 404 22
-172.21.0.7 - - [09/Dec/2026 10:51:08] "GET /url?url=//testdomain.com HTTP/1.0" 404 22
-172.21.0.7 - - [09/Dec/2026 10:51:08] "GET /redirect.php?url=http://testdomain.com HTTP/1.0" 404 22
-172.21.0.7 - - [09/Dec/2026 10:51:08] "GET /redirect?url=http://testdomain.com HTTP/1.0" 404 22
-172.21.0.7 - - [09/Dec/2026 10:51:08] "GET /auth?url=http://testdomain.com HTTP/1.0" 404 22
-172.21.0.7 - - [09/Dec/2026 10:51:08] "GET /redirect///testdomain.com HTTP/1.0" 404 22
-172.21.0.7 - - [09/Dec/2026 10:51:08] "GET /go?url=http://testdomain.com HTTP/1.0" 404 22
-172.21.0.7 - - [09/Dec/2026 10:51:08] "GET /next?next=http://testdomain.com HTTP/1.0" 404 22
-172.21.0.7 - - [09/Dec/2026 10:51:08] "GET /redirect.php?u=http://testdomain.com HTTP/1.0" 404 22
-172.21.0.7 - - [09/Dec/2026 10:51:08] "GET /r?url=http://testdomain.com HTTP/1.0" 404 22
-172.21.0.7 - - [09/Dec/2026 10:51:08] "GET /out.php?url=http://testdomain.com HTTP/1.0" 404 22
-172.21.0.7 - - [09/Dec/2026 10:51:08] "GET /redirect/?url=http://testdomain.com HTTP/1.0" 404 22
-172.21.0.7 - - [09/Dec/2026 10:51:08] "GET /redirect.php?goto=http://testdomain.com HTTP/1.0" 404 22
-172.21.0.7 - - [09/Dec/2026 10:51:08] "GET /redirect-to?url=http://testdomain.com HTTP/1.0" 404 22
+data keys ['access_token', 'expires_at', 'refresh_token', 'token', 'token_type', 'user']
+login 200 ['access_token', 'expires_at', 'refresh_token', 'token', 'token_type', 'user']
+engine_token 200 ['expires', 'token']
+engine sign-in 200 ['expiresAt', 'token']
+me 200 
+spaces/list 404 "{\"json\":{\"defined\":false,\"code\":\"NOT_FOUND\",\"status\":404,\"message\":\"Bot is missing its thread\"}}"
+bots/list 404 "{\"json\":{\"defined\":false,\"code\":\"NOT_FOUND\",\"status\":404,\"message\":\"Bot is missing its thread\"}}"
