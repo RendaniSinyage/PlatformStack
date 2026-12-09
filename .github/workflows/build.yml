@@ -321,7 +321,7 @@ jobs:
         timeout-minutes: 20
         env:
           GIT_TOKEN: ${{ secrets.MONOREPO_PAT || github.token }}
-          STICKS_SERVER_REF: 289df965656953531a86ab382d7aa7a8ce7624c0
+          STICKS_SERVER_REF: ff548121aa489106cbc56ebca801ee04622b0d5c
         run: |
           set -eu
           git init -q sticks-server
