@@ -1,4 +1,52 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-drwxr-x--- 2 root Debian-exim 4096 Dec  7 22:26 /etc/exim4/tls
-exim-can-read-key
+2026-12-09 04:21:39 SMTP syntax error in "GET / HTTP/1.1" H=[167.71.48.103] unrecognized command
+2026-12-09 04:21:39 SMTP syntax error in "Host: <HOST>:25" H=[167.71.48.103] unrecognized command
+2026-12-09 04:21:39 SMTP syntax error in "Accept-Encoding: identity" H=[167.71.48.103] unrecognized command
+2026-12-09 04:21:39 SMTP syntax error in "User-Agent: HTTP Banner Detection (https://security.ipip.net)" H=[167.71.48.103] unrecognized command
+2026-12-09 04:21:39 SMTP call from [167.71.48.103] dropped: too many unrecognized commands (last was "User-Agent: HTTP Banner Detection (https://security.ipip.net)")
+2026-12-09 04:23:13 Start queue run: pid=873
+2026-12-09 04:23:13 End queue run: pid=873
+2026-12-09 04:50:09 SMTP protocol error in "STARTTLS" H=scan-51a.shadowserver.io [64.62.197.227] STARTTLS command used when not advertised
+2026-12-09 04:53:13 Start queue run: pid=899
+2026-12-09 04:53:13 End queue run: pid=899
+2026-12-09 05:02:05 TLS error on connection from mail (mail-qk1-x749.google.com) [172.21.0.1] (cert/key setup: cert=/etc/exim4/tls/fullchain.pem key=/etc/exim4/tls/privkey.pem): Error while reading file.
+2026-12-09 05:23:13 Start queue run: pid=902
+2026-12-09 05:23:13 End queue run: pid=902
+2026-12-09 05:51:23 TLS error on connection from mail (mail-qt1-x849.google.com) [172.21.0.1] (cert/key setup: cert=/etc/exim4/tls/fullchain.pem key=/etc/exim4/tls/privkey.pem): Error while reading file.
+2026-12-09 05:53:28 exim 4.96 daemon started: pid=1, -q30m, listening for SMTP on port 25 (IPv6 and IPv4) port 587 (IPv6 and IPv4)
+2026-12-09 05:53:28 Start queue run: pid=496
+2026-12-09 05:53:28 End queue run: pid=496
+2026-12-09 06:02:23 TLS error on connection from 54.146.94.167.censys-scanner.com (www.censys.io) [167.94.146.54] (cert/key setup: cert=/etc/exim4/tls/fullchain.pem key=/etc/exim4/tls/privkey.pem): Error while reading file.
+2026-12-09 06:02:34 TLS error on connection from email-probes.cs.vt.edu [128.173.237.165] (cert/key setup: cert=/etc/exim4/tls/fullchain.pem key=/etc/exim4/tls/privkey.pem): Error while reading file.
+2026-12-09 06:14:22 TLS error on connection from platform-app-1.platform_default [172.21.0.6] (cert/key setup: cert=/etc/exim4/tls/fullchain.pem key=/etc/exim4/tls/privkey.pem): Error while reading file.
+2026-12-09 06:17:14 TLS error on connection from platform-app-1.platform_default [172.21.0.6] (cert/key setup: cert=/etc/exim4/tls/fullchain.pem key=/etc/exim4/tls/privkey.pem): Error while reading file.
+2026-12-09 06:23:28 Start queue run: pid=538
+2026-12-09 06:23:28 End queue run: pid=538
+2026-12-09 06:26:40 plain_server authenticator failed for platform-app-1.platform_default [172.21.0.6]: 535 Incorrect authentication data (set_id=no-reply@rokct.ai)
+2026-12-09 06:26:40 login_server authenticator failed for platform-app-1.platform_default [172.21.0.6]: 535 Incorrect authentication data (set_id=no-reply@rokct.ai)
+2026-12-09 05:50:42 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<fax@mail.juvo.app> rejected RCPT <sophiasmith1199@yahoo.com>: relay not permitted
+2026-12-09 05:50:44 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<abuse@mail.juvo.app> rejected RCPT <sophiasmith1199@yahoo.com>: relay not permitted
+2026-12-09 05:50:44 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<hostmaster@mail.juvo.app> rejected RCPT <sophiasmith1199@yahoo.com>: relay not permitted
+2026-12-09 05:50:44 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<noreply@mail.juvo.app> rejected RCPT <sophiasmith1199@yahoo.com>: relay not permitted
+2026-12-09 05:50:45 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<pop3@mail.juvo.app> rejected RCPT <sophiasmith1199@yahoo.com>: relay not permitted
+2026-12-09 05:50:47 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<sysadmin@mail.juvo.app> rejected RCPT <sophiasmith1199@yahoo.com>: relay not permitted
+2026-12-09 05:50:49 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<web@mail.juvo.app> rejected RCPT <sophiasmith1199@yahoo.com>: relay not permitted
+2026-12-09 05:50:50 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<www@mail.juvo.app> rejected RCPT <sophiasmith1199@yahoo.com>: relay not permitted
+2026-12-09 06:26:40 plain_server authenticator failed for platform-app-1.platform_default [172.21.0.6]: 535 Incorrect authentication data (set_id=no-reply@rokct.ai)
+2026-12-09 06:26:40 login_server authenticator failed for platform-app-1.platform_default [172.21.0.6]: 535 Incorrect authentication data (set_id=no-reply@rokct.ai)
+    return ua._send_mail(_reg(), **kw)
+  File "/opt/pulsar/framework/pulsar/user_api_v16.py", line 329, in _send_mail
+  File "/opt/pulsar/framework/pulsar/ignition/services.py", line 116, in sendmail
+  File "/usr/local/lib/python3.13/smtplib.py", line 808, in starttls
+    raise SMTPResponseException(resp, reply)
+smtplib.SMTPResponseException: (454, b'TLS currently unavailable')
+2026-12-09 06:17:14,305 pulsar.fx.control.link_workspace {'event': 'link_workspace_send', 'found': True}
+    fx.sendmail(recipients=[email], subject="Your Sticks sign-in link", message=email_body(link_url(token, email), code),
+  File "/opt/pulsar/framework/pulsar/sdk_fx_v16.py", line 677, in sendmail
+    return ua._send_mail(_reg(), **kw)
+  File "/opt/pulsar/framework/pulsar/user_api_v16.py", line 329, in _send_mail
+  File "/opt/pulsar/framework/pulsar/ignition/services.py", line 121, in sendmail
+    raise ServiceError("SMTP login failed for %s" % user) from None
+pulsar.ignition.services.ServiceError: SMTP login failed for no-reply@rokct.ai
+2026-12-09 06:26:40,942 pulsar.fx.control.link_workspace {'event': 'link_workspace_send', 'found': True}
