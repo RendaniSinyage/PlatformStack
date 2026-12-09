@@ -1,5 +1,3 @@
 #!/bin/bash
-M=platform-hub-mail-1
-docker exec $M sh -c 'grep -q "extract{2}" /etc/exim4/conf.d/auth/10_server_auth && sed -i "s/extract{2}{:}{\${lookup/extract{1}{:}{\${lookup/" /etc/exim4/conf.d/auth/10_server_auth; grep -c "extract{1}" /etc/exim4/conf.d/auth/10_server_auth; update-exim4.conf && kill -HUP 1 && echo reloaded'
-sleep 3
-docker exec $M sh -c 'P="$SMTP_AUTH_PASS"; exim -be "\${if crypteq{$P}{\${extract{1}{:}{\${lookup{$SMTP_AUTH_USER}lsearch{/etc/exim4/passwd}{\$value}fail}}}}{yes}{no}}"'
+docker ps --format '{{.Names}} {{.Status}}' | grep platform-app
+for c in $(docker ps --format '{{.Names}}' | grep -E '^platform-app'); do echo "== $c"; docker logs --since 15m $c 2>&1 | grep -iE -B2 -A12 "link_workspace|Traceback" | tail -60 | sed -E 's/[A-Za-z0-9._%+-]+@gmail\.com/***@gmail.com/g'; done
