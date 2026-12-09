@@ -1,23 +1,60 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-platform-app-worker-1 Up About an hour
-platform-app-scheduler-1 Up About an hour
-platform-app-1 Up About an hour (healthy)
-== platform-app-worker-1
-== platform-app-scheduler-1
-== platform-app-1
-127.0.0.1 - - [09/Dec/2026 06:52:57] "GET /api/method/ping HTTP/1.1" 200 19
-127.0.0.1 - - [09/Dec/2026 06:53:12] "GET /api/method/ping HTTP/1.1" 200 19
-2026-12-09 06:53:13,917 pulsar.fx.control.link_workspace {'event': 'link_workspace_send', 'found': True}
-172.21.0.7 - - [09/Dec/2026 06:53:13] "POST /api/v1/method/rokct.platform.api HTTP/1.0" 200 31
-127.0.0.1 - - [09/Dec/2026 06:53:28] "GET /api/method/ping HTTP/1.1" 200 19
-127.0.0.1 - - [09/Dec/2026 06:53:44] "GET /api/method/ping HTTP/1.1" 200 19
-127.0.0.1 - - [09/Dec/2026 06:53:59] "GET /api/method/ping HTTP/1.1" 200 19
-172.21.0.7 - - [09/Dec/2026 06:54:05] "POST /api/v1/method/rokct.platform.api HTTP/1.0" 200 55
-127.0.0.1 - - [09/Dec/2026 06:54:15] "GET /api/method/ping HTTP/1.1" 200 19
-127.0.0.1 - - [09/Dec/2026 06:54:30] "GET /api/method/ping HTTP/1.1" 200 19
-172.21.0.7 - - [09/Dec/2026 06:54:41] "POST /api/method/login HTTP/1.0" 200 330
-127.0.0.1 - - [09/Dec/2026 06:54:46] "GET /api/method/ping HTTP/1.1" 200 19
-127.0.0.1 - - [09/Dec/2026 06:55:02] "GET /api/method/ping HTTP/1.1" 200 19
-127.0.0.1 - - [09/Dec/2026 06:55:17] "GET /api/method/ping HTTP/1.1" 200 19
-127.0.0.1 - - [09/Dec/2026 06:55:33] "GET /api/method/ping HTTP/1.1" 200 19
+rokct-sticks-engine
+sticks-engine-model-gateway-1
+rokct-ingress
+sticks-engine-postgres-1
+engine=rokct-sticks-engine
+06:53:05.483 WARN  http.request.completed service.name=rakazo-api request.id=05bdf0d5-a239-4118-b4c6-2fdda8facd7d trace.id=e42f31f023fab13d49c9e0e50f49424d span.id=18a89a0d40e18704 error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=1
+06:53:05.515 WARN  http.request.completed service.name=rakazo-api request.id=2e65ff8e-5764-4fab-9379-a5430b997c65 trace.id=f5b7a062b4a0dfdc63996fc96de29df6 span.id=b932678ce60d57d0 error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+06:53:05.520 WARN  http.request.completed service.name=rakazo-api request.id=d9a5c014-b00b-4ce6-99d3-0f8479e0cfbb trace.id=40715ac4c5cb66b658173f32ede934bc span.id=67d54508d2f90f90 error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+06:53:05.523 WARN  http.request.completed service.name=rakazo-api request.id=1e0f4425-8477-4541-b14a-b0fd4ce6499b trace.id=b68594b4508a6d23d9f924bf0ef73a57 span.id=01952a2b464af697 error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+06:53:06.167 WARN  http.request.completed service.name=rakazo-api request.id=fe125fd8-26f4-4d4c-9c10-8e29b836f733 trace.id=7731b0ecfcca9d5ccec310c4948ea803 span.id=76d3f6d39ca407da error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=6
+06:53:07.490 WARN  http.request.completed service.name=rakazo-api request.id=4f55722a-b153-488e-a299-0adacb320529 trace.id=86350509935bbc686618d0b23fe8c739 span.id=646c793fbd09b40e error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=3
+06:53:08.260 WARN  http.request.completed service.name=rakazo-api request.id=4aa0a940-dd13-4013-824f-b331ee6f09a1 trace.id=f1b0dbe3bc5c4f3ccadafaa32fb27fb4 span.id=a6f09e0ae2768711 error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=1
+06:54:42.798 WARN  http.request.completed service.name=rakazo-api request.id=1ccf9220-2470-4a22-8dad-b9f49ee254f3 trace.id=1064b495a90a66451af1269c12c8443f span.id=29b77b0fa043a826 error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=1
+06:54:43.616 WARN  http.request.completed service.name=rakazo-api request.id=3d9feda2-ff66-425f-b6d4-1d60f82df41f trace.id=1e88d647dfa5ff34e2c25f576d3ce967 span.id=d6389cebbfaefadb error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+06:55:27.058 WARN  http.request.completed service.name=rakazo-api request.id=f99f7f8b-b37f-47ce-81bb-446aa491502b trace.id=51fce07aba80179f74d4f9481ec0025c span.id=2820489881ec2e30 error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=1
+06:55:28.116 WARN  http.request.completed service.name=rakazo-api request.id=295fe83f-cc14-4d95-9ac8-dbbcb02909e7 trace.id=c8e9c5b39af799513d15b40b7a3480ad span.id=c2c3c8ccf9e5e606 error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+06:55:46.422 WARN  http.request.completed service.name=rakazo-api request.id=dd22033a-ae2e-4eaf-b3f1-0c6ae453745a trace.id=b0d8a2a78968c12e9569c8f919eb2a6e span.id=49b870df1da74eff error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=1
+06:55:47.666 WARN  http.request.completed service.name=rakazo-api request.id=fdaeffc6-fec1-4b29-abe6-4e1e98010897 trace.id=18c51ea8160e00d32e2f1fe468fc7ce1 span.id=a3b85c3c20c7114c error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+06:55:49.744 WARN  http.request.completed service.name=rakazo-api request.id=55909196-cec2-463d-90f1-f51aa1e262f9 trace.id=e0ad93e8c8cb510451566871d35e3c68 span.id=8404b2072e1c9b47 error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+06:55:50.667 WARN  http.request.completed service.name=rakazo-api request.id=40576f62-5a9e-4583-a2bf-d21513ed6832 trace.id=d86985b64a5be6232258c27ec24659e0 span.id=de0dc7567403f451 error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=1
+06:57:06.900 WARN  http.request.completed service.name=rakazo-api request.id=7ae1b760-0ba0-4da4-97ec-4bc55a43c9f1 trace.id=7b07bd401ad7dee47fc7de3c1a748884 span.id=d51cdcec62109909 error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=1
+06:57:07.831 WARN  http.request.completed service.name=rakazo-api request.id=e327198e-143d-48e8-aab4-7d6ff4fb4b89 trace.id=3c8addf5f8851e8325fcc7354212068b span.id=28de33e086f49f6b error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+06:57:17.032 WARN  http.request.completed service.name=rakazo-api request.id=aeb26f78-1bb4-4ec1-85a4-2b8170bc1ae2 trace.id=b880223456f9dee02a74375ee99ae34f span.id=2a5726205cc28380 error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=1
+06:57:23.600 WARN  http.request.completed service.name=rakazo-api request.id=fc0eef92-f65c-4c59-bf3c-70ba7e4af4a9 trace.id=a283210c5ea16633cb4d1496a97c4e4d span.id=cb3eac3bdfd61bdb error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+06:57:25.220 WARN  http.request.completed service.name=rakazo-api request.id=e173eac3-71bb-47dd-b4e0-928839572f00 trace.id=07718193d444c48cb945ad1645dec916 span.id=0eba8b6d43a44ac8 error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=1
+06:57:26.041 WARN  http.request.completed service.name=rakazo-api request.id=5620bb6d-a5b5-4b8a-bec3-7a9257eefbb4 trace.id=ebe5b819bcc77b690afa985cd1b7a78c span.id=d9cb2d3633eb4869 error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+06:59:03.510 WARN  http.request.completed service.name=rakazo-api request.id=9d89a80f-86c0-4cd8-96bb-ef646590a086 trace.id=ac747267927f744b500082381b047958 span.id=a4ae31b126658cfe error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=1
+06:59:04.576 WARN  http.request.completed service.name=rakazo-api request.id=04dfe1dc-3bc5-4ae1-be5b-5276687e55fd trace.id=f2dea983b83bb54e12b2939e32d3b102 span.id=dfc8610eeca67d6f error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+34.89.143.231 - - [09/Dec/2026:06:58:26 +0000] "GET /wordpress/.env HTTP/1.1" 404 6125 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:27 +0000] "GET /wp/.env HTTP/1.1" 404 6122 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:29 +0000] "GET /cms/.env HTTP/1.1" 404 6121 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:29 +0000] "GET /drupal/.env HTTP/1.1" 404 6117 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:29 +0000] "GET /joomla/.env HTTP/1.1" 404 6123 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:32 +0000] "GET /magento/.env HTTP/1.1" 404 6124 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:33 +0000] "GET /shopify/.env HTTP/1.1" 404 6124 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:36 +0000] "GET /prestashop/.env HTTP/1.1" 404 6124 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:36 +0000] "GET /codeigniter/.env HTTP/1.1" 404 6125 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:37 +0000] "GET /cakephp/.env HTTP/1.1" 404 6123 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:40 +0000] "GET /zend/.env HTTP/1.1" 404 6121 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:40 +0000] "GET /yii/.env HTTP/1.1" 404 6122 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:41 +0000] "GET /laravel5/.env HTTP/1.1" 404 6124 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:43 +0000] "GET /v1/.env HTTP/1.1" 404 6121 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:44 +0000] "GET /v2/.env HTTP/1.1" 404 6121 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:47 +0000] "GET /v3/.env HTTP/1.1" 404 6121 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:47 +0000] "GET /api/v1/.env HTTP/1.1" 404 6124 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:48 +0000] "GET /api/v2/.env HTTP/1.1" 404 6124 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:50 +0000] "GET /rest/.env HTTP/1.1" 404 6116 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:51 +0000] "GET /graphql/.env HTTP/1.1" 404 6124 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:54 +0000] "GET /gateway/.env HTTP/1.1" 404 6124 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:55 +0000] "GET /microservice/.env HTTP/1.1" 404 6126 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:58 +0000] "GET /service/.env HTTP/1.1" 404 6124 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:58:59 +0000] "GET /api/v3/.env HTTP/1.1" 404 6123 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:59:02 +0000] "GET /api/dev/.env HTTP/1.1" 404 6125 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+105.0.4.115 - - [09/Dec/2026:06:59:03 +0000] "POST /sticks-engine/api/v1/method/rokct.platform.api HTTP/1.1" 404 23 "-" "Dart/3.12 (dart:io)" "-"
+105.0.4.115 - - [09/Dec/2026:06:59:04 +0000] "POST /sticks-engine/api/v1/method/rokct.platform.api HTTP/1.1" 404 23 "-" "Dart/3.12 (dart:io)" "-"
+34.89.143.231 - - [09/Dec/2026:06:59:06 +0000] "GET /api/staging/.env HTTP/1.1" 404 6126 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:59:06 +0000] "GET /vendor/.env HTTP/1.1" 404 6115 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
+34.89.143.231 - - [09/Dec/2026:06:59:07 +0000] "GET /lib/.env HTTP/1.1" 404 6122 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" "-"
