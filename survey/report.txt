@@ -1,48 +1,12 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-11:15:42.956 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
-11:15:43.803 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
-11:15:44.605 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
-11:15:46.362 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=1
-11:15:46.365 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=1
-11:15:47.196 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
-11:18:50.412 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=1
-11:18:51.322 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
-11:21:23.884 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
-11:21:24.717 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
-11:22:39.120 WARN  http.request.completed service.name=rakazo-api  user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=400 http.duration_ms=35
-11:22:56.162 WARN  http.request.completed service.name=rakazo-api  user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=400 http.duration_ms=36
-11:23:55.755 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=1
-11:23:56.604 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
-11:24:04.603 WARN  http.request.completed service.name=rakazo-api  user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=400 http.duration_ms=30
-11:24:20.106 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
-11:24:45.997 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
-11:24:49.997 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
-11:24:51.436 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=1
-11:24:51.442 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
-11:24:52.292 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
-11:25:19.918 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
-11:25:21.500 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
-11:25:22.470 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
-11:25:28.929 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=1
-== non-http errors
-10:56:42.995 WARN  rpc bots/list not found service.name=rakazo-api request.id=93deac96-3ef2-4b53-a154-08fd353ec2dc trace.id=02a8f2e3504d6aa1b77f80d951cd0384 span.id=fc6f76bd8c01a193 user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Bot is missing its thread
-10:56:43.853 WARN  rpc bots/list not found service.name=rakazo-api request.id=645c7a0d-c819-4cb2-af40-31f49a6ef812 trace.id=a7872f554dbf56250c6f1815e4ad35ef span.id=22d2ce9d0f4d1f17 user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Bot is missing its thread
-10:56:44.529 WARN  rpc bots/list not found service.name=rakazo-api request.id=df8671de-df0a-4eb2-ac12-1c74d9c09a64 trace.id=78fafb856bc98aeef49b888721a7678a span.id=46c4af1706d1832d user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Bot is missing its thread
-10:56:45.492 WARN  rpc bots/get not found service.name=rakazo-api request.id=7b22d66c-cdf8-4d8f-9499-0f21290c0489 trace.id=ea8914b07c99f9534d1c482957b46fe2 span.id=a36c46d64672a6df user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Resource not found
-10:56:45.503 WARN  rpc bots/get not found service.name=rakazo-api request.id=35b2c3ed-e528-4b62-b2ca-7a4421f65328 trace.id=438027a7603f3bbb55cf6fa2a751a9f8 span.id=30da8b9ee5f737bf user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Resource not found
-10:56:49.969 WARN  rpc bots/list not found service.name=rakazo-api request.id=421d6140-997e-4fdb-8edc-7ac16d0c5d25 trace.id=6be414c757b55e9968e8cae9f358ab70 span.id=706e98bb5701ee22 user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Bot is missing its thread
-10:57:03.653 WARN  rpc spaces/list not found service.name=rakazo-api request.id=69b81577-0ab3-4121-8e14-9e537c333d72 trace.id=e5ecbaa123cad9ea5afabc5353a3d92e span.id=8d3cbbf0bf67383a user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Bot is missing its thread
-10:57:03.736 WARN  rpc bots/list not found service.name=rakazo-api request.id=bd0ca90b-0da3-4438-9f9d-51964ef32bce trace.id=367e98e9b908f824f22dc9e8668f8a7b span.id=8d4197bce4441328 user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Bot is missing its thread
-10:57:50.140 WARN  rpc bots/list not found service.name=rakazo-api request.id=08fbadf2-bcc0-4c67-a9f9-e0540153febd trace.id=7c9199708e320c4aa14595e3456d993e span.id=3f4170a7314c6b23 user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Bot is missing its thread
-10:57:54.582 WARN  rpc bots/list not found service.name=rakazo-api request.id=03481ff1-2ab9-41fc-92ea-f187dd6362af trace.id=2e62e49ddd901e6a0cecc9ac914ae62a span.id=07a07b049e741d97 user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Bot is missing its thread
-10:57:57.968 WARN  rpc bots/list not found service.name=rakazo-api request.id=1905c924-35d1-4994-b114-7a162dc2603e trace.id=369f2c9d7edc56ee2fe7c09a31b32581 span.id=27cceaefc027d13a user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Bot is missing its thread
-10:57:57.971 WARN  rpc bots/list not found service.name=rakazo-api request.id=a0594c48-c531-42f2-999e-579de71ca495 trace.id=289f7940691682aa155d96be5a33b561 span.id=16e90b854c2f61b5 user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Bot is missing its thread
-10:57:59.436 WARN  rpc bots/list not found service.name=rakazo-api request.id=ee400814-ed32-40f8-93c7-d2b4c337c3b2 trace.id=7341e83a177b2748c68ac4d3277e7571 span.id=995080ae7945a244 user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Bot is missing its thread
-10:58:00.051 WARN  rpc bots/list not found service.name=rakazo-api request.id=c5117be0-ca9a-4f54-bc2b-327d6e001ff6 trace.id=9fb9925c28aee064b7e84db2bc192265 span.id=e1594578c8dfdaee user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Bot is missing its thread
-10:58:00.175 WARN  rpc bots/get not found service.name=rakazo-api request.id=e582c3af-098d-4010-89c0-1ac5562755de trace.id=acec180f0443ab2f0c2fc2541dfff11f span.id=0edee0ba858f1a91 user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Resource not found
-10:58:02.240 WARN  rpc bots/list not found service.name=rakazo-api request.id=8d4fa168-32c6-4625-ae72-4fed895ea1c8 trace.id=c25b4a68abe7f810d406049616d1de92 span.id=acb2a4f4872d631f user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Bot is missing its thread
-10:58:03.287 WARN  rpc bots/list not found service.name=rakazo-api request.id=351d0e39-b3f0-4ccf-bf90-9ba1098ec328 trace.id=41fd1ae4a943c1fe83f22beb0a44b387 span.id=850e6c4676b56a96 user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Bot is missing its thread
-10:58:03.299 WARN  rpc bots/list not found service.name=rakazo-api request.id=223e3062-596a-4a80-95c1-f504a8917592 trace.id=28863e0c1b8bf2a1f94321033a47512d span.id=84dc8a5c834e2899 user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Bot is missing its thread
-10:58:04.518 WARN  rpc bots/list not found service.name=rakazo-api request.id=1e9bd253-3b6a-4f2a-b8c6-08fbb3d81c98 trace.id=0b99e777af59b624b4da168f0c2aa996 span.id=a03c3312ce5bb9f8 user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Bot is missing its thread
-10:58:05.175 WARN  rpc bots/list not found service.name=rakazo-api request.id=a4f8b787-f843-46e5-af77-14f9f9549bf6 trace.id=346af6089c143ec6023654cae42bfbbb span.id=e4939fe6c75136de user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.stack=IsolationError: Bot is missing its thread
+== tools
+/usr/bin/curl
+/usr/bin/wget
+== direct anthropic
+200
+{"model":"claude-haiku-4-5-20251001","id":"msg_011Chr5CnvmW1L1DNqSm5SaY","type":"message","role":"assistant","content":[{"type":"text","text":"# Hey there! "}],"container":null,"stop_reason":"max_tokens","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":8,"cache_creation_input_tokens"
+== via gateway from engine
+200 {"model":"claude-haiku-4-5-20251001","id":"msg_011Chr5CqxKz71B6fipfZv52","type":"message","role":"assistant","content":[{"type":"text","text":"Hi! 👋"}],"container":null,"stop_reason":"max_tokens","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":8,"cache_creation_input_tokens":0,"cac
+== gateway url host
+http://model-gateway:8080
