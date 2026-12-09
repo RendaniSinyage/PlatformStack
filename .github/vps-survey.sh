@@ -1,5 +1,5 @@
 #!/bin/bash
-docker exec platform-app-1 python3 - <<'PY'
+docker exec -i platform-app-1 python3 - <<'PY'
 import os, json, urllib.request
 def post(url, body, h={}):
     r = urllib.request.Request(url, json.dumps(body).encode(), {"content-type":"application/json", **h})
