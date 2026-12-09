@@ -1,12 +1,5 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== tools
-/usr/bin/curl
-/usr/bin/wget
-== direct anthropic
-200
-{"model":"claude-haiku-4-5-20251001","id":"msg_011Chr5CnvmW1L1DNqSm5SaY","type":"message","role":"assistant","content":[{"type":"text","text":"# Hey there! "}],"container":null,"stop_reason":"max_tokens","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":8,"cache_creation_input_tokens"
-== via gateway from engine
-200 {"model":"claude-haiku-4-5-20251001","id":"msg_011Chr5CqxKz71B6fipfZv52","type":"message","role":"assistant","content":[{"type":"text","text":"Hi! 👋"}],"container":null,"stop_reason":"max_tokens","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":8,"cache_creation_input_tokens":0,"cac
-== gateway url host
-http://model-gateway:8080
+dir=
+ls: No directory
+SSH_EXIT=1
