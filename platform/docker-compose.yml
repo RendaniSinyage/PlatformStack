@@ -100,9 +100,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    ports:
-      # Pulsar HTTP, localhost only; the public 80/443 go through ingress (nginx).
-      - "127.0.0.1:8000:8000"
+    # No host port: the ingress reaches app:8000 on the compose network, and the deploy starts a second app beside
+    # the old one during a switch (a fixed host port would block that).
 
   # The OCR service (core pulsar/services/ocr, PaddleOCR on CPU): reads receipt and invoice photos. One per host,
   # shared by the hub and every tenant docker the hub starts: it sits on rokct_tenants as rokct-ocr. No host port.
