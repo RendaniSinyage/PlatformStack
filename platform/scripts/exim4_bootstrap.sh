@@ -138,7 +138,8 @@ if [ "${TLS_CERT_EXISTS}" = "1" ] && [ ! -w "$(dirname "$(readlink -f "${TLS_CER
   mkdir -p /etc/exim4/tls
   cp -L "${TLS_CERT}" /etc/exim4/tls/fullchain.pem
   cp -L "${TLS_KEY}" /etc/exim4/tls/privkey.pem
-  chgrp "${EXIM_USER}" /etc/exim4/tls/fullchain.pem /etc/exim4/tls/privkey.pem
+  chgrp "${EXIM_USER}" /etc/exim4/tls /etc/exim4/tls/fullchain.pem /etc/exim4/tls/privkey.pem
+  chmod 750 /etc/exim4/tls
   chmod 644 /etc/exim4/tls/fullchain.pem
   chmod 640 /etc/exim4/tls/privkey.pem
   TLS_CERT=/etc/exim4/tls/fullchain.pem
