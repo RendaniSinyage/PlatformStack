@@ -211,7 +211,7 @@ plain_server:
   driver = plaintext
   public_name = PLAIN
   server_prompts = :
-  server_condition = ${if crypteq{$auth3}{${extract{2}{:}{${lookup{$auth2}lsearch{/etc/exim4/passwd}{$value}fail}}}}{yes}{no}}
+  server_condition = ${if crypteq{$auth3}{${extract{1}{:}{${lookup{$auth2}lsearch{/etc/exim4/passwd}{$value}fail}}}}{yes}{no}}
   server_set_id = $auth2
   server_advertise_condition = ${if def:tls_in_cipher}
 
@@ -219,7 +219,7 @@ login_server:
   driver = plaintext
   public_name = LOGIN
   server_prompts = Username:: : Password::
-  server_condition = ${if crypteq{$auth2}{${extract{2}{:}{${lookup{$auth1}lsearch{/etc/exim4/passwd}{$value}fail}}}}{yes}{no}}
+  server_condition = ${if crypteq{$auth2}{${extract{1}{:}{${lookup{$auth1}lsearch{/etc/exim4/passwd}{$value}fail}}}}{yes}{no}}
   server_set_id = $auth1
   server_advertise_condition = ${if def:tls_in_cipher}
 EOF
