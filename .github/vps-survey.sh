@@ -1,6 +1,4 @@
 #!/bin/bash
 M=platform-hub-mail-1
-docker exec $M sh -c 'cut -d: -f1 /etc/exim4/passwd; ls -l /etc/exim4/passwd; echo "env user=$SMTP_AUTH_USER passlen=${#SMTP_AUTH_PASS}"'
-docker exec platform-app-1 sh -c 'echo "app user=$IGNITION_SMTP_USER passlen=${#IGNITION_SMTP_PASSWORD}"'
-docker exec $M sh -c 'H=$(grep "^$SMTP_AUTH_USER:" /etc/exim4/passwd | cut -d: -f2); S=$(echo "$H" | cut -d\$ -f3); N=$(printf "%s" "$SMTP_AUTH_PASS" | openssl passwd -6 -salt "$S" -stdin); [ "$N" = "$H" ] && echo hash-matches-env || echo hash-differs'
-docker exec $M su -s /bin/sh Debian-exim -c "head -c1 /etc/exim4/passwd >/dev/null && echo exim-reads-passwd"
+docker exec $M sh -c 'P="$SMTP_AUTH_PASS"; exim -be "\${if crypteq{$P}{\${extract{2}{:}{\${lookup{$SMTP_AUTH_USER}lsearch{/etc/exim4/passwd}{\$value}fail}}}}{yes}{no}}"; exim -be "\${lookup{$SMTP_AUTH_USER}lsearch{/etc/exim4/passwd}{found}{notfound}}"; printf "%s" "$P" | grep -q "[^A-Za-z0-9]" && echo pass-has-special || echo pass-plain; ls -ld /etc/exim4'
+docker exec $M sh -c 'grep -n "server_condition\|driver\|public_name\|server_advertise" /etc/exim4/conf.d/auth/* 2>/dev/null | head -20; ls /etc/exim4/conf.d/auth/'
