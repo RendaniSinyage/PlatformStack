@@ -1,9 +1,10 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
+INSERT 0 1
 data keys ['access_token', 'expires_at', 'refresh_token', 'token', 'token_type', 'user']
 login 200 ['access_token', 'expires_at', 'refresh_token', 'token', 'token_type', 'user']
 engine_token 200 ['expires', 'token']
 engine sign-in 200 ['expiresAt', 'token']
 me 200 
-spaces/list 404 "{\"json\":{\"defined\":false,\"code\":\"NOT_FOUND\",\"status\":404,\"message\":\"Bot is missing its thread\"}}"
-bots/list 404 "{\"json\":{\"defined\":false,\"code\":\"NOT_FOUND\",\"status\":404,\"message\":\"Bot is missing its thread\"}}"
+spaces/list 200 {"json": {"current": {"id": "26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9", "name": "Sticks", "bots": [{"id": "789f287e-8954-427d-baba-7a3d6bb5d8a8", "spaceId": "26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9", "name": "Lead", "title": "", "description": "Leads the hub's Sticks", "instructions": "You are the hub's le
+bots/list 200 {"json": [{"id": "789f287e-8954-427d-baba-7a3d6bb5d8a8", "spaceId": "26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9", "name": "Lead", "title": "", "description": "Leads the hub's Sticks", "instructions": "You are the hub's lead Stick for the Sticks platform. You work with the platform owner: you answer about 
