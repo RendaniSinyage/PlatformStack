@@ -19,3 +19,6 @@ if t:
         s3, b3 = post("https://platform.usesticks.com/sticks-engine/internal/pulsar/sign-in", {}, {"authorization":"Bearer "+et, "origin":"rakazo://"})
         print("engine sign-in", s3, b3 if not isinstance(b3, dict) else sorted(b3.keys()))
 PY
+M=platform-hub-mail-1
+docker exec $M sh -c 'ls -ld /etc/exim4/tls; grep -c "extract{1}" /etc/exim4/conf.d/auth/10_server_auth'
+docker logs --since 30m platform-app-1 2>&1 | grep -i "engine registration\|sticks-register" | tail -3
