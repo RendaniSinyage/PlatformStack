@@ -1,56 +1,67 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-app=platform-app-worker-1
-IGNITION_ADMIN_EMAIL=set domain=usesticks.com
-ADMIN_EMAIL=unset
---- email queue (last 8)
-ERROR:  column "modified" does not exist
-LINE 1: select modified, data::json->>'status', regexp_replace(coale...
-               ^
---- error log (last 5)
-ERROR:  column "modified" does not exist
-LINE 1: select modified, left(coalesce(data::json->>'method',''),80)...
-               ^
---- hub-mail log
-mail=platform-hub-mail-1
-[0;34mjuvo.app:[0m
-dkim._domainkey.juvo.app. TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAndhmp27OqYoK+X2juuvWxmyVo6TkFQ8SsSUiWruk2oC+nWLj5M5JKpa1ogZqR/RTh2JMZRzfzUCdUCD5sdRRkFs9+WHq/a5o8MrlItVnJCs8xURWyIIfWsslWLnRK8N+jbfnND+hRXG9UIYZRjwwIZ5C04WzdIvO8QMBua+U+mou9CCTIYkJhgneffjLZIdM4RFTb4kEyy/io+JziIKlPCeu+XGLric6EklD9rXBHBWqLqeKFTPqHiI7ZCKJyp6S4XwoS+jMEovQ+aXLz1i8Hlm6kElp8dphn8hMEBA+dprS62d1I+76EyGXxf3WCH0rMIBQyDheNrLFHp5ftb7fGwIDAQAB"
-
-[0;34mrokct.ai:[0m
-dkim._domainkey.rokct.ai. TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmRYWU9kWzojHjQsJ2iiSJezspT0XlkBNr8tRqoCWZ6FhOLxJ3hVgvFdvL3hXGCyT1wTcSp38StVpvCpyBsu8BAO9Ko7hw3b0riq9TNqWs+urPVgu+cypqwNCcncwCSAa5oqw5WRJVTT24uLNA2fBTVZJZv4VIaKDwsKDOfPwtyhMk2ahN8wrK4sjnoH3PMH/JTZpllLEPhkFYAaLUE3649zDM3XImrWKLI4n5Q7dX33oJUsfwqgJn3c078zzeNiXvTDXOwtVS0eiK35Rz6IydP0ATl/odrDYwh6fjP3J6ouDOdvI5iwwUJvo34vv3/QLmx+2qeNDKZKvCTOsdtGcJwIDAQAB"
-
-[0;34msupacharge.school:[0m
-dkim._domainkey.supacharge.school. TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnSd8qBCppnTir3Z3frH8BVFH3dFpc+0y5URerXaX/OKI6ZauxwjooW2295owgf3aIs5CaAGERM9LKNgHW6Y7dhDJkCyt2JZEoxr3xGE3S1v6/cRY4SiULyeBwxeTSVe0Zm+1qf9CoG/sny0K6CpcgskgA76l6aVkN2qcHQ6cJNOx9AREBOBOtcqRofx97mG9MEFMxCnZ4wxAYJlJeCRkR9qWBfFbUsXkyDKpoL2Qcp9lqznK6eH1Vr8JxPe7GZy9ean1X1Qv+GytkhKfMuYCwrVUkWsYM8e2XhYYUtL+cv4Y1opdwAP7+miZv0xA8rFqMj962qbMMryhKKfOFUxkvwIDAQAB"
-
-[0;34musesticks.com:[0m
-dkim._domainkey.usesticks.com. TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxT75e9I3gJcGXyCpXhOLtMAHEsMHWqFDSqdKBwbwf7S6uWZgSWss7iqXVDyD2p+24rA55cNjtJxJJhngfoNCH7muJd8/GtyEgB9L982gD8hinzL9ncp+umQgyRFARF33R8qJU31kTBhxurA/HB8I/8nyNO6xZb4Zpr3DmQsTjZlDC7WloTkqJNEpI2cszroAuyZgQ7ob56/1qY7f0r6zj0Qg/QGtFVoExmWIjAGsLhG8PnrjqkLW6JoVYYLvGH726L51qlVsSqGBtP9n/goY/gS9V+b/VjUFF93us4/bzchphBtNUohQwaL8lr67L+XYmG6s0+aQVsvdnK3qaI3ZiQIDAQAB"
-
-[0;34mcortexagency.co:[0m
-dkim._domainkey.cortexagency.co. TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2NHt4I9b+aP8jhx2beTYSNHce51vHGm1p64lJ/8Ggvqf0LgaU1q9/vGdWvG3UAuwPJg43dQgDxKIapRcEV884L2IES51cuwHQO3+KmYzd3zlkEIMiwSw6BdpcVgbSZTXHZvg2yOcB5rwwRGSu3wLJt8xgHgG4izQquRUHiTKRnxJqMqxeW3J8ehUjPNvP9exssAlGqxRuF08TGXcyAn7F1byB2yghV8Nci19dgCGrrj3jMxde2IfjXTLrFRWyuW5b6rvWWG3rNPw3SR05yxZJurRclwR4tgmShNcBelpqGGfD6qi9SuGdEJzYCoLto0pu//DMWKG0pdXjsDlC0QKGwIDAQAB"
-
-[0;34mSPF (one per sending domain):[0m
-  juvo.app. TXT "v=spf1 a mx ip4:<HOST> ~all"
-  rokct.ai. TXT "v=spf1 a mx ip4:<HOST> ~all"
-  supacharge.school. TXT "v=spf1 a mx ip4:<HOST> ~all"
-  usesticks.com. TXT "v=spf1 a mx ip4:<HOST> ~all"
-  cortexagency.co. TXT "v=spf1 a mx ip4:<HOST> ~all"
-
-[0;34mDMARC (one per sending domain):[0m
-  _dmarc.juvo.app. TXT "v=DMARC1; p=quarantine; rua=mailto:***@gmail.com; fo=1"
-  _dmarc.rokct.ai. TXT "v=DMARC1; p=quarantine; rua=mailto:***@gmail.com; fo=1"
-  _dmarc.supacharge.school. TXT "v=DMARC1; p=quarantine; rua=mailto:***@gmail.com; fo=1"
-  _dmarc.usesticks.com. TXT "v=DMARC1; p=quarantine; rua=mailto:***@gmail.com; fo=1"
-  _dmarc.cortexagency.co. TXT "v=DMARC1; p=quarantine; rua=mailto:***@gmail.com; fo=1"
-
-
-[0;32m========================================[0m
-[0;32m   CONFIGURATION SUMMARY[0m
-[0;32m========================================[0m
-  Hostname:    [0;31m✗ MISMATCH[0m
-  PTR Record:  [0;31m✗ MISMATCH[0m
-  TLS Cert:    [0;32m✓ /etc/exim4/tls/fullchain.pem[0m
-  DKIM Keys:   [0;32m✓ Generated[0m
-  Port 25:     [0;32m✓ OK[0m
-[0;32m========================================[0m
-[0;32mConfiguration Complete.[0m
---- app log link_workspace
+doctype name data 
+Email Template|1
+Error Log|575
+--- hub-mail mainlog
+2026-12-09 05:50:29 unexpected disconnection while reading SMTP command from (WIN-L73S36BBBT9) [80.94.92.183] D=0s
+2026-12-09 05:50:29 no host name found for IP address 80.94.92.183
+2026-12-09 05:50:29 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<***@mail.juvo.app> rejected RCPT <***@yahoo.com>: relay not permitted
+2026-12-09 05:50:29 unexpected disconnection while reading SMTP command from (WIN-L73S36BBBT9) [80.94.92.183] D=0s
+2026-12-09 05:50:30 no host name found for IP address 80.94.92.183
+2026-12-09 05:50:30 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<***@mail.juvo.app> rejected RCPT <***@yahoo.com>: relay not permitted
+2026-12-09 05:50:30 unexpected disconnection while reading SMTP command from (WIN-L73S36BBBT9) [80.94.92.183] D=1s
+2026-12-09 05:50:32 no host name found for IP address 80.94.92.183
+2026-12-09 05:50:32 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<***@mail.juvo.app> rejected RCPT <***@yahoo.com>: relay not permitted
+2026-12-09 05:50:32 unexpected disconnection while reading SMTP command from (WIN-L73S36BBBT9) [80.94.92.183] D=2s
+2026-12-09 05:50:34 no host name found for IP address 80.94.92.183
+2026-12-09 05:50:35 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<***@mail.juvo.app> rejected RCPT <***@yahoo.com>: relay not permitted
+2026-12-09 05:50:35 unexpected disconnection while reading SMTP command from (WIN-L73S36BBBT9) [80.94.92.183] D=2s
+2026-12-09 05:50:36 no host name found for IP address 80.94.92.183
+2026-12-09 05:50:36 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<***@mail.juvo.app> rejected RCPT <***@yahoo.com>: relay not permitted
+2026-12-09 05:50:36 unexpected disconnection while reading SMTP command from (WIN-L73S36BBBT9) [80.94.92.183] D=1s
+2026-12-09 05:50:38 no host name found for IP address 80.94.92.183
+2026-12-09 05:50:38 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<***@mail.juvo.app> rejected RCPT <***@yahoo.com>: relay not permitted
+2026-12-09 05:50:38 unexpected disconnection while reading SMTP command from (WIN-L73S36BBBT9) [80.94.92.183] D=1s
+2026-12-09 05:50:38 no host name found for IP address 80.94.92.183
+2026-12-09 05:50:38 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<***@mail.juvo.app> rejected RCPT <***@yahoo.com>: relay not permitted
+2026-12-09 05:50:38 unexpected disconnection while reading SMTP command from (WIN-L73S36BBBT9) [80.94.92.183] D=0s
+2026-12-09 05:50:39 no host name found for IP address 80.94.92.183
+2026-12-09 05:50:40 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<***@mail.juvo.app> rejected RCPT <***@yahoo.com>: relay not permitted
+2026-12-09 05:50:40 unexpected disconnection while reading SMTP command from (WIN-L73S36BBBT9) [80.94.92.183] D=1s
+2026-12-09 05:50:41 no host name found for IP address 80.94.92.183
+2026-12-09 05:50:41 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<***@mail.juvo.app> rejected RCPT <***@yahoo.com>: relay not permitted
+2026-12-09 05:50:41 unexpected disconnection while reading SMTP command from (WIN-L73S36BBBT9) [80.94.92.183] D=1s
+2026-12-09 05:50:42 no host name found for IP address 80.94.92.183
+2026-12-09 05:50:42 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<***@mail.juvo.app> rejected RCPT <***@yahoo.com>: relay not permitted
+2026-12-09 05:50:42 unexpected disconnection while reading SMTP command from (WIN-L73S36BBBT9) [80.94.92.183] D=1s
+2026-12-09 05:50:44 no host name found for IP address 80.94.92.183
+2026-12-09 05:50:44 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<***@mail.juvo.app> rejected RCPT <***@yahoo.com>: relay not permitted
+2026-12-09 05:50:44 unexpected disconnection while reading SMTP command from (WIN-L73S36BBBT9) [80.94.92.183] D=2s
+2026-12-09 05:50:44 no host name found for IP address 80.94.92.183
+2026-12-09 05:50:44 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<***@mail.juvo.app> rejected RCPT <***@yahoo.com>: relay not permitted
+2026-12-09 05:50:44 unexpected disconnection while reading SMTP command from (WIN-L73S36BBBT9) [80.94.92.183] D=0s
+2026-12-09 05:50:44 no host name found for IP address 80.94.92.183
+2026-12-09 05:50:44 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<***@mail.juvo.app> rejected RCPT <***@yahoo.com>: relay not permitted
+2026-12-09 05:50:44 unexpected disconnection while reading SMTP command from (WIN-L73S36BBBT9) [80.94.92.183] D=0s
+2026-12-09 05:50:45 no host name found for IP address 80.94.92.183
+2026-12-09 05:50:45 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<***@mail.juvo.app> rejected RCPT <***@yahoo.com>: relay not permitted
+2026-12-09 05:50:46 unexpected disconnection while reading SMTP command from (WIN-L73S36BBBT9) [80.94.92.183] D=1s
+2026-12-09 05:50:46 no host name found for IP address 80.94.92.183
+2026-12-09 05:50:47 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<***@mail.juvo.app> rejected RCPT <***@yahoo.com>: relay not permitted
+2026-12-09 05:50:47 unexpected disconnection while reading SMTP command from (WIN-L73S36BBBT9) [80.94.92.183] D=1s
+2026-12-09 05:50:49 no host name found for IP address 80.94.92.183
+2026-12-09 05:50:49 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<***@mail.juvo.app> rejected RCPT <***@yahoo.com>: relay not permitted
+2026-12-09 05:50:49 unexpected disconnection while reading SMTP command from (WIN-L73S36BBBT9) [80.94.92.183] D=1s
+2026-12-09 05:50:50 no host name found for IP address 80.94.92.183
+2026-12-09 05:50:50 H=(WIN-L73S36BBBT9) [80.94.92.183] F=<***@mail.juvo.app> rejected RCPT <***@yahoo.com>: relay not permitted
+2026-12-09 05:50:50 unexpected disconnection while reading SMTP command from (WIN-L73S36BBBT9) [80.94.92.183] D=1s
+2026-12-09 05:51:23 TLS error on connection from mail (mail-qt1-x849.google.com) [172.21.0.1] (cert/key setup: cert=/etc/exim4/tls/fullchain.pem key=/etc/exim4/tls/privkey.pem): Error while reading file.
+2026-12-09 05:53:28 exim 4.96 daemon started: pid=1, -q30m, listening for SMTP on port 25 (IPv6 and IPv4) port 587 (IPv6 and IPv4)
+2026-12-09 05:53:28 Start queue run: pid=496
+2026-12-09 05:53:28 End queue run: pid=496
+2026-12-09 06:02:23 TLS error on connection from 54.146.94.167.censys-scanner.com (www.censys.io) [167.94.146.54] (cert/key setup: cert=/etc/exim4/tls/fullchain.pem key=/etc/exim4/tls/privkey.pem): Error while reading file.
+2026-12-09 06:02:34 TLS error on connection from email-probes.cs.vt.edu [128.173.237.165] (cert/key setup: cert=/etc/exim4/tls/fullchain.pem key=/etc/exim4/tls/privkey.pem): Error while reading file.
+2026-12-09 06:14:22 TLS error on connection from platform-app-1.platform_default [172.21.0.6] (cert/key setup: cert=/etc/exim4/tls/fullchain.pem key=/etc/exim4/tls/privkey.pem): Error while reading file.
+2026-12-09 06:17:14 TLS error on connection from platform-app-1.platform_default [172.21.0.6] (cert/key setup: cert=/etc/exim4/tls/fullchain.pem key=/etc/exim4/tls/privkey.pem): Error while reading file.
+0
