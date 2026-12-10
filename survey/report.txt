@@ -1,6 +1,98 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-data keys ['access_token', 'expires_at', 'refresh_token', 'token', 'token_type', 'user']
-login 200 ['access_token', 'expires_at', 'refresh_token', 'token', 'token_type', 'user']
-engine_token 200 ['expires', 'token']
-engine sign-in 200 ['expiresAt', 'token']
+== engine env names
+GITHUB_APP_PRIVATE_KEY_B64
+STICKS_AUTO_MODELS
+STICKS_GATEWAY_KEY
+STICKS_GATEWAY_URL
+== gateway env names
+GATEWAY_KEY
+GATEWAY_ANTHROPIC_KEY
+GATEWAY_ANTHROPIC_KEY len=106
+172.23.0.2 - - [10/Dec/2026:00:06:34 +0000] "GET /health HTTP/1.1" 200 2 "-" "Python-urllib/3.13" "-"
+172.23.0.2 - - [10/Dec/2026:00:07:33 +0000] "GET /health HTTP/1.1" 200 2 "-" "Python-urllib/3.13" "-"
+172.23.0.2 - - [10/Dec/2026:00:08:33 +0000] "GET /health HTTP/1.1" 200 2 "-" "Python-urllib/3.13" "-"
+172.23.0.2 - - [10/Dec/2026:00:09:33 +0000] "GET /health HTTP/1.1" 200 2 "-" "Python-urllib/3.13" "-"
+172.23.0.2 - - [10/Dec/2026:00:10:33 +0000] "GET /health HTTP/1.1" 200 2 "-" "Python-urllib/3.13" "-"
+172.23.0.2 - - [10/Dec/2026:00:11:33 +0000] "GET /health HTTP/1.1" 200 2 "-" "Python-urllib/3.13" "-"
+172.23.0.2 - - [10/Dec/2026:00:12:33 +0000] "GET /health HTTP/1.1" 200 2 "-" "Python-urllib/3.13" "-"
+172.23.0.2 - - [10/Dec/2026:00:13:33 +0000] "GET /health HTTP/1.1" 200 2 "-" "Python-urllib/3.13" "-"
+172.23.0.2 - - [10/Dec/2026:00:14:33 +0000] "GET /health HTTP/1.1" 200 2 "-" "Python-urllib/3.13" "-"
+172.23.0.2 - - [10/Dec/2026:00:15:33 +0000] "GET /health HTTP/1.1" 200 2 "-" "Python-urllib/3.13" "-"
+172.23.0.2 - - [10/Dec/2026:00:16:33 +0000] "GET /health HTTP/1.1" 200 2 "-" "Python-urllib/3.13" "-"
+172.23.0.2 - - [10/Dec/2026:09:25:18 +0000] "GET /health HTTP/1.1" 200 2 "-" "Python-urllib/3.13" "-"
+172.23.0.2 - - [10/Dec/2026:09:32:17 +0000] "GET /health HTTP/1.1" 200 2 "-" "Python-urllib/3.13" "-"
+172.23.0.2 - - [10/Dec/2026:14:31:24 +0000] "GET /health HTTP/1.1" 200 2 "-" "Python-urllib/3.13" "-"
+172.23.0.2 - - [10/Dec/2026:19:27:20 +0000] "GET /health HTTP/1.1" 200 2 "-" "Python-urllib/3.13" "-"
+== engine logs
+21:57:49.036 INFO  http.request.completed service.name=rakazo-api request.id=c7588e44-11f6-4ebf-8c87-4294eb9ff658 trace.id=b0e437b268754f14d63ea18ac36f218a span.id=f491375b42d81714 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+21:58:04.289 INFO  http.request.completed service.name=rakazo-api request.id=c8c394f4-4fc5-4bfb-a325-451c2ea09ed8 trace.id=872c5cdcf0b16662a984ad0affe6e739 span.id=226f44df203969ba error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+21:58:19.546 INFO  http.request.completed service.name=rakazo-api request.id=65d80cae-a666-401f-bdad-b4383d75f4de trace.id=bc761589b69a317ae48f0cd9282c8bac span.id=b74d4e73573c4b03 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+21:58:34.782 INFO  http.request.completed service.name=rakazo-api request.id=1333efe5-f5bb-4c0b-a1ae-f07d5bb710f6 trace.id=2f3a476ef9e78473b608dcf76c5a2e9e span.id=ed5f7ebc855bc185 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+21:58:50.004 INFO  http.request.completed service.name=rakazo-api request.id=b460d0a1-6073-4612-88c2-b32174dfd00c trace.id=0938ac94f4c0a583b4e21b870864f4a9 span.id=f405999e61dae3b7 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+21:59:05.253 INFO  http.request.completed service.name=rakazo-api request.id=cde14fb8-058a-49c4-a772-6050f27a85fc trace.id=44e1291616394bea0f91948617b3e371 span.id=9b78b2ef2af168e2 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+21:59:20.553 INFO  http.request.completed service.name=rakazo-api request.id=d91bc912-8c65-4922-9350-2b2595afc4f9 trace.id=924934ed40dd629c9f787f0305901770 span.id=a78df0dd2fc1a622 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=4
+21:59:35.788 INFO  http.request.completed service.name=rakazo-api request.id=659ccb26-1e1e-4a7b-b68e-03f3312a5e9c trace.id=4de8cfc63ea7903c4c3b42eb4332657b span.id=3667049d38a03194 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+21:59:51.037 INFO  http.request.completed service.name=rakazo-api request.id=6465a379-f2bf-4287-9cc5-768d2a020aaa trace.id=b48c30113282308e738a7a0cfa56e364 span.id=534992aa41657abd error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+22:00:06.276 INFO  http.request.completed service.name=rakazo-api request.id=20bef22f-fafc-41b9-822e-46c843009369 trace.id=ed9629201f3829565c31507948735ed2 span.id=eb799ffd330108a5 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+22:00:21.531 INFO  http.request.completed service.name=rakazo-api request.id=81c1355d-2fec-432c-bf88-0ee869d3d9b5 trace.id=8c0e326e9f00274147a8a59b17b5d6c6 span.id=1aaaab26c68fd639 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+22:00:36.749 INFO  http.request.completed service.name=rakazo-api request.id=4593b5d8-f206-4370-9d7b-3f4e8fbd8a9e trace.id=8e1a08bf1b4ae6da70ce36cd2af6db7b span.id=eb36cc098dfef418 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+22:00:51.963 INFO  http.request.completed service.name=rakazo-api request.id=8b7b39f3-412d-4448-872a-b000a563dafd trace.id=489cd580c2120d21935946ff4eaacbaa span.id=eda1e03632039540 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+22:01:07.254 INFO  http.request.completed service.name=rakazo-api request.id=edccd195-7b93-4a7b-a6de-0036c4491602 trace.id=d1b2f88fd8beda5e910933bcf2cf4665 span.id=f1c34cd213ec4a5f error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=4
+22:01:22.564 INFO  http.request.completed service.name=rakazo-api request.id=c74e7d94-7933-4233-bf61-cd9809ba70ab trace.id=3da7142967bc08f78396dbac83337a64 span.id=4564564cb18067d0 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+22:01:37.788 INFO  http.request.completed service.name=rakazo-api request.id=bb52e302-007b-43d7-b674-baf2c6e2af94 trace.id=e87077b5c34143dc7bb323f0c3012e72 span.id=7aaa8af86ccedd8e error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=0
+22:01:53.017 INFO  http.request.completed service.name=rakazo-api request.id=463a0cae-b7fe-4545-a91e-54fbc11627b0 trace.id=c0c5e09c6cacf3491e40b09148fccb8f span.id=f475fb0da366acfd error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+22:02:08.249 INFO  http.request.completed service.name=rakazo-api request.id=b08f2919-3153-483d-b7d0-7b55f1c5268d trace.id=123837025b03c7f70522c8201583a7ce span.id=72e56704e076e42d error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+22:02:23.488 INFO  http.request.completed service.name=rakazo-api request.id=cb6c10c9-b607-419b-b2b2-3adebdff1a0b trace.id=ce311df20264596d1463c967111e2703 span.id=715b682c40b4ff99 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+22:02:38.703 INFO  http.request.completed service.name=rakazo-api request.id=adce34b7-a19c-4972-b0c8-99e073603ff2 trace.id=79b69872698a55a716dcb25c006fa263 span.id=094cb643c8449eab error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+22:02:53.956 INFO  http.request.completed service.name=rakazo-api request.id=79b2e6a3-6d40-4b29-8bdc-aaf1b66827e2 trace.id=c595af246ddee2e3ebb3c62db6d4a2bb span.id=5dfc782f5b514b64 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=4
+22:03:09.197 INFO  http.request.completed service.name=rakazo-api request.id=7f593d1a-f1bc-468c-b19a-5e2d36fb3bf1 trace.id=d2482992b461ddafc1ce24f1d8c2a9ca span.id=9a316ac0332822a7 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+22:03:24.457 INFO  http.request.completed service.name=rakazo-api request.id=662e15c4-40f6-428c-b50d-e6e95832e53d trace.id=ee24f72773d2c7e94745448194ae61bb span.id=c2518f967b75e11c error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+22:03:39.699 INFO  http.request.completed service.name=rakazo-api request.id=c975fdd9-204d-41e5-bc09-69c19c1626d0 trace.id=858f2ea1bc64697cba2fd7ae9f6caa4f span.id=269a2455269b76cd error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+22:03:54.941 INFO  http.request.completed service.name=rakazo-api request.id=63875b6b-3446-4cef-ab1d-2874cdf1316c trace.id=9fa1061d99204fc67d064827347d861f span.id=1d879bc31619daae error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+22:04:10.271 INFO  http.request.completed service.name=rakazo-api request.id=ab2563ed-c935-4f4a-b7ba-b29b44b284bb trace.id=742186dbf06d9202a499bc34aecf58bf span.id=c3e6866ba2be1ffe error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+22:04:25.495 INFO  http.request.completed service.name=rakazo-api request.id=627be811-4f4c-4ebf-9070-4c82836c40b5 trace.id=b935a7f13a2ed0ecb149fb4625669d4d span.id=257078a9e49e7869 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+22:04:40.795 INFO  http.request.completed service.name=rakazo-api request.id=4b756bc3-9442-4309-8c15-93bfdd0321fd trace.id=b64ba40b974e077e1c984fa2e16fa0c3 span.id=8f123f930e2d753c error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+22:04:56.015 INFO  http.request.completed service.name=rakazo-api request.id=de9ac49f-b398-4ff0-b600-ccc16a78e227 trace.id=507a6a6f27fda7a7556b07c58fbaf27b span.id=60761f4b482e67f4 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+22:05:11.242 INFO  http.request.completed service.name=rakazo-api request.id=e34823ad-260f-45fe-bdd6-5b542c9e2587 trace.id=b01edfd04a5bd27dd494f6a7e9cd03dd span.id=a612784f6adc118f error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+== lead
+789f287e-8954-427d-baba-7a3d6bb5d8a8
+messages 0 / other-bot-avg 4
+threads 1 / other-bot-avg 1
+agent_homes 0 / other-bot-avg 0
+computer_execution_leases 0 / other-bot-avg 0
+bot_mcp_servers 0 / other-bot-avg 0
+scratchpad_items 0 / other-bot-avg 0
+messaging_identities 0 / other-bot-avg 0
+mcp_oauth_sessions 0 / other-bot-avg 0
+browser_profiles 0 / other-bot-avg 0
+chat_group_members 0 / other-bot-avg 0
+messaging_link_codes 0 / other-bot-avg 0
+cloud_agents 0 / other-bot-avg 0
+computer_updates 0 / other-bot-avg 0
+runs 6 / other-bot-avg 6
+routines 2 / other-bot-avg 2
+events 16 / other-bot-avg 16
+memory_documents 0 / other-bot-avg 0
+bot_secrets 0 / other-bot-avg 0
+taught_skills 0 / other-bot-avg 0
+tasks 6 / other-bot-avg 6
+external_conversations 0 / other-bot-avg 0
+steering_messages 2 / other-bot-avg 2
+usage_records 0 / other-bot-avg 0
+artifacts 0 / other-bot-avg 0
+messaging_installations 0 / other-bot-avg 0
+agent_imports 0 / other-bot-avg 0
+messaging_install_sessions 0 / other-bot-avg 0
+purchases 0 / other-bot-avg 0
+feedback_reports 0 / other-bot-avg 0
+pages 0 / other-bot-avg 0
+payments 0 / other-bot-avg 0
+bot_email_addresses 0 / other-bot-avg 0
+bot_email_messages 0 / other-bot-avg 0
+bot_email_sends 0 / other-bot-avg 0
+vault_credential_bots 0 / other-bot-avg 0
+meeting_sessions 0 / other-bot-avg 0
+meeting_calendar_rules 0 / other-bot-avg 0
+meeting_calendar_authorizations 0 / other-bot-avg 0
+2026-12-09T19:45:30.865091612Z
