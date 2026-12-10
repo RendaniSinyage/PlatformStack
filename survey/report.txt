@@ -1,6 +1,5 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-Traceback (most recent call last):
-  File "<stdin>", line 10, in <module>
-AttributeError: 'NoneType' object has no attribute 'get'
-SSH_EXIT=1
+login 200 {'data': {'token': 'CAhCESwHKAGz63TyWXcc5nmscyL_R1BkZLlrVpT0mrE', 'user': 'Administrator', 'access_token': '76fc4eb2db2523a75b8e0980c076453f:98oB62qxa6Wgd3nMjm5BPeDYu1b5Rqt8v_0eB6T6PVE', 'refresh_toke
+/api/resource/Company 200 {"data": []}
+/api/v1/resource/Company 404 "{\"error\": \"not found\"}"
