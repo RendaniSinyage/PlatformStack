@@ -25,7 +25,10 @@ if [ "$(id -u)" = 0 ]; then
     setpriv --reuid=sticks --regid=sticks --clear-groups --reset-env \
       env SANDBOX_HOME_ROOT="$data/home/sticks" SANDBOX_SOCKET=/run/sticks/sandbox.sock node "$helper" &
     i=0
-    while [ ! -S /run/sticks/sandbox.sock ] && [ "$i" -lt 50 ]; do sleep 0.2; i=$((i + 1)); done
+    while [ ! -S /run/sticks/sandbox.sock ] && [ "$i" -lt 50 ]; do
+      sleep 0.2
+      i=$((i + 1))
+    done
     if [ -S /run/sticks/sandbox.sock ]; then
       chown node:node /run/sticks/sandbox.sock
       export STICKS_COMPUTER=helper STICKS_SANDBOX_SOCKET=/run/sticks/sandbox.sock
