@@ -1,4 +1,4 @@
-#!/bin/bash
-docker exec sticks-engine-postgres-1 sh -c 'pg_dump -U postgres -d sticks_shared --data-only 2>/dev/null | grep -n "9b46ca6d9354" | cut -c1-300 | head -10'
-docker exec sticks-engine-postgres-1 sh -c 'pg_dump -U postgres -d sticks_shared --data-only 2>/dev/null | grep -B2 -m3 "9b46ca6d9354" | grep "^COPY" | head'
-docker logs --since 30m rokct-sticks-engine 2>&1 | grep -E "ENOTFOUND" | head -1 | grep -oE "(url|host|baseUrl|stack)[^ ]*=[^ ]{0,300}" | head
+#!/usr/bin/env bash
+docker logs --since 40m rokct-sticks-engine 2>&1 | grep -iE "model|gateway|provider|ENOTFOUND" | grep -viE "token|key=" | tail -25
+docker exec -i sticks-engine-postgres-1 psql -U postgres -d sticks_shared -Atc "select table_name from information_schema.tables where table_name ilike '%model%'" 2>&1
+docker exec rokct-sticks-engine sh -c 'env | grep -E "^(PI_DEFAULT|STICKS_GATEWAY_URL|STICKS_AUTO)" ; ls /data/secrets' 2>&1
