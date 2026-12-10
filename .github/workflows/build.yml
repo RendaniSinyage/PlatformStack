@@ -715,7 +715,9 @@ jobs:
           fi
           # The hub owner's email for their Sticks profile (sticks-server #210): ADMIN_EMAIL -> engine-hub.env.
           if [ -f "$ENV_FILE" ]; then
-            printf 'HUB_ADMIN_EMAIL=%s\n' "$(grep -E '^ADMIN_EMAIL=' "$ENV_FILE" | tail -1 | cut -d= -f2- | sed 's/\r$//; s/^"\(.*\)"$/\1/')" \
+            { printf 'HUB_ADMIN_EMAIL=%s\n' "$(grep -E '^ADMIN_EMAIL=' "$ENV_FILE" | tail -1 | cut -d= -f2- | sed 's/\r$//; s/^"\(.*\)"$/\1/')"
+              # The hub's site for the Operator brief (sticks-server #220): PLATFORM_DOMAIN -> STICKS_HUB_SITE.
+              printf 'STICKS_HUB_SITE=%s\n' "$(grep -E '^PLATFORM_DOMAIN=' "$ENV_FILE" | tail -1 | cut -d= -f2- | sed 's/\r$//; s/^"\(.*\)"$/\1/')"; } \
               | RUN "umask 077; cat > /home/frappe/PlatformStack/platform/engine-hub.env"
             echo "✅ Hub admin email copied for the engine"
           fi
