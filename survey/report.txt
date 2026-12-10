@@ -1,9 +1,9 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-id spaceId botId threadId taskId userId status trigger modelProvider modelId error leaseOwner leaseFence leaseExpiresAt checkpoint clientNonce startedAt completedAt createdAt updatedAt sourceMessageId routineId botOutcomeReturnedAt messagingMirroredAt thinkingLevel modelPinned retryOfRunId wakeAt firstResponseAt lateSince groupReplyOptional computerUseStartedAt delegatedFromRunId promptVersion 
-cmxg37oee000001ofvzegiwkb|26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9|789f287e-8954-427d-baba-7a3d6bb5d8a8|3a79d913-bf5c-47e7-95ed-ade78787c5c0|cmxg37od78fdarip58ddhravi|hub/Administrator|failed|routine|||Bot has no computer||8|||||2026-12-09 12:14:52.731|2026-12-09 12:11:23.079|2026-12-09 12:14:52.734||ffc774ed-6e3e-4aca-bf2b-9b575df8c213||||f|||||f|||
-cmxgmfll0000001lrapr07jjy|26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9|789f287e-8954-427d-baba-7a3d6bb5d8a8|3a79d913-bf5c-47e7-95ed-ade78787c5c0|cmxgmflktyvij4ovgqdrg91ut|hub/Administrator|failed|user|||Bot has no computer||8|||send:cmxgmflk8yvii4ovgrbgv9hkc||2026-12-09 21:12:14.416|2026-12-09 21:09:25.38|2026-12-09 21:12:14.423|cmxgmflk8yvii4ovgrbgv9hkc|||||f|||||f|||
-cmxgmj82x000f01lrf1x7azul|26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9|789f287e-8954-427d-baba-7a3d6bb5d8a8|3a79d913-bf5c-47e7-95ed-ade78787c5c0|cmxgmj82syvir4ovgftev6arm|hub/Administrator|failed|follow_up|||Bot has no computer||8|||||2026-12-09 21:15:14.396|2026-12-09 21:12:14.505|2026-12-09 21:15:14.396|cmxgmh37gyvil4ovgd0xinq2k|||||f|||||f|||
-cmxgmn2wt000p01lrho5orudp|26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9|789f287e-8954-427d-baba-7a3d6bb5d8a8|3a79d913-bf5c-47e7-95ed-ade78787c5c0|cmxgmn2wqyviv4ovgbzwx979n|hub/Administrator|failed|follow_up|||Bot has no computer||8|||||2026-12-09 21:18:44.48|2026-12-09 21:15:14.429|2026-12-09 21:18:44.481|cmxgmkeptyvis4ovgvp7idv0m|||||f|||||f|||
-cmxh8lo49000y01lrmbkjfol5|26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9|789f287e-8954-427d-baba-7a3d6bb5d8a8|3a79d913-bf5c-47e7-95ed-ade78787c5c0|cmxh8lo2yyvix4ovg3f9q78fp|hub/Administrator|failed|routine|||Bot has no computer||8|||routine-timer:b06ba600-030f-48ba-865b-e3ed123d511b:2026-12-10T07:30:00.000Z||2026-12-10 07:33:18.805|2026-12-10 07:30:00.153|2026-12-10 07:33:18.806||b06ba600-030f-48ba-865b-e3ed123d511b||||f|||||f|||
-cmxhuhxqm001701lrji6q5oh1|26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9|789f287e-8954-427d-baba-7a3d6bb5d8a8|3a79d913-bf5c-47e7-95ed-ade78787c5c0|cmxhuhxqiyvj14ovg1b9b3flj|hub/Administrator|failed|user|||Bot has no computer||8|||send:cmxhuhxpxyvj04ovgll5lqsrq||2026-12-10 17:46:23.173|2026-12-10 17:42:57.55|2026-12-10 17:46:23.174|cmxhuhxpxyvj04ovgll5lqsrq|||||f|||||f|||
+computers:
+bots without computer:
+1
+1
+SANDBOX_SUPERVISOR_TOKEN
+/var/lib/docker/volumes/sticks-engine_sticks-engine-data/_data->/data 
+rakazo-supervisor-1
