@@ -20,6 +20,7 @@
 # The build context is a staged folder (platform/scripts/build_pulsar_images.sh makes it):
 #   framework/          RokctAI/core pulsar/ (the pulsar package, services/), no tests
 #   sdk/<repo>/<pkg>/pulsar   every SDK package of every repo, no tests
+#   plugins/plugins/<id>/pulsar   every RokctAI/plugins plugin (PULSAR_PLUGINS_ROOT), no tests
 #
 #   platform/scripts/build_pulsar_images.sh            # builds pulsar-hub and pulsar-tenant
 #
@@ -40,7 +41,7 @@ ARG PULSAR_VERSION=""
 ARG PULSAR_COMMIT=""
 ENV PULSAR_VERSION=${PULSAR_VERSION} PULSAR_COMMIT=${PULSAR_COMMIT}
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
-    PULSAR_HOME=/opt/pulsar IGNITION_ROOT=/srv/pulsar PULSAR_SDK_ROOT=/opt/pulsar/sdk \
+    PULSAR_HOME=/opt/pulsar IGNITION_ROOT=/srv/pulsar PULSAR_SDK_ROOT=/opt/pulsar/sdk PULSAR_PLUGINS_ROOT=/opt/pulsar/plugins \
     PYTHONPATH=/opt/pulsar/framework
 RUN groupadd --system pulsar && useradd --system --gid pulsar --home-dir /srv/pulsar --shell /usr/sbin/nologin pulsar
 COPY framework/pulsar/requirements.txt framework/pulsar/requirements-extras.txt /tmp/req/
@@ -50,6 +51,7 @@ RUN if ls /tmp/wheels/*.whl >/dev/null 2>&1; then src="--no-index --find-links /
     pip install --no-cache-dir $src -r /tmp/req/requirements.txt -r /tmp/req/requirements-extras.txt && rm -rf /tmp/req /tmp/wheels
 COPY --chown=root:root framework/ /opt/pulsar/framework/
 COPY --chown=root:root sdk/ /opt/pulsar/sdk/
+COPY --chown=root:root plugins/ /opt/pulsar/plugins/
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/pulsar-entrypoint
 RUN mkdir -p /srv/pulsar && chown pulsar:pulsar /srv/pulsar \
     && python -c "import pulsar.ignition.cli, pulsar.http_api" \
