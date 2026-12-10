@@ -7,7 +7,7 @@ def req(url, body=None, h={}):
         with urllib.request.urlopen(r, timeout=20) as f: return f.status, json.loads(f.read() or b"{}")
     except urllib.error.HTTPError as e: return e.code, (e.read()[:300]).decode(errors="replace")
 s, b = req("https://platform.usesticks.com/api/method/login", {"usr": os.environ["IGNITION_ADMIN_EMAIL"], "pwd": os.environ["IGNITION_ADMIN_PASSWORD"]})
-m = b.get("message") if isinstance(b, dict) else b
+print("login", s, str(b)[:200].replace(os.environ["IGNITION_ADMIN_PASSWORD"],"x")); m = b.get("message") or b if isinstance(b, dict) else {}
 m = m.get("data", m) if isinstance(m, dict) else m
 t = m.get("token")
 H = {"authorization": "Bearer "+t}
