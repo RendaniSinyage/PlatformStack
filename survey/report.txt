@@ -1,7 +1,7 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-error=Error: No prompt definitions found
-error.fingerprint=["run.failed","anthropic","unclassified","none"] error=Error: getaddrinfo ENOTFOUND 9b46ca6d9354
-error.reported=true error=Error: No prompt definitions found
-|stopped
-2c9e9451b03c
+633:cmxi6phqc000001nyk8lag161	26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9	789f287e-8954-427d-baba-7a3d6bb5d8a8	3a79d913-bf5c-47e7-95ed-ade78787c5c0	cmxi6phpzzttmd3erumt4bxdw	hub/Administrator	failed	user	anthropic	claude-sonnet-5	getaddrinfo ENOTFOUND 9b46ca6d9354	\N	5	\N	\N	send:cmxi6phpezttld3erzh35xfc0	
+634:cmxi6rmey000701ny7ziuqt4i	26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9	789f287e-8954-427d-baba-7a3d6bb5d8a8	3a79d913-bf5c-47e7-95ed-ade78787c5c0	cmxi6rmesztttd3erm3l1h1rb	hub/Administrator	failed	follow_up	anthropic	claude-sonnet-5	getaddrinfo ENOTFOUND 9b46ca6d9354	\N	1	\N	\N	\N	2026-12-10 23:26:25.12	
+695:cmxi6rlyc000601nyb6wu6lxt	cmxi6phqc000001nyk8lag161	5	failed	getaddrinfo ENOTFOUND 9b46ca6d9354	2026-12-10 23:26:24.228	2026-12-10 23:26:24.763
+696:cmxi6rmpq000801nyugr09t9p	cmxi6rmey000701ny7ziuqt4i	1	failed	getaddrinfo ENOTFOUND 9b46ca6d9354	2026-12-10 23:26:25.214	2026-12-10 23:26:25.421
+1703:hub	http://9b46ca6d9354:8001	2026-12-10 23:04:52.785397+00
