@@ -10,7 +10,7 @@ B="https://platform.usesticks.com"
 s, b = req(B+"/api/method/login", {"usr": os.environ["IGNITION_ADMIN_EMAIL"], "pwd": os.environ["IGNITION_ADMIN_PASSWORD"]})
 t = ((b.get("message") or b).get("data") or {}).get("token")
 H = {"authorization": "Bearer "+t}
-q = urllib.parse.urlencode({"fields": json.dumps(["name","creation","method","error"]), "filters": json.dumps([["creation",">","2026-12-09 18:30:00"],["creation","<","2026-12-09 20:30:00"]]), "limit_page_length": 50, "order_by": "creation asc"})
+q = urllib.parse.urlencode({"fields": json.dumps(["name","creation","method","error"]), "filters": json.dumps([["creation",">","2026-12-09 00:00:00"],["creation","<","2026-12-10 23:59:00"]]), "limit_page_length": 50, "order_by": "creation asc"})
 s, b = req(B+"/api/resource/Error%20Log?"+q, None, H)
 rows = b.get("data", []) if isinstance(b, dict) else []
 print("errors 18:30-20:30Z:", s, len(rows))
