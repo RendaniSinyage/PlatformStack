@@ -1,21 +1,8 @@
 #!/bin/bash
-docker exec -i $(docker ps --format "{{.Names}}" | grep -E "^platform-app-[0-9]+$" | head -1) python3 - <<'PY'
-import os, json, urllib.request
-def post(url, body, h={}):
-    r = urllib.request.Request(url, json.dumps(body).encode(), {"content-type":"application/json", **h})
-    try:
-        with urllib.request.urlopen(r, timeout=20) as f: return f.status, json.loads(f.read() or b"{}")
-    except urllib.error.HTTPError as e: return e.code, (e.read()[:300]).decode(errors="replace")
-s, b = post("https://platform.usesticks.com/api/method/login", {"usr": os.environ["IGNITION_ADMIN_EMAIL"], "pwd": os.environ["IGNITION_ADMIN_PASSWORD"]})
-m = b.get("message") if isinstance(b, dict) and isinstance(b.get("message"), dict) else b
-if isinstance(m, dict) and isinstance(m.get("data"), dict): print("data keys", sorted(m["data"].keys())); m = m["data"]
-print("login", s, sorted(m.keys()) if isinstance(m, dict) else m)
-t = m.get("token") if isinstance(m, dict) else None
-if t:
-    s2, b2 = post("https://platform.usesticks.com/api/v1/method/rokct.platform.api", {"cmd":"api.sticks.engine_token","payload":{}}, {"authorization":"Bearer "+t})
-    print("engine_token", s2, sorted((b2.get("message") or b2).keys()) if isinstance(b2, dict) else b2)
-    et = (b2.get("message") or b2).get("token") if isinstance(b2, dict) else None
-    if et:
-        s3, b3 = post("https://platform.usesticks.com/sticks-engine/internal/pulsar/sign-in", {}, {"authorization":"Bearer "+et, "origin":"rakazo://"})
-        print("engine sign-in", s3, b3 if not isinstance(b3, dict) else sorted(b3.keys()))
-PY
+echo "== engine env names"; docker exec rokct-sticks-engine env | cut -d= -f1 | grep -iE "GATEWAY|MODEL|AUTO|KEY" | sort
+echo "== gateway env names"; for c in $(docker ps --format "{{.Names}}" | grep -i gateway); do docker exec $c env | cut -d= -f1 | grep -iE "KEY|URL|PORT" ; docker exec $c sh -c 'for v in $(env|cut -d= -f1|grep -i ANTHROPIC); do eval x=\$$v; echo "$v len=${#x}"; done'; docker logs --tail 15 $c 2>&1 | cut -c1-200; done
+echo "== engine logs"; docker logs --since 30m rokct-sticks-engine 2>&1 | grep -iE "error|fail|gateway|model" | tail -30 | cut -c1-300
+Q="docker exec sticks-engine-postgres-1 psql -U postgres -d sticks_shared -Atc"
+echo "== lead"; $Q "select id from bots where \"spawnKey\"='sticks-hub-lead'"
+for t in $($Q "select table_name from information_schema.columns where column_name='botId' and table_schema='public'"); do echo "$t $($Q "select count(*) from \"$t\" b where \"botId\" in (select id from bots where \"spawnKey\"='sticks-hub-lead')") / other-bot-avg $($Q "select count(*) from \"$t\"")"; done
+docker inspect rokct-sticks-engine --format '{{.Created}}'
