@@ -1,7 +1,18 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-633:cmxi6phqc000001nyk8lag161	26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9	789f287e-8954-427d-baba-7a3d6bb5d8a8	3a79d913-bf5c-47e7-95ed-ade78787c5c0	cmxi6phpzzttmd3erumt4bxdw	hub/Administrator	failed	user	anthropic	claude-sonnet-5	getaddrinfo ENOTFOUND 9b46ca6d9354	\N	5	\N	\N	send:cmxi6phpezttld3erzh35xfc0	
-634:cmxi6rmey000701ny7ziuqt4i	26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9	789f287e-8954-427d-baba-7a3d6bb5d8a8	3a79d913-bf5c-47e7-95ed-ade78787c5c0	cmxi6rmesztttd3erm3l1h1rb	hub/Administrator	failed	follow_up	anthropic	claude-sonnet-5	getaddrinfo ENOTFOUND 9b46ca6d9354	\N	1	\N	\N	\N	2026-12-10 23:26:25.12	
-695:cmxi6rlyc000601nyb6wu6lxt	cmxi6phqc000001nyk8lag161	5	failed	getaddrinfo ENOTFOUND 9b46ca6d9354	2026-12-10 23:26:24.228	2026-12-10 23:26:24.763
-696:cmxi6rmpq000801nyugr09t9p	cmxi6rmey000701ny7ziuqt4i	1	failed	getaddrinfo ENOTFOUND 9b46ca6d9354	2026-12-10 23:26:25.214	2026-12-10 23:26:25.421
-1703:hub	http://9b46ca6d9354:8001	2026-12-10 23:04:52.785397+00
+23:08:25.199 ERROR database access without a tenant or system context service.name=rakazo-api model=Run operation=findMany error=Error: Run.findMany ran outside runAsTenant/runAsSystem
+23:08:25.211 ERROR database access without a tenant or system context service.name=rakazo-api model=Routine operation=findMany error=Error: Routine.findMany ran outside runAsTenant/runAsSystem
+23:08:25.214 ERROR database access without a tenant or system context service.name=rakazo-api model=Run operation=findFirst error=Error: Run.findFirst ran outside runAsTenant/runAsSystem
+23:08:25.214 ERROR database access without a tenant or system context service.name=rakazo-api model=Routine operation=findFirst error=Error: Routine.findFirst ran outside runAsTenant/runAsSystem
+23:08:25.349 ERROR database access without a tenant or system context service.name=rakazo-api model=Run operation=count error=Error: Run.count ran outside runAsTenant/runAsSystem
+23:26:24.862 ERROR run.failed service.name=rakazo-api request.id=c8dfa2ff-c229-4d18-a261-f566363d6902 trace.id=0a42f53b12868ff710318acec55ef00f span.id=cf006a9897093989 user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 job.id=f8e046f0-b7a1-42e8-a95f-fee4512dd205 job.type=run.continue run.id=cmxi6phqc000001nyk8lag161 parent.span.id=b80875a00285e9ba bot.id=789f287e-8954-427d-baba-7a3d6bb5d8a8 thread.id=3a79d913-bf5c-47e7-95ed-ade78787c5c0 run.trigger=user run.outcome=failed model.provider=anthropic model.id=claude-sonnet-5 error.fingerprint=["run.failed","anthropic","unclassified","none"] error=Error: getaddrinfo ENOTFOUND 9b46ca6d9354
+23:26:25.451 ERROR run.failed service.name=rakazo-api request.id=c8dfa2ff-c229-4d18-a261-f566363d6902 trace.id=0a42f53b12868ff710318acec55ef00f span.id=f43e8147a0126245 user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 job.id=8f94b034-c66d-4203-9bfd-87262063a0b2 job.type=run.continue run.id=cmxi6rmey000701ny7ziuqt4i parent.span.id=cf006a9897093989 bot.id=789f287e-8954-427d-baba-7a3d6bb5d8a8 thread.id=3a79d913-bf5c-47e7-95ed-ade78787c5c0 run.trigger=follow_up error.reported=true run.outcome=failed model.provider=anthropic model.id=claude-sonnet-5 error.fingerprint=["run.failed","anthropic","unclassified","none"] error=Error: getaddrinfo ENOTFOUND 9b46ca6d9354
+space_model_preferences
+user_model_credentials
+model_credit_accounts
+model_credit_lots
+model_credit_entries
+space_model_role_choices
+user_model_role_choices
+user_model_preferences
+model_oauth_sessions
