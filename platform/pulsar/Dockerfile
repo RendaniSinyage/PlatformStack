@@ -107,13 +107,17 @@ ENV PULSAR_ROLE=tenant PULSAR_PRODUCT=drone
 # seperately"). One engine serves every tenant on the server as its own organization; Pulsar dockers point their
 # sites' /sticks-engine/ at it. Postgres stays outside (STICKS_DB_*). No other image carries the engine.
 FROM node:24-bookworm-slim AS sticks-engine-docker
+# The Stick computer tools (sticks-server docker/Dockerfile base stage, no browser yet) and the sandbox user.
 # hadolint ignore=DL3008
-RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client && rm -rf /var/lib/apt/lists/* \
+RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client \
+      bash ca-certificates curl file git jq poppler-utils procps python3 python3-openpyxl ripgrep sqlite3 unzip \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --system sticks && useradd --system --gid sticks --home-dir /data/home/sticks --shell /bin/bash sticks \
     && mkdir -p /data && chown node:node /data
 COPY --from=sticks-engine --chown=root:root /opt/sticks /opt/sticks
 COPY --chmod=0755 sticks-engine-entrypoint.sh /usr/local/bin/sticks-engine-entrypoint
 ENV STICKS_ENGINE=/opt/sticks/build/up/apps/sticks-engine/dist/sticks-engine.mjs API_PORT=3100 STICKS_DATA=/data
-USER node
+# Starts as root to launch the sandbox helper as `sticks`; the entrypoint then runs the engine as node.
 VOLUME ["/data"]
 EXPOSE 3100
 HEALTHCHECK --interval=15s --timeout=5s --start-period=60s --retries=5 \

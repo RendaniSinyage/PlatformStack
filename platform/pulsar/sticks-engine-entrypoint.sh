@@ -11,6 +11,35 @@
 #   STICKS_ENGINE_URL                   default http://sticks-engine:3100 (how Pulsar dockers reach it)
 # Secrets are made once and kept on the volume at /data/secrets.
 set -eu
+# Stick computers (sticks-server brief task 15/16, 2026-12-10: runs failed "Bot has no computer"). Started as root:
+# the sandbox helper runs as its own user `sticks` in /data/home/sticks, its socket is handed to the engine's user
+# (node), then this script runs again as node. Commands from Sticks never run as the engine's user, so they cannot
+# read /data/secrets. Without the helper bundle (an older engine pin) the engine starts as before, with no computers.
+if [ "$(id -u)" = 0 ]; then
+  data="${STICKS_DATA:-/data}"
+  helper="$(dirname "${STICKS_ENGINE:-/nonexistent}")/sticks-sandbox.mjs"
+  mkdir -p "$data/secrets" "$data/home/sticks" /run/sticks
+  chown node:node "$data" "$data/secrets" && chmod 755 "$data" && chmod 700 "$data/secrets"
+  chown sticks:sticks "$data/home/sticks" /run/sticks && chmod 711 /run/sticks
+  if [ -f "$helper" ]; then
+    setpriv --reuid=sticks --regid=sticks --clear-groups --reset-env \
+      env SANDBOX_HOME_ROOT="$data/home/sticks" SANDBOX_SOCKET=/run/sticks/sandbox.sock node "$helper" &
+    i=0
+    while [ ! -S /run/sticks/sandbox.sock ] && [ "$i" -lt 50 ]; do
+      sleep 0.2
+      i=$((i + 1))
+    done
+    if [ -S /run/sticks/sandbox.sock ]; then
+      chown node:node /run/sticks/sandbox.sock
+      export STICKS_COMPUTER=helper STICKS_SANDBOX_SOCKET=/run/sticks/sandbox.sock
+    else
+      echo "sandbox helper did not start: Sticks have no computers" >&2
+    fi
+  else
+    echo "no sandbox helper in this engine build ($helper): Sticks have no computers" >&2
+  fi
+  exec setpriv --reuid=node --regid=node --init-groups "$0" "$@"
+fi
 DATA="${STICKS_DATA:-/data}"
 sec="$DATA/secrets"
 mkdir -p "$sec"
