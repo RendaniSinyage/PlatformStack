@@ -36,7 +36,7 @@ fi
   echo "no core checkout at $SRC/core" >&2
   exit 1
 }
-mkdir -p "$STAGE/framework" "$STAGE/sdk"
+mkdir -p "$STAGE/framework" "$STAGE/sdk" "$STAGE/plugins/plugins"
 copy() { # copy a pulsar/ folder without tests, caches or bytecode
   mkdir -p "$2"
   tar -C "$1" --exclude='frappe' --exclude='__pycache__' --exclude='*.pyc' --exclude='tests' --exclude='cmds_tests' -cf - . | tar -C "$2" -xf -
@@ -54,6 +54,18 @@ for repo in $REPOS; do
     copy "$pkg" "$STAGE/sdk/$rel"
   done
 done
+# Plugins (RokctAI/plugins): each plugins/<id>/pulsar goes to plugins/plugins/<id>/pulsar, read through
+# PULSAR_PLUGINS_ROOT (core sdk_cmds_v16.cmd_files). Folders starting with _ (the template) are skipped.
+if [ -d "$SRC/plugins/plugins" ]; then
+  for pkg in "$SRC/plugins/plugins"/*/pulsar; do
+    [ -d "$pkg" ] || continue
+    id="$(basename "$(dirname "$pkg")")"
+    case "$id" in _*) continue ;; esac
+    copy "$pkg" "$STAGE/plugins/plugins/$id/pulsar"
+  done
+else
+  echo "skip plugins (no checkout)"
+fi
 # Pulsar never depends on frappe/: nothing named frappe/ is staged, and no staged module may import frappe.
 # refuse a stage that holds a frappe/ folder or really imports frappe (parsed, so a docstring that says
 # "from frappe.session" is not an import)

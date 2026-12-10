@@ -298,9 +298,9 @@ jobs:
         run: |
           set -eu
           mkdir -p pulsar-src
-          for r in core control pay corporate zones agent hardware productivity commerce designer Users; do
+          for r in core control pay corporate zones agent hardware productivity commerce designer Users plugins; do
             git -c "http.extraHeader=Authorization: Basic $(printf 'x-access-token:%s' "$GIT_TOKEN" | base64 -w0)" \
-              clone -q --depth 1 "https://github.com/RokctAI/$r" "pulsar-src/$r" || { [ "$r" = core ] && exit 1; echo "skip $r"; }
+              clone -q --depth 1 "https://github.com/RokctAI/$r" "pulsar-src/$r" || { { [ "$r" = core ] || [ "$r" = plugins ]; } && exit 1; echo "skip $r"; }
           done
           # the core commit goes into the image (PULSAR_COMMIT) so every error names the code it ran
           echo "core_sha=$(git -C pulsar-src/core rev-parse --short=12 HEAD)" >> "$GITHUB_OUTPUT"
@@ -1036,9 +1036,9 @@ jobs:
         run: |
           set -eu
           mkdir -p pulsar-src
-          for r in core control pay corporate zones agent hardware productivity commerce designer Users; do
+          for r in core control pay corporate zones agent hardware productivity commerce designer Users plugins; do
             git -c "http.extraHeader=Authorization: Basic $(printf 'x-access-token:%s' "$GIT_TOKEN" | base64 -w0)" \
-              clone -q --depth 1 "https://github.com/RokctAI/$r" "pulsar-src/$r" || { [ "$r" = core ] && exit 1; echo "skip $r"; }
+              clone -q --depth 1 "https://github.com/RokctAI/$r" "pulsar-src/$r" || { { [ "$r" = core ] || [ "$r" = plugins ]; } && exit 1; echo "skip $r"; }
           done
           # the core commit goes into the image (PULSAR_COMMIT) so every error names the code it ran
           echo "core_sha=$(git -C pulsar-src/core rev-parse --short=12 HEAD)" >> "$GITHUB_OUTPUT"
