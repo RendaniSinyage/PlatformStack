@@ -58,7 +58,14 @@ services:
       # The hub is its own Sticks tenant, so its admin can sign in to the Sticks app (core registers it at start).
       STICKS_TENANT: hub
       STICKS_TENANT_SITE: ${SITE_NAME:-platform.usesticks.com}
-      STICKS_TENANT_COMPANY: Sticks
+      STICKS_TENANT_COMPANY: Sticks Platforms
+      # The hub's own company (Ray 2026-12-10: "Sticks Platforms", "currency and all"): it bills the tenants, who are
+      # its customers. Pulsar makes it on new-site and every migrate when missing (core hub_company_v16).
+      HUB_COMPANY_NAME: Sticks Platforms
+      HUB_COMPANY_ABBR: SP
+      HUB_COMPANY_CURRENCY: ZAR
+      HUB_COMPANY_COUNTRY: South Africa
+      HUB_FINANCIAL_YEAR_BEGINS: "03-01"
       PULSAR_SITE: ${SITE_NAME:-platform.usesticks.com}
       PULSAR_SITE_EXTRA: '{"app_role": "control", "tenant_domain": "${TENANT_DOMAIN:-usesticks.com}", "tenant_engine": "pulsar", "host_name": "https://${SITE_NAME:-platform.usesticks.com}", "tenants_data_path": "/srv/pulsar/tenants-data"}'
       EMAIL_ENCRYPTION_KEY: ${EMAIL_ENCRYPTION_KEY:-}
