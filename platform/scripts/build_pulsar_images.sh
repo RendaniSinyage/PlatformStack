@@ -24,7 +24,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="${PULSAR_SRC:-$(cd "$HERE/../.." && pwd)}"
 TAG="${TAG:-local}"
-REPOS="${PULSAR_REPOS:-core control pay corporate zones agent hardware productivity commerce designer Users}"
+REPOS="${PULSAR_REPOS:-core control pay corporate zones agent hardware productivity commerce designer Users plugins}"
 if [ -n "${PULSAR_STAGE_ONLY:-}" ]; then
   STAGE="$PULSAR_STAGE_ONLY"
   mkdir -p "$STAGE"
@@ -47,9 +47,12 @@ for repo in $REPOS; do
     echo "skip $repo (no checkout)"
     continue
   }
-  for pkg in "$SRC/$repo"/*/pulsar; do
+  # RokctAI/plugins keeps its plugins one folder down (plugins/<id>/pulsar), so read from plugins/ there.
+  base="$SRC/$repo"
+  [ "$repo" = plugins ] && base="$SRC/$repo/plugins"
+  for pkg in "$base"/*/pulsar; do
     [ -d "$pkg" ] || continue
-    rel="${pkg#"$SRC/"}"
+    rel="$repo/$(basename "$(dirname "$pkg")")/pulsar"
     [ "$rel" = "core/pulsar/pulsar" ] && continue
     copy "$pkg" "$STAGE/sdk/$rel"
   done
