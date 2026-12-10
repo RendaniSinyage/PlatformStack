@@ -57,6 +57,9 @@ services:
       IGNITION_ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       # The hub is its own Sticks tenant, so its admin can sign in to the Sticks app (core registers it at start).
       STICKS_TENANT: hub
+      # Where the shared engine calls the hub's Pulsar back (core engine_registration). A fixed network alias, never the
+      # container's own hostname: that name dies with each rolling deploy and every Stick run then fails ENOTFOUND.
+      STICKS_PULSAR_ADVERTISE: http://hub-app:8001
       STICKS_TENANT_SITE: ${SITE_NAME:-platform.usesticks.com}
       STICKS_TENANT_COMPANY: Sticks Platforms
       # The hub's own company (Ray 2026-12-10: "Sticks Platforms", "currency and all"): it bills the tenants, who are
@@ -105,9 +108,10 @@ services:
       # its engine_secret here and links the hub (STICKS_ENGINE_URL=http://sticks-engine:3100). Hub only, never tenants.
       - sticks-engine-data:/sticks-engine:ro
     networks:
-      - default
-      - rokct_tenants
-      - rokct_models  # only to see the model gateway's /health for the status page (it holds no key)
+      default: {}
+      rokct_tenants:
+        aliases: [hub-app]
+      rokct_models: {}  # only to see the model gateway's /health for the status page (it holds no key)
     depends_on:
       db:
         condition: service_healthy
