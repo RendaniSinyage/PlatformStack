@@ -1,14 +1,32 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-2026-12-10T23:08:12.835890054Z healthy
-total 8
-drwx--x--x 2 sticks sticks 4096 Dec 10 23:08 .
-drwxr-xr-x 1 root   root   4096 Dec 10 23:08 ..
-srw------- 1 node   node      0 Dec 10 23:08 sandbox.sock
-sh: 1: cannot open /proc/1/environ: Permission denied
-sticks   node /opt/sticks/build/up/apps/sticks-engine/dist/sticks-sandbox.mjs
-{"msg":"sandbox helper listening","socket":"/run/sticks/sandbox.sock","root":"/data/home/sticks"}
-f
-failed|Bot has no computer|2026-12-10 17:42:57.55
-failed|Bot has no computer|2026-12-10 07:30:00.153
-failed|Bot has no computer|2026-12-09 21:15:14.429
+692e0add-638a-477b-b8e2-19acd387c9ce
+692e0add-638a-477b-b8e2-19acd387c9ce|docker|stopped|team|hub/Administrator
+failed|getaddrinfo ENOTFOUND 9b46ca6d9354|2026-12-10 23:26:24.826|anthropic|claude-sonnet-5
+failed|getaddrinfo ENOTFOUND 9b46ca6d9354|2026-12-10 23:24:45.444|anthropic|claude-sonnet-5
+failed|Bot has no computer|2026-12-10 17:42:57.55||
+23:08:25.349 ERROR database access without a tenant or system context service.name=rakazo-api model=Run operation=count error=Error: Run.count ran outside runAsTenant/runAsSystem
+23:24:31.130 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=1
+23:24:31.591 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+23:24:31.601 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+23:24:31.730 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+23:24:31.892 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=2
+23:24:32.696 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+23:24:32.986 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+23:24:33.847 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+23:24:45.616 ERROR run.setup_failed service.name=rakazo-api  user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 job.id=103760b1-a94b-48b0-8ae3-319bef1750e6 job.type=run.continue run.id=cmxi6phqc000001nyk8lag161 parent.span.id=ff96dfbc110b28c9 bot.id=789f287e-8954-427d-baba-7a3d6bb5d8a8 thread.id=3a79d913-bf5c-47e7-95ed-ade78787c5c0 run.trigger=user error=Error: Bot has no comp
+23:24:45.666 ERROR job.completed service.name=rakazo-api  user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 job.id=103760b1-a94b-48b0-8ae3-319bef1750e6 job.type=run.continue run.id=cmxi6phqc000001nyk8lag161 parent.span.id=ff96dfbc110b28c9 bot.id=789f287e-8954-427d-baba-7a3d6bb5d8a8 thread.id=3a79d913-bf5c-47e7-95ed-ade78787c5c0 run.trigger=user error.reported=true job.duratio
+23:24:54.993 ERROR run.setup_failed service.name=rakazo-api job.id=3ac229f4-def9-4936-9c7c-16af8b6649c5 job.type=run.continue trace.id=d2e864618cd9401c4799db20fc76469c span.id=f9e61b80c6b1d2e2 run.id=cmxi6phqc000001nyk8lag161 bot.id=789f287e-8954-427d-baba-7a3d6bb5d8a8 thread.id=3a79d913-bf5c-47e7-95ed-ade78787c5c0 space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 run.trigger=user user.id=hub/Administ
+23:24:55.008 ERROR job.completed service.name=rakazo-api job.id=3ac229f4-def9-4936-9c7c-16af8b6649c5 job.type=run.continue trace.id=d2e864618cd9401c4799db20fc76469c span.id=f9e61b80c6b1d2e2 run.id=cmxi6phqc000001nyk8lag161 bot.id=789f287e-8954-427d-baba-7a3d6bb5d8a8 thread.id=3a79d913-bf5c-47e7-95ed-ade78787c5c0 space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 run.trigger=user user.id=hub/Administrat
+23:25:25.002 ERROR run.setup_failed service.name=rakazo-api job.id=cb1ee49b-397f-4e34-a61d-c1de3da43be4 job.type=run.continue trace.id=9ed72ea8828f7571be2f8d50dadba5f9 span.id=52685f451e6bd042 run.id=cmxi6phqc000001nyk8lag161 bot.id=789f287e-8954-427d-baba-7a3d6bb5d8a8 thread.id=3a79d913-bf5c-47e7-95ed-ade78787c5c0 space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 run.trigger=user user.id=hub/Administ
+23:25:25.019 ERROR job.completed service.name=rakazo-api job.id=cb1ee49b-397f-4e34-a61d-c1de3da43be4 job.type=run.continue trace.id=9ed72ea8828f7571be2f8d50dadba5f9 span.id=52685f451e6bd042 run.id=cmxi6phqc000001nyk8lag161 bot.id=789f287e-8954-427d-baba-7a3d6bb5d8a8 thread.id=3a79d913-bf5c-47e7-95ed-ade78787c5c0 space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 run.trigger=user user.id=hub/Administrat
+23:25:33.558 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+23:25:41.653 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=1
+23:25:55.003 ERROR run.setup_failed service.name=rakazo-api job.id=e8f3e484-e22a-483d-9b7b-4004b13afada job.type=run.continue trace.id=2e552c0e3509f2830c100a95ad94ae7b span.id=c75ef073d7fe86cd run.id=cmxi6phqc000001nyk8lag161 bot.id=789f287e-8954-427d-baba-7a3d6bb5d8a8 thread.id=3a79d913-bf5c-47e7-95ed-ade78787c5c0 space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 run.trigger=user user.id=hub/Administ
+23:25:55.021 ERROR job.completed service.name=rakazo-api job.id=e8f3e484-e22a-483d-9b7b-4004b13afada job.type=run.continue trace.id=2e552c0e3509f2830c100a95ad94ae7b span.id=c75ef073d7fe86cd run.id=cmxi6phqc000001nyk8lag161 bot.id=789f287e-8954-427d-baba-7a3d6bb5d8a8 thread.id=3a79d913-bf5c-47e7-95ed-ade78787c5c0 space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 run.trigger=user user.id=hub/Administrat
+23:26:24.453 WARN  run.prompt_version_failed service.name=rakazo-api  user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 job.id=f8e046f0-b7a1-42e8-a95f-fee4512dd205 job.type=run.continue run.id=cmxi6phqc000001nyk8lag161 parent.span.id=b80875a00285e9ba bot.id=789f287e-8954-427d-baba-7a3d6bb5d8a8 thread.id=3a79d913-bf5c-47e7-95ed-ade78787c5c0 run.trigger=user error=Error: No pro
+23:26:24.862 ERROR run.failed service.name=rakazo-api  user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 job.id=f8e046f0-b7a1-42e8-a95f-fee4512dd205 job.type=run.continue run.id=cmxi6phqc000001nyk8lag161 parent.span.id=b80875a00285e9ba bot.id=789f287e-8954-427d-baba-7a3d6bb5d8a8 thread.id=3a79d913-bf5c-47e7-95ed-ade78787c5c0 run.trigger=user run.outcome=failed model.provider=
+23:26:25.344 WARN  run.prompt_version_failed service.name=rakazo-api  user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 job.id=8f94b034-c66d-4203-9bfd-87262063a0b2 job.type=run.continue run.id=cmxi6rmey000701ny7ziuqt4i parent.span.id=cf006a9897093989 bot.id=789f287e-8954-427d-baba-7a3d6bb5d8a8 thread.id=3a79d913-bf5c-47e7-95ed-ade78787c5c0 run.trigger=follow_up error.reported
+23:26:25.451 ERROR run.failed service.name=rakazo-api  user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 job.id=8f94b034-c66d-4203-9bfd-87262063a0b2 job.type=run.continue run.id=cmxi6rmey000701ny7ziuqt4i parent.span.id=cf006a9897093989 bot.id=789f287e-8954-427d-baba-7a3d6bb5d8a8 thread.id=3a79d913-bf5c-47e7-95ed-ade78787c5c0 run.trigger=follow_up error.reported=true run.outco
+23:26:31.649 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
+23:26:32.429 WARN  http.request.completed service.name=rakazo-api  error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=404 http.duration_ms=0
