@@ -1,77 +1,69 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== hostname/mailname
-mail.juvo.app
-juvo.app
-== listeners 25/465/587
-LISTEN 0      4096         0.0.0.0:587       0.0.0.0:*    users:(("docker-proxy",pid=3540269,fd=8))              
-LISTEN 0      4096         0.0.0.0:25        0.0.0.0:*    users:(("docker-proxy",pid=3540245,fd=8))              
-LISTEN 0      4096            [::]:587          [::]:*    users:(("docker-proxy",pid=3540276,fd=8))              
-LISTEN 0      4096            [::]:25           [::]:*    users:(("docker-proxy",pid=3540253,fd=8))              
-== containers
-platform-hub-mail-1 0.0.0.0:25->25/tcp, [::]:25->25/tcp, 0.0.0.0:587->587/tcp, [::]:587->587/tcp
-rokct-ingress 0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp
-== cert 25
-subject=CN=mail.usesticks.com
-X509v3 Subject Alternative Name: 
-    DNS:mail.usesticks.com
-notAfter=Mar  8 00:08:55 2027 GMT
-== cert 587
-subject=CN=mail.usesticks.com
-X509v3 Subject Alternative Name: 
-    DNS:mail.usesticks.com
-notAfter=Mar  8 00:08:55 2027 GMT
-== cert 465
-Could not find certificate from <stdin>
-== dns
-mail.juvo.app A: 127.0.1.1       STREAM mail.juvo.app
-juvo.app A: <HOST>   STREAM juvo.app
-mail.usesticks.com A: <HOST>   STREAM mail.usesticks.com
-10 mail.juvo.app.
-== hub-mail domains
-container=platform-hub-mail-1
-dc_other_hostnames='mail.usesticks.com:juvo.app:rokct.ai:supacharge.school:usesticks.com:cortexagency.co'
-dc_relay_domains=''
-primary_hostname = mail.usesticks.com
-domainlist local_domains = MAIN_LOCAL_DOMAINS
-domainlist relay_to_domains = MAIN_RELAY_TO_DOMAINS
-.ifndef MAIN_PRIMARY_HOSTNAME_AS_QUALIFY_DOMAIN
-.ifndef MAIN_QUALIFY_DOMAIN
-qualify_domain = ETC_MAILNAME
-qualify_domain = MAIN_QUALIFY_DOMAIN
-MAIN_LOG_SELECTOR = +smtp_protocol_error +smtp_syntax_error +tls_certificate_verified +tls_peerdn
-tls_certificate = /etc/exim4/tls/fullchain.pem
-.ifdef MAIN_ALLOW_DOMAIN_LITERALS
-allow_domain_literals
-.ifdef MAIN_HARDCODE_PRIMARY_HOSTNAME
-primary_hostname = MAIN_HARDCODE_PRIMARY_HOSTNAME
-.ifndef MAIN_TLS_CERTIFICATE
-MAIN_TLS_CERTIFICATE = CONFDIR/exim.crt
-domainlist local_domains = MAIN_LOCAL_DOMAINS
-domainlist relay_to_domains = MAIN_RELAY_TO_DOMAINS
-.ifndef MAIN_PRIMARY_HOSTNAME_AS_QUALIFY_DOMAIN
-README
-cortexagency.co
-juvo.cortexagency.co
-mail.juvo.app
-mail.rokct.ai
-mail.usesticks.com
-platform.juvo.app
-platform.usesticks.com
-polaris.cortexagency.co
-rokct.ai
-southriver.cortexagency.co
-sticks.cortexagency.co
-supacharge.school
-telephony.cortexagency.co
-usesticks.com
-www.cortexagency.co
-www.usesticks.com
-[0;34m  - Checking reverse DNS... [0m[0;33m⚠ PTR mismatch: expected mail.usesticks.com, got 'mail.juvo.app'[0m
-[0;34mjuvo.app:[0m
-dkim._domainkey.juvo.app. TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAndhmp27OqYoK+X2juuvWxmyVo6TkFQ8SsSUiWruk2oC+nWLj5M5JKpa1ogZqR/RTh2JMZRzfzUCdUCD5sdRRkFs9+WHq/a5o8MrlItVnJCs8xURWyIIfWsslWLnRK8N+jbfnND+hRXG9UIYZRjwwIZ5C04WzdIvO8QMBua+U+mou9CCTIYkJhgneffjLZIdM4RFTb4kEyy/io+JziIKlPCeu+XGLric6EklD9rXBHBWqLqeKFTPqHiI7ZCKJyp6S4XwoS+jMEovQ+aXLz1i8Hlm6kElp8dphn8hMEBA+dprS62d1I+76EyGXxf3WCH0rMIBQyDheNrLFHp5ftb7fGwIDAQAB"
-  juvo.app. TXT "v=spf1 a mx ip4:<HOST> ~all"
-  _dmarc.juvo.app. TXT "v=DMARC1; p=quarantine; rua=mailto:sinyage@gmail.com; fo=1"
-== host exim
-inactive
-SSH_EXIT=3
+acl_rcpt_local
+conf.d
+dkim
+dkim_keys
+exim4.conf.template
+passwd
+passwd.client
+srs_secret
+tls
+update-exim4.conf.conf
+-- /etc/aliases
+-- /etc/exim4/passwd
+hello@juvo.app:<redacted>
+no-reply@rokct.ai:<redacted>
+-- /etc/exim4/passwd.client
+83:MAIN_LOG_SELECTOR = +smtp_protocol_error +smtp_syntax_error +tls_certificate_verified +tls_peerdn
+358:tls_certificate = MAIN_TLS_CERTKEY
+363:tls_certificate = MAIN_TLS_CERTIFICATE
+368:tls_privatekey = MAIN_TLS_PRIVATEKEY
+707:  # Accept if the message arrived over an authenticated connection, from
+712:    authenticated = *
+1685:tls_certificate = REMOTE_SMTP_TLS_CERTIFICATE
+1688:tls_privatekey = REMOTE_SMTP_PRIVATEKEY
+1711:# to a smarthost. The local host tries to authenticate.
+1718:  hosts_try_auth = <; ${if exists{CONFDIR/passwd.client} \
+== mainlog juvo 7d
+2026-12-09 20:18:53 H=(vm-m-young-6724) [130.12.180.102] F=<test1@mail.juvo.app> rejected RCPT <sg75683@outlook.com>: relay not permitted
+2026-12-09 20:18:53 H=(vm-m-young-6724) [130.12.180.102] F=<info@mail.juvo.app> rejected RCPT <sg75683@outlook.com>: relay not permitted
+2026-12-09 23:29:43 H=(bensonguy) [85.155.15.97] F=<web1@mail.juvo.app> rejected RCPT <jwilliams048@outlook.com>: relay not permitted
+2026-12-10 00:08:24 H=(dizelwkx203) [103.47.145.221] F=<cp@mail.juvo.app> rejected RCPT <z_chiedu1@yahoo.com>: relay not permitted
+2026-12-10 05:01:54 H=(assabba) [213.177.179.35] F=<member@mail.juvo.app> rejected RCPT <dizel5267@gmail.com>: relay not permitted
+2026-12-10 08:54:23 H=(TVDC1iRk) [211.216.58.204] X=TLS1.2:ECDHE_SECP256R1__ECDSA_SHA512__AES_256_GCM:256 CV=no F=<fealing@juvo.app> rejected RCPT <rockstarbaba@mail.ru>: relay not permitted
+2026-12-10 09:07:58 H=(vm-m-young-6724) [130.12.180.102] F=<client@mail.juvo.app> rejected RCPT <sg75683@outlook.com>: relay not permitted
+2026-12-10 09:07:59 H=(vm-m-young-6724) [130.12.180.102] F=<reply@mail.juvo.app> rejected RCPT <sg75683@outlook.com>: relay not permitted
+2026-12-10 09:07:59 H=(vm-m-young-6724) [130.12.180.102] F=<noreply@mail.juvo.app> rejected RCPT <sg75683@outlook.com>: relay not permitted
+2026-12-10 09:07:59 H=(vm-m-young-6724) [130.12.180.102] F=<info@mail.juvo.app> rejected RCPT <sg75683@outlook.com>: relay not permitted
+2026-12-10 09:07:59 H=(vm-m-young-6724) [130.12.180.102] F=<test@mail.juvo.app> rejected RCPT <sg75683@outlook.com>: relay not permitted
+2026-12-10 13:06:03 1xbdqU-0000Lm-30 <= bounces+hello=juvo.app@bh.mail.beehiiv.com H=bh186-25.smtp-out.beehiivmail.net [69.67.186.25] P=esmtp S=70079 DKIM=mail.beehiiv.com id=20261210.130601.65092b37@mta14
+2026-12-10 13:06:14 1xbdqU-0000Lm-30 => sinyage@gmail.com <hello@juvo.app> R=dnslookup T=remote_smtp_dkim H=gmail-smtp-in.l.google.com [142.251.127.27] TFO X=TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256 CV=yes DN="CN=mx.google.com" K C="250 2.0.0 OK ffacd0b85a97d-4e02aae3e8esi10643733f8f.432 - gsmtp"
+2026-12-10 13:57:12 H=(vm-m-young-6724) [130.12.180.102] F=<reply@mail.juvo.app> rejected RCPT <sg75683@outlook.com>: relay not permitted
+2026-12-10 18:47:23 H=(bensonguy) [85.155.15.97] F=<info@mail.juvo.app> rejected RCPT <kingsleyebhodaghe452@gmail.com>: relay not permitted
+2026-12-10 18:47:24 H=(bensonguy) [85.155.15.97] F=<news@mail.juvo.app> rejected RCPT <kingsleyebhodaghe452@gmail.com>: relay not permitted
+2026-12-10 18:47:24 H=(bensonguy) [85.155.15.97] F=<noauth@mail.juvo.app> rejected RCPT <kingsleyebhodaghe452@gmail.com>: relay not permitted
+2026-12-11 05:21:56 H=(assabba) [213.177.179.35] F=<turbojet@mail.juvo.app> rejected RCPT <dizel5267@gmail.com>: relay not permitted
+2026-12-11 06:23:11 H=(vm-m-young-6724) [130.12.180.102] F=<test@mail.juvo.app> rejected RCPT <sg75683@outlook.com>: relay not permitted
+2026-12-11 10:03:13 1xbxT7-00009c-1O <= bounces+401323-7aeb-hello=juvo.app@em3376.mailer.payfast.io H=o2.email.payfast.co.za [208.117.57.134] P=esmtps X=TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_128_GCM:128 CV=no S=19092 DKIM=mailer.payfast.io id=b6b2f6849ed384292eb7b26d0167d104@payfast.io
+2026-12-11 10:03:14 1xbxT7-00009c-1O => sinyage@gmail.com <hello@juvo.app> R=dnslookup T=remote_smtp_dkim H=gmail-smtp-in.l.google.com [142.251.127.27] X=TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256 CV=yes DN="CN=mx.google.com" K C="250 2.0.0 OK ffacd0b85a97d-4e343d406a2si3501597f8f.209 - gsmtp"
+2026-12-11 10:41:38 1xby49-0000Ax-2A == sinyage@gmail.com <hello@juvo.app> R=dnslookup T=remote_smtp_dkim defer (-46) H=alt4.gmail-smtp-in.l.google.com [192.178.158.27]: SMTP error from remote mail server after pipelined end of data: 421-4.7.28 Gmail has detected an unusual rate of unsolicited mail. To protect\n421-4.7.28 our users from spam, mail has been temporarily rate limited. For\n421-4.7.28 more information, go to\n421-4.7.28  https://support.google.com/mail/?p=UnsolicitedRateLimitError to\n421 4.7.28 review our Bulk Email Senders Guidelines. d9443c01a7336-2f47d970eccsi44071885ad.45 - gsmtp
+2026-12-11 11:57:52 1xby49-0000Ax-2A == sinyage@gmail.com <hello@juvo.app> R=dnslookup T=remote_smtp_dkim defer (-46) H=alt4.gmail-smtp-in.l.google.com [192.178.158.26]: SMTP error from remote mail server after pipelined end of data: 421-4.7.28 Gmail has detected an unusual rate of unsolicited mail. To protect\n421-4.7.28 our users from spam, mail has been temporarily rate limited. For\n421-4.7.28 more information, go to\n421-4.7.28  https://support.google.com/mail/?p=UnsolicitedRateLimitError to\n421 4.7.28 review our Bulk Email Senders Guidelines. d9443c01a7336-2f47d9a8004si53035365ad.142 - gsmtp
+2026-12-11 12:27:53 1xby49-0000Ax-2A == sinyage@gmail.com <hello@juvo.app> R=dnslookup T=remote_smtp_dkim defer (-46) H=alt4.gmail-smtp-in.l.google.com [192.178.158.27]: SMTP error from remote mail server after pipelined end of data: 421-4.7.28 Gmail has detected an unusual rate of unsolicited mail. To protect\n421-4.7.28 our users from spam, mail has been temporarily rate limited. For\n421-4.7.28 more information, go to\n421-4.7.28  https://support.google.com/mail/?p=UnsolicitedRateLimitError to\n421 4.7.28 review our Bulk Email Senders Guidelines. d9443c01a7336-2f47d9a9c77si49681995ad.161 - gsmtp
+2026-12-11 12:56:20 1xc0Ac-00009k-29 => sinyage@gmail.com <hello@juvo.app> R=dnslookup T=remote_smtp_dkim H=gmail-smtp-in.l.google.com [142.251.127.27] TFO X=TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256 CV=yes DN="CN=mx.google.com" K C="250 2.0.0 OK ffacd0b85a97d-4e343e35d6fsi4485237f8f.214 - gsmtp"
+2026-12-11 12:57:44 1xby49-0000Ax-2A == sinyage@gmail.com <hello@juvo.app> R=dnslookup T=remote_smtp_dkim defer (-46) H=alt4.gmail-smtp-in.l.google.com [192.178.158.26]: SMTP error from remote mail server after pipelined end of data: 421-4.7.28 Gmail has detected an unusual rate of unsolicited mail. To protect\n421-4.7.28 our users from spam, mail has been temporarily rate limited. For\n421-4.7.28 more information, go to\n421-4.7.28  https://support.google.com/mail/?p=UnsolicitedRateLimitError to\n421 4.7.28 review our Bulk Email Senders Guidelines. d2e1a72fcca58-8e7f35e8355si5569841b3a.197 - gsmtp
+2026-12-11 13:05:54 1xc0Ju-0000AS-1u <= bounces+hello=juvo.app@bh.mail.beehiiv.com H=bh186-33.smtp-out.beehiivmail.net [69.67.186.33] P=esmtp S=76636 DKIM=mail.beehiiv.com id=20261211.130553.a2b94619@mta31
+2026-12-11 13:06:05 1xc0Ju-0000AS-1u => sinyage@gmail.com <hello@juvo.app> R=dnslookup T=remote_smtp_dkim H=gmail-smtp-in.l.google.com [142.251.127.26] TFO X=TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256 CV=yes DN="CN=mx.google.com" K C="250 2.0.0 OK ffacd0b85a97d-4e34555c5basi4471363f8f.427 - gsmtp"
+2026-12-11 13:18:33 1xby49-0000Ax-2A == sinyage@gmail.com <hello@juvo.app> R=dnslookup T=remote_smtp_dkim defer (-46) H=alt4.gmail-smtp-in.l.google.com [192.178.158.27]: SMTP error from remote mail server after pipelined end of data: 421-4.7.28 Gmail has detected an unusual rate of unsolicited mail. To protect\n421-4.7.28 our users from spam, mail has been temporarily rate limited. For\n421-4.7.28 more information, go to\n421-4.7.28  https://support.google.com/mail/?p=UnsolicitedRateLimitError to\n421 4.7.28 review our Bulk Email Senders Guidelines. d9443c01a7336-2f47d894e7csi52556455ad.19 - gsmtp
+2026-12-11 13:28:52 1xby49-0000Ax-2A == sinyage@gmail.com <hello@juvo.app> R=dnslookup T=remote_smtp_dkim defer (-46) H=alt3.gmail-smtp-in.l.google.com [192.178.228.26]: SMTP error from remote mail server after pipelined end of data: 421-4.7.28 Gmail has detected an unusual rate of unsolicited mail. To protect\n421-4.7.28 our users from spam, mail has been temporarily rate limited. For\n421-4.7.28 more information, go to\n421-4.7.28  https://support.google.com/mail/?p=UnsolicitedRateLimitError to\n421 4.7.28 review our Bulk Email Senders Guidelines. 4fb4d7f45d1cf-6c161ad81b3si1941579a12.80 - gsmtp
+== auth fails
+2026-12-11 13:28:55 1xbcNw-0000KN-2Z H=alt2.gmail-smtp-in.l.google.com [192.178.213.27] TLS error on connection (recv): The TLS connection was non-properly terminated.
+2026-12-11 13:28:55 1xbcNw-0000KN-2Z H=alt2.gmail-smtp-in.l.google.com [192.178.213.27] TLS error on connection (recv): The specified session has been invalidated for some reason.
+2026-12-11 13:28:55 1xbGHS-00008m-1t H=gmail-smtp-in.l.google.com [192.178.223.27] TLS error on connection (recv): The TLS connection was non-properly terminated.
+2026-12-11 13:28:55 1xbGHS-00008m-1t H=gmail-smtp-in.l.google.com [192.178.223.27] TLS error on connection (recv): The specified session has been invalidated for some reason.
+2026-12-11 13:28:55 1xbGHS-00008m-1t H=alt2.gmail-smtp-in.l.google.com [192.178.213.27] TLS error on connection (recv): The TLS connection was non-properly terminated.
+2026-12-11 13:28:55 1xbGHS-00008m-1t H=alt2.gmail-smtp-in.l.google.com [192.178.213.27] TLS error on connection (recv): The specified session has been invalidated for some reason.
+2026-12-11 13:28:56 1xbGg4-000085-24 H=gmail-smtp-in.l.google.com [192.178.223.27] TLS error on connection (recv): The TLS connection was non-properly terminated.
+2026-12-11 13:28:56 1xbGg4-000085-24 H=gmail-smtp-in.l.google.com [192.178.223.27] TLS error on connection (recv): The specified session has been invalidated for some reason.
+2026-12-11 13:28:56 1xbGg4-000085-24 H=alt2.gmail-smtp-in.l.google.com [192.178.213.27] TLS error on connection (recv): The TLS connection was non-properly terminated.
+2026-12-11 13:28:56 1xbGg4-000085-24 H=alt2.gmail-smtp-in.l.google.com [192.178.213.27] TLS error on connection (recv): The specified session has been invalidated for some reason.
