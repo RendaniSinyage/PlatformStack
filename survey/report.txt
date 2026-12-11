@@ -1,17 +1,20 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-platform-app-17 Up 11 minutes (healthy)
-rokct-sticks-engine Up 11 minutes (healthy)
-sticks-engine-model-gateway-1 Up 57 minutes
+platform-app-17 Up 12 minutes (healthy)
+rokct-sticks-engine Up 12 minutes (healthy)
+sticks-engine-model-gateway-1 Up 58 minutes
 hub|http://hub-app:8001|2026-12-11 11:56:51.989596+00
-exit 1
-ROLES [gateway] Accounts Manager 0/6 (0%), Accounts User 0/7 (0%), Auditor 0/1 (0%), Company User 0/1 (0%), Delivery Manager 0/2 (0%), Delivery User 0/2 (0%), Employee 0/1 (0%), Employee Self Service 0/1 (0%), HR Manager 0/5 (0%), HR User 0/2 (0%), Item Manager 0/2 (0%), Maintenance Manager 0/1 (0%), Maintenance User 0/1 (0%), Manufacturing Manager 0/1 (0%), Manufacturing User 0/1 (0%), Projects Manager 0/3 (0%), Projects User 0/1 (0%), Purchase Manager 0/2 (0%), Purchase Master Manager 0/2 (0%), Purchase User 0/2 (0%), Quality Manager 0/2 (0%), Sales Manager 0/4 (0%), Sales Master Manager 0/3 (0%), Sales User 0/6 (0%), Seller 0/1 (0%), Shop Manager 0/1 (0%), Stick 0/1 (0%), Sticks Admin 0/1 (0%), Stock Manager 0/2 (0%), Stock User 0/2 (0%), System Manager 0/2 (0%), Viewer 0/1 (0%), Website Manager 0/2 (0%)
-FAIL
-FAIL: test_roles (tests.test_role_evals.LiveRoleEvals.test_roles)
-Ran 1 test in 0.014s
-FAILED (failures=1)
+exit 0
+MODEL claude-haiku-5-5 JUDGE claude-haiku-5-5
+test_roles (tests.test_role_evals.LiveRoleEvals.test_roles) ... SUMMARY 0/0 passed ()
+ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.014s
+Ran 1 test in 0.003s
 
-FAILED (failures=1)
+OK
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK
