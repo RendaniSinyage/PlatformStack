@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set +e
-docker exec sticks-engine-postgres-1 psql -U postgres -d sticks_shared -Atc "select * from sticks_tenant_pulsar" 2>&1
-echo --co; docker exec platform-db-1 psql -U postgres -d p_platform_usesticks_com_a96ced1e -Atc 'select name, default_currency, country from "tabCompany"' 2>&1
-echo --runs; docker logs --since 20m rokct-sticks-engine 2>&1 | grep -E "run\.failed" | tail -2 | grep -oE "error=.*" ; true
+A=$(docker ps --format '{{.Names}}' | grep -E "^platform-app-[0-9]+$" | head -1); echo $A
+docker exec $A env | grep -E "^(STICKS_PULSAR|HUB_COMPANY|STICKS_ENGINE_URL|STICKS_TENANT)" | sed 's/=.*SECRET.*/=***/'
+docker inspect $A --format '{{.Config.Image}} {{.Image}} {{.Created}}'
+docker logs $A 2>&1 | grep -iE "regist|company|hub_company|error|traceback" | tail -15
