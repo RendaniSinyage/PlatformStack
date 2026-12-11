@@ -1,15 +1,8 @@
 #!/usr/bin/env bash
 set +e
+docker ps --format '{{.Names}} {{.Status}}' | grep -E "^platform-app-[0-9]+ |sticks-engine$"
+docker exec sticks-engine-postgres-1 psql -U postgres -d sticks_shared -Atc "select * from sticks_tenant_pulsar"
+docker exec rokct-sticks-engine ls -la /data/secrets | awk '{print $1,$3,$4,$9}' | head -20
 A=$(docker ps --format '{{.Names}}' | grep -E "^platform-app-[0-9]+$" | head -1)
-docker exec -e PYTHONPATH=/opt/pulsar/framework:/opt/pulsar/sdk/pay/erp/pulsar/src $A python3 -c '
-import os
-from pulsar.ignition import pulsar_site
-from pulsar.ignition.layout import Layout
-from pulsar import hub_company_v16 as h
-print(h.wizard_args(os.environ, __import__("datetime").date.today()))
-url=pulsar_site.site_db_url(Layout("/srv/pulsar"), os.environ["PULSAR_SITE"])
-d,reg=pulsar_site._registry(url, pulsar_site.db.connect)
-print("get:", reg.store.get("Company", os.environ["HUB_COMPANY_NAME"]))
-print("rows:", len(list(reg.store.rows_of("Company"))))
-d.close()
-' 2>&1 | tail -8 | cut -c1-400
+docker exec $A sh -c 'test -r /sticks-engine/secrets/engine_secret && echo hub-can-read'
+echo enotfound-since-deploy $(docker logs --since 20m rokct-sticks-engine 2>&1 | grep -c ENOTFOUND)
