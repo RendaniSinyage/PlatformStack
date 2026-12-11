@@ -810,6 +810,14 @@ jobs:
             DBPW=\$(docker compose config --format json | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"services\"][\"db\"][\"environment\"][\"POSTGRES_PASSWORD\"])') &&
             printf '%s\\n' \"ALTER USER postgres PASSWORD :'pw';\" | docker compose exec -T db psql -q -U postgres -v pw=\"\$DBPW\" >/dev/null &&
             echo 'Postgres password matches DB_PASSWORD (an existing volume keeps its old one otherwise)' &&
+            # The shared engine first: a new hub links itself at start only when it can read the engine's
+            # engine_secret, so the engine (which sets that file's permissions) must be up before the hub switch.
+            for n in rokct_tenants rokct_models; do docker network inspect \$n >/dev/null 2>&1 || docker network create \$n >/dev/null; done &&
+            (test -s sticks-engine.env || printf 'STICKS_DB_PASSWORD=%s\\n' \$(openssl rand -hex 24) > sticks-engine.env) &&
+            chmod 600 sticks-engine.env &&
+            (grep -q '^STICKS_GATEWAY_KEY=' sticks-engine.env || printf 'STICKS_GATEWAY_KEY=%s\\n' \$(openssl rand -hex 32) >> sticks-engine.env) &&
+            docker compose -f docker-compose.sticks-engine.yml --env-file sticks-engine.env pull &&
+            docker compose -f docker-compose.sticks-engine.yml --env-file sticks-engine.env up -d &&
             # No-downtime hub switch (Ray 2026-12-08): start the new hub beside the old one, wait until it is
             # healthy, then remove the old one. The ingress resolves app by DNS per request (valid=1s), so it sends
             # traffic to whichever is up. If the new one never gets healthy it is removed and the old one keeps serving.
@@ -831,11 +839,6 @@ jobs:
               docker compose up -d --no-deps --no-recreate --scale app=1 app
             fi &&
             docker compose up -d &&
-            (test -s sticks-engine.env || printf 'STICKS_DB_PASSWORD=%s\\n' \$(openssl rand -hex 24) > sticks-engine.env) &&
-            chmod 600 sticks-engine.env &&
-            (grep -q '^STICKS_GATEWAY_KEY=' sticks-engine.env || printf 'STICKS_GATEWAY_KEY=%s\\n' \$(openssl rand -hex 32) >> sticks-engine.env) &&
-            docker compose -f docker-compose.sticks-engine.yml --env-file sticks-engine.env pull &&
-            docker compose -f docker-compose.sticks-engine.yml --env-file sticks-engine.env up -d &&
             echo 'Restarting rokct-ingress so it reads the shipped ingress script and the new container addresses' &&
             docker compose restart ingress
           "
