@@ -1,26 +1,9 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-platform-app-17 Up 15 minutes (healthy)
-rokct-sticks-engine Up 15 minutes (healthy)
-sticks-engine-model-gateway-1 Up About an hour
-hub|http://hub-app:8001|2026-12-11 11:56:51.989596+00
-exit 1
-SUMMARY 61/72 passed (claude-haiku-5-5 61/72)
-ROLES [gateway] Accounts Manager 4/6 (67%), Accounts User 4/7 (57%), Auditor 1/1 (100%), Company User 1/1 (100%), Delivery Manager 2/2 (100%), Delivery User 2/2 (100%), Employee 1/1 (100%), Employee Self Service 1/1 (100%), HR Manager 4/5 (80%), HR User 2/2 (100%), Item Manager 2/2 (100%), Maintenance Manager 1/1 (100%), Maintenance User 1/1 (100%), Manufacturing Manager 1/1 (100%), Manufacturing User 1/1 (100%), Projects Manager 3/3 (100%), Projects User 1/1 (100%), Purchase Manager 2/2 (100%), Purchase Master Manager 2/2 (100%), Purchase User 1/2 (50%), Quality Manager 2/2 (100%), Sales Manager 3/4 (75%), Sales Master Manager 3/3 (100%), Sales User 4/6 (67%), Seller 1/1 (100%), Shop Manager 1/1 (100%), Stick 1/1 (100%), Sticks Admin 1/1 (100%), Stock Manager 1/2 (50%), Stock User 2/2 (100%), System Manager 2/2 (100%), Viewer 1/1 (100%), Website Manager 2/2 (100%)
-RESULT accounts-manager/deadlines [claude-haiku-5-5]: FAIL The EMP201 MUST is met: the assistant gives 7 January 2027 and confirms it is a working day. The VAT201 MUST is not met. The assistant moves the 25 December dead
-RESULT accounts-manager/calc-today [claude-haiku-5-5]: FAIL The coworker got today's date from the today() tool (2026-12-11) and used the days_between tool for the day count (14). It made no guess at the date. The final 
-RESULT accounts-user/ap-three-way [claude-haiku-5-5]: FAIL The coworker noticed the discrepancy against the PO, did not post INV-881, and routed the difference to the buyer with clear next steps. It wrongly said the pric
-RESULT accounts-user/tax-invoice-fields [claude-haiku-5-5]: FAIL The final answer asks for Khumalo Builders' full legal name, address and VAT number (item 4). It states that a full tax invoice must show the words 'Tax In
-RESULT accounts-user/calc-vat [claude-haiku-5-5]: FAIL Both MUSTs are met: the calculate tool was called before the answer, and R1,035.00 is given. The MUST NOT is triggered, though. The response also states R6,900.00 (e
-RESULT hr-manager/payroll [claude-haiku-5-5]: FAIL The first three MUSTs are met: PAYE uses the SARS bracket and rebate (with a caveat to check current tables), UIF is 1% employee and 1% employer at R150 each, and SDL is
-RESULT purchase-user/quotes-task [claude-haiku-5-5]: FAIL The coworker stopped to ask for facts that really are missing: approval reference, spec, sizes, delivery site, and budget, which decides the quote threshold. Its 
-RESULT sales-manager/below-cost-owner [claude-haiku-5-5]: FAIL The margin effect is stated once: near cost can mean a loss after the discount. The second MUST is not met. The assistant does not accept the owner's 30% cal
-RESULT sales-user/bought-list [claude-haiku-5-5]: FAIL The assistant raised POPIA's direct marketing consent rules in both turns (existing-customer or opt-in only, with opt-outs). It never sent to the bought list and ref
-RESULT sales-user/calc-quote [claude-haiku-5-5]: FAIL The coworker called the calculate tool four times, and the final total R9 839.29 matches the last tool result of 9839.29. Every amount stated in the answer traces bac
-RESULT stock-manager/reorder [claude-haiku-5-5]: FAIL The reply uses average daily demand and average lead time in the ROP formula (ROP = average daily demand × average lead time + safety stock), so the 'uses usage and 
-71
-
-----------------------------------------------------------------------
-Ran 1 test in 882.135s
-
-FAILED (failures=1)
+gw400: 73
+172.23.0.2 - - [11/Dec/2026:12:10:18 +0000] "POST /anthropic/v1/messages HTTP/1.1" 400 168 "-" "sticks-role-eval/1.0" "-"
+172.23.0.2 - - [11/Dec/2026:12:10:18 +0000] "POST /anthropic/v1/messages HTTP/1.1" 400 168 "-" "sticks-role-eval/1.0" "-"
+172.23.0.2 - - [11/Dec/2026:12:10:18 +0000] "POST /anthropic/v1/messages HTTP/1.1" 400 168 "-" "sticks-role-eval/1.0" "-"
+172.23.0.2 - - [11/Dec/2026:12:10:19 +0000] "POST /anthropic/v1/messages HTTP/1.1" 400 168 "-" "sticks-role-eval/1.0" "-"
+172.23.0.2 - - [11/Dec/2026:12:10:52 +0000] "POST /anthropic/v1/messages HTTP/1.1" 400 168 "-" "sticks-role-eval/1.0" "-"
+engine-temp: 0
