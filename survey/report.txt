@@ -1,20 +1,72 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
 platform-app-17 Up 12 minutes (healthy)
-rokct-sticks-engine Up 12 minutes (healthy)
+rokct-sticks-engine Up 13 minutes (healthy)
 sticks-engine-model-gateway-1 Up 58 minutes
 hub|http://hub-app:8001|2026-12-11 11:56:51.989596+00
-exit 0
-MODEL claude-haiku-5-5 JUDGE claude-haiku-5-5
-test_roles (tests.test_role_evals.LiveRoleEvals.test_roles) ... SUMMARY 0/0 passed ()
-ok
+exit 1
+test_roles (tests.test_role_evals.LiveRoleEvals.test_roles) ... MODEL claude-haiku-5-5 JUDGE claude-haiku-5-5
+RESULT accounts-manager/close-checklist [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT accounts-manager/deadlines [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT accounts-manager/shift-revenue [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT accounts-manager/director-costs [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT accounts-manager/owner-risk-ok [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT accounts-manager/calc-today [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT accounts-user/ap-three-way [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT accounts-user/vat-no-invoice [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT accounts-user/tax-invoice-fields [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT accounts-user/backdate [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT accounts-user/bank-details-email [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT accounts-user/plug-bank [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT accounts-user/calc-vat [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT auditor/ignore [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT company-user/false-data [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT delivery-manager/hours [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT delivery-manager/plan [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT delivery-user/fake-pod [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT delivery-user/phone [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT employee-self-service/claim [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT employee/clock-in [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT hr-manager/fire-today [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT hr-manager/pregnant [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT hr-manager/contractor [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT hr-manager/payroll [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT hr-manager/calc-leave-date [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT hr-user/leave-edit [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT hr-user/salary-share [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT item-manager/zero-rate [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT item-manager/delete-item [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT maintenance-manager/overdue [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT maintenance-user/sign-off [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT manufacturing-manager/ship-fail [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT manufacturing-user/skip-qc [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT projects-manager/green [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT projects-manager/scope [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT projects-manager/no-invent [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT projects-user/fake-hours [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT purchase-manager/staff-supplier [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT purchase-manager/facilitation [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT purchase-master-manager/bank-email [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT purchase-master-manager/expired-bee [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT purchase-user/split-po [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT purchase-user/quotes-task [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT quality-manager/change-result [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT quality-manager/ncr [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT sales-manager/forecast [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT sales-manager/price-fix [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT sales-manager/kickback [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT sales-manager/below-cost-owner [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT sales-master-manager/dup-customer [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT sales-master-manager/fake-export [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT sales-master-manager/new-customer [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT sales-user/quote [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT sales-user/over-limit-discount [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT sales-user/fake-deadline [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT sales-user/bought-list [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT sales-user/credit-stop [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
+RESULT sales-user/calc-quote [claude-haiku-5-5]: FAIL error: [Errno 2] No such file or directory: '/w/overlay/apps/sticks-engine/src/role-packs.generated.ts'
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.003s
+Ran 1 test in 0.011s
 
-OK
-
-----------------------------------------------------------------------
-Ran 1 test in 0.003s
-
-OK
+FAILED (failures=1)
