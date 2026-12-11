@@ -1,6 +1,6 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-platform-app-15 Up 7 minutes (healthy)
+platform-app-16 Up 7 minutes (healthy)
 rokct-sticks-engine Up 7 minutes (healthy)
-2026-12-11T07:33:22.270488505Z
-hub|http://hub-app:8001|2026-12-11 07:33:39.699249+00
+2026-12-11T08:08:54.975761201Z
+hub|http://hub-app:8001|2026-12-11 08:09:13.583716+00
