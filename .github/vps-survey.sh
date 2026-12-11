@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
 set +e
-A=$(docker ps --format '{{.Names}}' | grep -E "^platform-app-[0-9]+$" | head -1)
-docker restart $A >/dev/null; for i in $(seq 60); do [ "$(docker inspect -f '{{.State.Health.Status}}' $A)" = healthy ] && break; sleep 3; done
-echo health $(docker inspect -f '{{.State.Health.Status}}' $A); sleep 10
-docker exec sticks-engine-postgres-1 psql -U postgres -d sticks_shared -Atc "select * from sticks_tenant_pulsar"
+docker logs --since 15m rokct-sticks-engine 2>&1 | grep -E "run\.|ERROR" | tail -12 | grep -oE "^[0-9:.]+ [A-Z]+ [a-z._]+|run.outcome=[a-z]+|run.id=[a-z0-9]+|error=.{0,200}" | paste -sd' ' | sed 's/ \([0-9][0-9]:\)/\n\1/g'
+docker exec sticks-engine-postgres-1 psql -U postgres -d sticks_shared -Atc "select id, status, \"createdAt\" from runs order by \"createdAt\" desc limit 4" 2>&1
