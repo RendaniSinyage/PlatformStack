@@ -1,5 +1,23 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-{'company_name': 'Sticks Platforms', 'company_abbr': 'SP', 'currency': 'ZAR', 'country': 'South Africa', 'chart_of_accounts': 'Standard with Numbers', 'fy_start_date': '2026-03-01', 'fy_end_date': '2027-02-28'}
-get: {'abbr': 'SP', 'chart_of_accounts': 'Standard with Numbers', 'company_name': 'Sticks Platforms', 'cost_center': 'Main - SP', 'country': 'South Africa', 'country_change': False, 'create_chart_of_accounts_based_on': 'Standard Template', 'currency_changed': False, 'default_currency': 'ZAR', 'default_employee_advance_account': None, 'default_payroll_payable_account': None, 'default_warehouse': 'S
-rows: 1
+platform-app-12 Up 16 minutes (healthy)
+hub|http://9b46ca6d9354:8001|2026-12-10 23:04:52.785397+00
+total   
+drwxr-s--- node 999 .
+drwxr-xr-x node node ..
+-rw------- node node better_auth_secret
+-rw------- node node content_key
+-rw------- node node db_password
+-rw-r----- node 999 engine_secret
+-rw------- node node gateway_key
+-rw------- node node github_app_client_id
+-rw------- node node github_app_client_secret
+-rw------- node node github_app_id
+-rw------- node node github_app_private_key
+-rw------- node node github_app_slug
+-rw------- node node meeting_key
+-rw------- node node screen_secret
+-rw------- node node supervisor_token
+-rw------- node node updater_token
+hub-can-read
+enotfound-since-deploy 0
