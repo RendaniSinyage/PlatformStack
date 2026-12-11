@@ -19,8 +19,12 @@ if [ "$(id -u)" = 0 ]; then
   data="${STICKS_DATA:-/data}"
   helper="$(dirname "${STICKS_ENGINE:-/nonexistent}")/sticks-sandbox.mjs"
   mkdir -p "$data/secrets" "$data/home/sticks" /run/sticks
-  chown node:node "$data" "$data/secrets" && chmod 755 "$data" && chmod 700 "$data/secrets"
-  chown sticks:sticks "$data/home/sticks" /run/sticks && chmod 711 /run/sticks
+  # The secrets folder: the engine (node) owns it; the hub's pulsar user (gid HUB_GID, 999) may read engine_secret
+  # only (the hub mounts this volume read-only to link itself). The sandbox user (10001) gets nothing.
+  chown node:"${HUB_GID:-999}" "$data/secrets" && chown node:node "$data" && chmod 755 "$data" && chmod 2750 "$data/secrets"
+  # setgid on the folder: files made in it get the hub's group; fix a secret made before this rule.
+  if [ -f "$data/secrets/engine_secret" ]; then chgrp "${HUB_GID:-999}" "$data/secrets/engine_secret"; fi
+  chown -R sticks:sticks "$data/home/sticks" && chown sticks:sticks /run/sticks && chmod 711 /run/sticks
   if [ -f "$helper" ]; then
     setpriv --reuid=sticks --regid=sticks --clear-groups --reset-env \
       env SANDBOX_HOME_ROOT="$data/home/sticks" SANDBOX_SOCKET=/run/sticks/sandbox.sock node "$helper" &
@@ -46,6 +50,9 @@ mkdir -p "$sec"
 for name in engine_secret content_key better_auth_secret supervisor_token screen_secret updater_token meeting_key; do
   [ -s "$sec/$name" ] || node -e 'process.stdout.write(require("crypto").randomBytes(32).toString("base64url")+"\n")' >"$sec/$name"
 done
+# Only engine_secret is for the hub (group read); every other secret is the engine's alone.
+find "$sec" -maxdepth 1 -type f ! -name engine_secret -exec chmod 600 {} +
+chmod 640 "$sec/engine_secret"
 : "${STICKS_DB_HOST:=postgres}" "${STICKS_DB_PORT:=5432}" "${STICKS_DB_USER:=postgres}" "${STICKS_DB_NAME:=sticks_shared}"
 : "${STICKS_DB_PASSWORD:?set STICKS_DB_PASSWORD (the platform Postgres password)}"
 # The engine reads the database password from the secrets folder (sticks-server readSecret("db_password")).
