@@ -1,10 +1,17 @@
-﻿
+
 # RokctAI: Tenant Spoke Template
 # This file is used as a template by the Control Hub to spin up isolated tenants.
+
+# Container logs rotate at 10 MB x 3 files (scale review 2026-12-11): without it a chatty container fills the disk
+# between daily_clean.sh runs.
+x-default-logging: &default-logging
+  driver: json-file
+  options: {max-size: "10m", max-file: "3"}
 
 services:
   db:
     image: ghcr.io/rokctai/occultation/rpanel-db:latest
+    logging: *default-logging
     restart: unless-stopped
     environment:
       - POSTGRES_PASSWORD=${DB_PASSWORD}
@@ -23,6 +30,7 @@ services:
 
   redis:
     image: redis:7-alpine
+    logging: *default-logging
     restart: unless-stopped
     deploy:
       resources:
@@ -33,6 +41,7 @@ services:
 
   app:
     image: ghcr.io/rokctai/occultation/pulsar-tenant:latest
+    logging: *default-logging
     # Stable name so the hub can address this tenant without knowing the
     # compose project name (`docker exec <site>-app ...`).
     container_name: ${SITE_NAME}-app
@@ -56,7 +65,9 @@ services:
       # entrypoint links to it when this docker's own caller key is in /run/secrets/engine_secret (below).
       - STICKS_PULSAR_ADVERTISE=http://${SITE_NAME}-app:8001
     volumes:
-      - tenant-sites:/home/frappe/frappe-bench/sites
+      # The Pulsar image keeps its sites in /srv/pulsar (pulsar/Dockerfile VOLUME); the old Frappe path left the
+      # named volume empty and the tenant's data in an anonymous volume that `down` deletes.
+      - tenant-sites:/srv/pulsar
     # This docker's own caller key for the shared engine, minted by the server agent at create_docker (sticks-server
     # caller-keys.ts). Nothing of the engine's own (its secret, auth or content keys) is ever in a tenant docker.
     secrets: [engine_secret]

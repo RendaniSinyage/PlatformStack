@@ -9,9 +9,20 @@
 # has its engine already.
 name: sticks-engine
 
+# Container logs rotate at 10 MB x 3 files (scale review 2026-12-11): without it a chatty container fills the disk
+# between daily_clean.sh runs.
+x-default-logging: &default-logging
+  driver: json-file
+  options: {max-size: "10m", max-file: "3"}
+
 services:
   postgres:
     image: ${STICKS_DB_IMAGE:-ghcr.io/rokctai/occultation/rpanel-db:latest}
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          memory: 1G  # scale review 2026-12-11: no cap let one service push the host into OOM
     restart: unless-stopped
     environment:
       POSTGRES_PASSWORD: ${STICKS_DB_PASSWORD:?set STICKS_DB_PASSWORD}
@@ -25,6 +36,11 @@ services:
     # A fixed name: the server agent runs `docker exec rokct-sticks-engine` to mint caller keys and for site moves.
     container_name: rokct-sticks-engine
     image: ${STICKS_ENGINE_IMAGE:-ghcr.io/rokctai/occultation/sticks-engine:latest}
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          memory: 3G  # scale review 2026-12-11: no cap let one service push the host into OOM
     restart: unless-stopped
     environment:
       STICKS_DB_HOST: postgres
@@ -64,6 +80,11 @@ services:
     # Holds the provider keys (gateway.env, written by deploy-master from Occultation production.env). Only the
     # engine reaches it, on this stack's default network; no port is published and tenants never see it.
     image: nginx:1.27-alpine
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          memory: 128M  # scale review 2026-12-11: no cap let one service push the host into OOM
     restart: unless-stopped
     environment:
       GATEWAY_KEY: ${STICKS_GATEWAY_KEY:?set STICKS_GATEWAY_KEY}
