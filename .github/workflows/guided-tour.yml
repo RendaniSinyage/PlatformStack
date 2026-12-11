@@ -60,5 +60,7 @@ jobs:
   guided-tour:
     needs: check-manifest
     if: needs.check-manifest.outputs.has_tour == 'true'
-    uses: RokctAI/shared-workflows/.github/workflows/universal-guided-tour.yml@main
-    secrets: inherit
+    uses: RokctAI/shared-workflows/.github/workflows/universal-guided-tour.yml@0021d9736e1c7b9649a8cb3f2142ba6de781cb42 # shared-workflows main @ 2026-12-11
+    secrets:
+      MONOREPO_PAT: ${{ secrets.MONOREPO_PAT }}
+      GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}

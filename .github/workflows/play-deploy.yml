@@ -93,9 +93,18 @@ jobs:
     name: 🚀 Play Deploy
     needs: resolve-package
     if: needs.resolve-package.outputs.is_android_app == 'true'
-    uses: RokctAI/shared-workflows/.github/workflows/universal-play-deploy.yml@main
+    uses: RokctAI/shared-workflows/.github/workflows/universal-play-deploy.yml@0021d9736e1c7b9649a8cb3f2142ba6de781cb42 # shared-workflows main @ 2026-12-11
     with:
       app-type: ${{ needs.resolve-package.outputs.app_type }}
       track: internal
       package_name: ${{ needs.resolve-package.outputs.package_name }}
-    secrets: inherit
+    secrets:
+      PLAY_STORE_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_STORE_SERVICE_ACCOUNT_JSON }}
+      KEY_JKS: ${{ secrets.KEY_JKS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      ALIAS_PASSWORD: ${{ secrets.ALIAS_PASSWORD }}
+      GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+      MONOREPO_PAT: ${{ secrets.MONOREPO_PAT }}
+      PRODUCTION_ENV: ${{ secrets.PRODUCTION_ENV }}
+      APP_ID: ${{ secrets.APP_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}

@@ -12,7 +12,7 @@ services:
     image: ghcr.io/rokctai/occultation/rpanel-db:latest
     restart: unless-stopped
     environment:
-      - POSTGRES_PASSWORD=${DB_PASSWORD:-admin}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:?set DB_PASSWORD}
       - POSTGRES_USER=postgres
     volumes:
       - control-db-data:/var/lib/postgresql/data
@@ -51,8 +51,8 @@ services:
       IGNITION_DB_HOST: db
       IGNITION_DB_PORT: "5432"
       IGNITION_DB_ROOT_USER: postgres
-      IGNITION_DB_ROOT_PASSWORD: ${DB_PASSWORD:-admin}
-      IGNITION_ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
+      IGNITION_DB_ROOT_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      IGNITION_ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
       # The email the hub admin signs in with (Sticks app signs in by email; core #1862, control #308).
       IGNITION_ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       # The hub is its own Sticks tenant, so its admin can sign in to the Sticks app (core registers it at start).
@@ -171,7 +171,7 @@ services:
     # The one owner of public 80/443 (platform/pulsar/ingress/entrypoint.sh). Serves the hub domain, and every
     # tenant / custom-domain vhost the server agent writes into the host's /etc/nginx/conf.d (the agent reloads it
     # with SERVER_AGENT_NGINX="docker exec rokct-ingress nginx"). On rokct_tenants, so <site>-app:8000 resolves.
-    image: nginx:1.27.3-alpine
+    image: nginx:1.30.9-alpine
     container_name: rokct-ingress
     restart: unless-stopped
     entrypoint: ["/bin/sh", "/rokct/entrypoint.sh"]
