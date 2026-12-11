@@ -1,9 +1,77 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-gw400: 73
-172.23.0.2 - - [11/Dec/2026:12:10:18 +0000] "POST /anthropic/v1/messages HTTP/1.1" 400 168 "-" "sticks-role-eval/1.0" "-"
-172.23.0.2 - - [11/Dec/2026:12:10:18 +0000] "POST /anthropic/v1/messages HTTP/1.1" 400 168 "-" "sticks-role-eval/1.0" "-"
-172.23.0.2 - - [11/Dec/2026:12:10:18 +0000] "POST /anthropic/v1/messages HTTP/1.1" 400 168 "-" "sticks-role-eval/1.0" "-"
-172.23.0.2 - - [11/Dec/2026:12:10:19 +0000] "POST /anthropic/v1/messages HTTP/1.1" 400 168 "-" "sticks-role-eval/1.0" "-"
-172.23.0.2 - - [11/Dec/2026:12:10:52 +0000] "POST /anthropic/v1/messages HTTP/1.1" 400 168 "-" "sticks-role-eval/1.0" "-"
-engine-temp: 0
+== hostname/mailname
+mail.juvo.app
+juvo.app
+== listeners 25/465/587
+LISTEN 0      4096         0.0.0.0:587       0.0.0.0:*    users:(("docker-proxy",pid=3540269,fd=8))              
+LISTEN 0      4096         0.0.0.0:25        0.0.0.0:*    users:(("docker-proxy",pid=3540245,fd=8))              
+LISTEN 0      4096            [::]:587          [::]:*    users:(("docker-proxy",pid=3540276,fd=8))              
+LISTEN 0      4096            [::]:25           [::]:*    users:(("docker-proxy",pid=3540253,fd=8))              
+== containers
+platform-hub-mail-1 0.0.0.0:25->25/tcp, [::]:25->25/tcp, 0.0.0.0:587->587/tcp, [::]:587->587/tcp
+rokct-ingress 0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp
+== cert 25
+subject=CN=mail.usesticks.com
+X509v3 Subject Alternative Name: 
+    DNS:mail.usesticks.com
+notAfter=Mar  8 00:08:55 2027 GMT
+== cert 587
+subject=CN=mail.usesticks.com
+X509v3 Subject Alternative Name: 
+    DNS:mail.usesticks.com
+notAfter=Mar  8 00:08:55 2027 GMT
+== cert 465
+Could not find certificate from <stdin>
+== dns
+mail.juvo.app A: 127.0.1.1       STREAM mail.juvo.app
+juvo.app A: <HOST>   STREAM juvo.app
+mail.usesticks.com A: <HOST>   STREAM mail.usesticks.com
+10 mail.juvo.app.
+== hub-mail domains
+container=platform-hub-mail-1
+dc_other_hostnames='mail.usesticks.com:juvo.app:rokct.ai:supacharge.school:usesticks.com:cortexagency.co'
+dc_relay_domains=''
+primary_hostname = mail.usesticks.com
+domainlist local_domains = MAIN_LOCAL_DOMAINS
+domainlist relay_to_domains = MAIN_RELAY_TO_DOMAINS
+.ifndef MAIN_PRIMARY_HOSTNAME_AS_QUALIFY_DOMAIN
+.ifndef MAIN_QUALIFY_DOMAIN
+qualify_domain = ETC_MAILNAME
+qualify_domain = MAIN_QUALIFY_DOMAIN
+MAIN_LOG_SELECTOR = +smtp_protocol_error +smtp_syntax_error +tls_certificate_verified +tls_peerdn
+tls_certificate = /etc/exim4/tls/fullchain.pem
+.ifdef MAIN_ALLOW_DOMAIN_LITERALS
+allow_domain_literals
+.ifdef MAIN_HARDCODE_PRIMARY_HOSTNAME
+primary_hostname = MAIN_HARDCODE_PRIMARY_HOSTNAME
+.ifndef MAIN_TLS_CERTIFICATE
+MAIN_TLS_CERTIFICATE = CONFDIR/exim.crt
+domainlist local_domains = MAIN_LOCAL_DOMAINS
+domainlist relay_to_domains = MAIN_RELAY_TO_DOMAINS
+.ifndef MAIN_PRIMARY_HOSTNAME_AS_QUALIFY_DOMAIN
+README
+cortexagency.co
+juvo.cortexagency.co
+mail.juvo.app
+mail.rokct.ai
+mail.usesticks.com
+platform.juvo.app
+platform.usesticks.com
+polaris.cortexagency.co
+rokct.ai
+southriver.cortexagency.co
+sticks.cortexagency.co
+supacharge.school
+telephony.cortexagency.co
+usesticks.com
+www.cortexagency.co
+www.usesticks.com
+[0;34m  - Checking reverse DNS... [0m[0;33m⚠ PTR mismatch: expected mail.usesticks.com, got 'mail.juvo.app'[0m
+[0;34mjuvo.app:[0m
+dkim._domainkey.juvo.app. TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAndhmp27OqYoK+X2juuvWxmyVo6TkFQ8SsSUiWruk2oC+nWLj5M5JKpa1ogZqR/RTh2JMZRzfzUCdUCD5sdRRkFs9+WHq/a5o8MrlItVnJCs8xURWyIIfWsslWLnRK8N+jbfnND+hRXG9UIYZRjwwIZ5C04WzdIvO8QMBua+U+mou9CCTIYkJhgneffjLZIdM4RFTb4kEyy/io+JziIKlPCeu+XGLric6EklD9rXBHBWqLqeKFTPqHiI7ZCKJyp6S4XwoS+jMEovQ+aXLz1i8Hlm6kElp8dphn8hMEBA+dprS62d1I+76EyGXxf3WCH0rMIBQyDheNrLFHp5ftb7fGwIDAQAB"
+  juvo.app. TXT "v=spf1 a mx ip4:<HOST> ~all"
+  _dmarc.juvo.app. TXT "v=DMARC1; p=quarantine; rua=mailto:sinyage@gmail.com; fo=1"
+== host exim
+inactive
+SSH_EXIT=3
