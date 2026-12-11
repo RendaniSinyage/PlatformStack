@@ -1,12 +1,34 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-platform-app-11
-HUB_COMPANY_ABBR=SP
-STICKS_TENANT=hub
-HUB_COMPANY_COUNTRY=South Africa
-HUB_COMPANY_CURRENCY=ZAR
-STICKS_PULSAR_ADVERTISE=http://hub-app:8001
-STICKS_TENANT_COMPANY=Sticks Platforms
-STICKS_TENANT_SITE=platform.usesticks.com
-HUB_COMPANY_NAME=Sticks Platforms
-ghcr.io/rokctai/occultation/pulsar-hub:latest sha256:dfe830a8e684095e735e301b908c463107c788e8134a45ae1ca4839aadc11b53 2026-12-11T00:25:59.469595825Z
+/srv/pulsar:
+apps
+logs
+run
+sites
+status-state.json
+/opt/pulsar/framework/pulsar/hub_company_v16.py
+127.0.0.1 - - [11/Dec/2026 00:38:41] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [11/Dec/2026 00:38:57] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [11/Dec/2026 00:39:12] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [11/Dec/2026 00:39:28] "GET /api/method/ping HTTP/1.1" 200 19
+172.21.0.7 - - [11/Dec/2026 00:39:39] "GET /api/method/status HTTP/1.0" 200 621
+127.0.0.1 - - [11/Dec/2026 00:39:43] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [11/Dec/2026 00:39:59] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [11/Dec/2026 00:40:14] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [11/Dec/2026 00:40:30] "GET /api/method/ping HTTP/1.1" 200 19
+172.21.0.7 - - [11/Dec/2026 00:40:37] "GET /api/method/status HTTP/1.0" 200 621
+127.0.0.1 - - [11/Dec/2026 00:40:45] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [11/Dec/2026 00:41:01] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [11/Dec/2026 00:41:16] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [11/Dec/2026 00:41:32] "GET /api/method/ping HTTP/1.1" 200 19
+172.21.0.7 - - [11/Dec/2026 00:41:38] "GET /api/method/status HTTP/1.0" 200 621
+127.0.0.1 - - [11/Dec/2026 00:41:48] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [11/Dec/2026 00:42:03] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [11/Dec/2026 00:42:19] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [11/Dec/2026 00:42:34] "GET /api/method/ping HTTP/1.1" 200 19
+172.21.0.7 - - [11/Dec/2026 00:42:40] "GET /api/method/status HTTP/1.0" 200 621
+127.0.0.1 - - [11/Dec/2026 00:42:50] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [11/Dec/2026 00:43:05] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [11/Dec/2026 00:43:21] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [11/Dec/2026 00:43:37] "GET /api/method/ping HTTP/1.1" 200 19
+172.21.0.7 - - [11/Dec/2026 00:43:37] "GET /api/method/status HTTP/1.0" 200 621
