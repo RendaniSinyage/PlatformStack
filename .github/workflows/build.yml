@@ -700,7 +700,8 @@ jobs:
           # go only to platform/gateway.env, never to the engine. Rewritten whole each deploy over stdin; an empty
           # value means the gateway answers 503 for that provider. Values never shown.
           if [ -f "$ENV_FILE" ]; then
-            { printf 'GATEWAY_ANTHROPIC_KEY=%s\n' "$(grep -E '^STICKS_GATEWAY_ANTHROPIC_KEY=' "$ENV_FILE" | tail -1 | cut -d= -f2- | sed 's/\r$//; s/^"\(.*\)"$/\1/')"; } \
+            { printf 'GATEWAY_ANTHROPIC_KEY=%s\n' "$(grep -E '^STICKS_GATEWAY_ANTHROPIC_KEY=' "$ENV_FILE" | tail -1 | cut -d= -f2- | sed 's/\r$//; s/^"\(.*\)"$/\1/')"; \
+              printf 'GATEWAY_GROQ_KEY=%s\n' "$(grep -E '^GROQ_API_KEY=' "$ENV_FILE" | tail -1 | cut -d= -f2- | sed 's/\r$//; s/^"\(.*\)"$/\1/')"; } \
               | RUN "umask 077; cat > /home/frappe/PlatformStack/platform/gateway.env"
             echo "✅ Model gateway keys copied (values not shown)"
           fi
