@@ -159,7 +159,7 @@ for d in /etc/letsencrypt/live/mail.*; do
   cp -L "$d/fullchain.pem" "$d/privkey.pem" "${SNI_DIR}/$h/"
   chgrp -R "${EXIM_USER}" "${SNI_DIR}/$h"
   chmod 750 "${SNI_DIR}/$h"
-  chmod 640 "${SNI_DIR}/$h/privkey.pem"
+  chmod 640 "${SNI_DIR}/$h/fullchain.pem" "${SNI_DIR}/$h/privkey.pem"
 done
 chgrp "${EXIM_USER}" "${SNI_DIR}"
 chmod 750 "${SNI_DIR}"
