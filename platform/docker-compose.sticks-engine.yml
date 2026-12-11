@@ -29,8 +29,12 @@ services:
     environment:
       STICKS_DB_HOST: postgres
       STICKS_DB_PASSWORD: ${STICKS_DB_PASSWORD:?set STICKS_DB_PASSWORD}
-      # The engine's public address; each tenant site's vhost forwards https://<site>/sticks-engine/ here.
-      STICKS_ENGINE_URL: ${STICKS_ENGINE_URL:-http://sticks-engine:3100}
+      # The engine's public https address (each site's vhost forwards https://<site>/sticks-engine/ here) comes from
+      # engine-hub.env (STICKS_ENGINE_URL, written by the deploy from PLATFORM_DOMAIN). Without an https address the
+      # engine turns off its Pulsar routes (the app's person gateway, plugin tools, Stick accounts), so the hub admin
+      # got 404 on every Pulsar call. STICKS_PULSAR_URL is only a default: calls for a site go to that tenant's own
+      # Pulsar (pulsar-site-fetch.ts).
+      STICKS_PULSAR_URL: ${STICKS_PULSAR_URL:-http://hub:8000}
       # Model calls go through model-gateway below; the entrypoint writes STICKS_GATEWAY_KEY to secrets/gateway_key.
       # Auto model router (cheapest first).
       STICKS_AUTO_MODELS: ${STICKS_AUTO_MODELS:-anthropic/claude-haiku-5-5,anthropic/claude-sonnet-5-5,anthropic/claude-opus-5-5}
