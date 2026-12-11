@@ -51,7 +51,7 @@ render() {
         client_max_body_size 50m;
     }
     # The hub's front page: a public status page (status/index.html) reading /api/method/status.
-    location = / { root /rokct/status; try_files /index.html =404; add_header Cache-Control no-store; }
+    location = / { root /rokct/status; try_files /index.html =404; add_header Cache-Control no-store; include /etc/nginx/security_headers.conf; }
     location / {
         proxy_pass \$hub_up;
         proxy_set_header Host \$host;
@@ -72,6 +72,7 @@ $acme
     echo "server { listen 443 ssl; server_name $SITE_NAME;
     ssl_certificate $live/fullchain.pem;
     ssl_certificate_key $live/privkey.pem;
+    include /etc/nginx/security_headers.conf;
 $proxy
 }"
   else
@@ -133,6 +134,7 @@ render_sites() {
         proxy_cache_use_stale error timeout updating http_502 http_503;
         proxy_cache_lock on;
         add_header X-Site-Cache \$upstream_cache_status always;
+        include /etc/nginx/security_headers.conf;
         client_max_body_size 50m;
     }"
       ;;
@@ -145,6 +147,7 @@ $acme
       echo "server { listen 443 ssl; server_name $dom;
     ssl_certificate $live/fullchain.pem;
     ssl_certificate_key $live/privkey.pem;
+    include /etc/nginx/security_headers.conf;
 $proxy
 }"
     else
@@ -173,6 +176,23 @@ write() {
   return $changed
 }
 
+# Security (public check 2026-12-11): hide versions, modern TLS only, and the standard security headers.
+# add_header is not inherited into a location that has its own add_header, so those locations include the snippet too.
+cat >/etc/nginx/security_headers.conf <<'SEC'
+add_header Strict-Transport-Security "max-age=31536000" always;
+add_header X-Frame-Options SAMEORIGIN always;
+add_header X-Content-Type-Options nosniff always;
+add_header Referrer-Policy strict-origin-when-cross-origin always;
+add_header Permissions-Policy "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)" always;
+add_header Content-Security-Policy-Report-Only "default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'" always;
+SEC
+cat >/etc/nginx/conf.d/01-security.conf <<'SEC'
+server_tokens off;
+proxy_hide_header X-Powered-By;
+ssl_protocols TLSv1.2 TLSv1.3;
+ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305;
+ssl_prefer_server_ciphers on;
+SEC
 rm -f /etc/nginx/conf.d/default.conf
 write || true
 (
