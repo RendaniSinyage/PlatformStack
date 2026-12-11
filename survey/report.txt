@@ -1,51 +1,54 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== dkim files
--rw-r----- 1 root Debian-exim  282 Dec 11 17:21 /etc/exim4/dkim_keys
+juvo.app: /etc/exim4/dkim/juvo.app/mail.private
+rokct.ai: /etc/exim4/dkim/rokct.ai/mail.private
+supacharge.school: /etc/exim4/dkim/supacharge.school/mail.private
+usesticks.com: /etc/exim4/dkim/usesticks.com/mail.private
+cortexagency.co: /etc/exim4/dkim/cortexagency.co/mail.private
+/etc/exim4/dkim/cortexagency.co/:
+total 20
+drwx------ 2 Debian-exim root        4096 Dec  7 22:26 .
+drwxr-xr-x 7         108         112 4096 Dec  7 22:26 ..
+-rw------- 1 Debian-exim root         450 Dec 11 17:21 dns_record.txt
+-rw-r----- 1 root        Debian-exim 1704 Dec  7 22:26 mail.private
+-rw-r--r-- 1 Debian-exim root         451 Dec  7 22:26 mail.public
 
-/etc/exim4/dkim:
-total 28
-drwxr-xr-x 7         108  112 4096 Dec  7 22:26 .
-drwxr-xr-x 5 root        root 4096 Dec 11 17:21 ..
-drwx------ 2 Debian-exim root 4096 Dec  7 22:26 cortexagency.co
-drwxr-xr-x 2 Debian-exim  112 4096 Dec  7 22:26 juvo.app
-drwxr-xr-x 2 Debian-exim root 4096 Dec  7 22:26 rokct.ai
-drwx------ 2 Debian-exim root 4096 Dec  7 22:26 supacharge.school
-drwx------ 2 Debian-exim root 4096 Dec  7 22:26 usesticks.com
-24:dkim_domain = DKIM_DOMAIN
-27:dkim_identity = DKIM_IDENTITY
-30:dkim_selector = DKIM_SELECTOR
-33:dkim_private_key = DKIM_PRIVATE_KEY
-36:dkim_canon = DKIM_CANON
-39:dkim_strict = DKIM_STRICT
-42:dkim_sign_headers = DKIM_SIGN_HEADERS
-45:dkim_timestamps = DKIM_TIMESTAMPS
-1:remote_smtp_dkim:
-3:  dkim_domain = ${lookup{$sender_address_domain}lsearch{/etc/exim4/dkim_keys}{$sender_address_domain}{}}
-4:  dkim_selector = DKIM_SELECTOR
-5:  dkim_private_key = ${lookup{$sender_address_domain}lsearch{/etc/exim4/dkim_keys}{$value}{0}}
-6:  dkim_canon = relaxed
-3:DKIM_SELECTOR = dkim
-== dkim pubkeys
-== recent outgoing DKIM
-2026-12-11 10:53:56 1xbyGC-0000BF-0X <= bounces+31859940-98f3-dev=supacharge.school@em9672.mail.anthropic.com H=o1.ptr3998.mail.anthropic.com [149.72.89.246] P=esmtps X=TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_128_GCM:128 CV=no S=26105 DKIM=mail.anthropic.com id=xDF4qjsPTHqtbVKeGhju9A@geopod-ismtpd-30
-2026-12-11 12:56:19 1xc0Ac-00009k-29 <= qmtebele@fetola.co.za H=mail-swedencentralazon11023105.outbound.protection.outlook.com (GVXPR05CU001.outbound.protection.outlook.com) [52.101.83.105] P=esmtps X=TLS1.3:ECDHE_SECP384R1__ECDSA_SECP256R1_SHA256__AES_256_GCM:256 CV=no K S=87256 DKIM=fetola.co.za id=AS2PR02MB9691D34E7C063D46E33F3A76FB532@AS2PR02MB9691.eurprd02.prod.outlook.com
-2026-12-11 13:05:54 1xc0Ju-0000AS-1u <= bounces+hello=juvo.app@bh.mail.beehiiv.com H=bh186-33.smtp-out.beehiivmail.net [69.67.186.33] P=esmtp S=76636 DKIM=mail.beehiiv.com id=20261211.130553.a2b94619@mta31
-2026-12-11 14:01:51 1xc1C3-0000Ad-1R <= 3TgIcawgTBSMMN-QDOKX9BBNTMSR.FNNFKD.BNLGDKKNITUN.9OO@identity-reachout.bounces.google.com H=mail (mail-yw1-x1145.google.com) [172.21.0.1] P=esmtps X=TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_128_GCM:128 CV=no K S=11403 DKIM=accounts.google.com id=2StCZrT5gIVzfFF75FHTXg@notifications.google.com
-2026-12-11 17:21:48 1xc4JY-00008f-2F <= bounces+401323-7aeb-hello=juvo.app@em3376.mailer.payfast.io H=o2.email.payfast.co.za [208.117.57.134] P=esmtps X=TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_128_GCM:128 CV=no S=19073 DKIM=mailer.payfast.io id=2f1e9a8723bfa22086a90e17387bcbfb@payfast.io
-== env names with CLOUDFLARE/CF_
-== ingress
-nginx version: nginx/1.27.3
-/etc/nginx/conf.d/10-sites.conf:36:        add_header X-Site-Cache $upstream_cache_status always;
-/etc/nginx/conf.d/10-sites.conf:71:        add_header X-Site-Cache $upstream_cache_status always;
-/etc/nginx/conf.d/10-sites.conf:106:        add_header X-Site-Cache $upstream_cache_status always;
-/etc/nginx/conf.d/10-sites.conf:141:        add_header X-Site-Cache $upstream_cache_status always;
-/etc/nginx/conf.d/10-sites.conf:176:        add_header X-Site-Cache $upstream_cache_status always;
-/etc/nginx/conf.d/10-sites.conf:211:        add_header X-Site-Cache $upstream_cache_status always;
-/etc/nginx/conf.d/10-sites.conf:246:        add_header X-Site-Cache $upstream_cache_status always;
-/etc/nginx/conf.d/10-sites.conf:281:        add_header X-Site-Cache $upstream_cache_status always;
-/etc/nginx/conf.d/10-sites.conf:316:        add_header X-Site-Cache $upstream_cache_status always;
-/etc/nginx/conf.d/10-sites.conf:361:        add_header X-Site-Cache $upstream_cache_status always;
-/etc/nginx/conf.d/00-hub.conf:27:    location = / { root /rokct/status; try_files /index.html =404; add_header Cache-Control no-store; }
-00-hub.conf
-10-sites.conf
+/etc/exim4/dkim/juvo.app/:
+total 24
+drwxr-xr-x 2 Debian-exim         112 4096 Dec  7 22:26 .
+drwxr-xr-x 7         108         112 4096 Dec  7 22:26 ..
+-rw------- 1 Debian-exim root         443 Dec 11 17:21 dns_record.txt
+-rw-r--r-- 1 Debian-exim root           9 May  5  2026 juvo.app
+-rw-r----- 1 root        Debian-exim 1704 May  5  2026 mail.private
+-rw-r--r-- 1 Debian-exim         112  451 May  5  2026 mail.public
+
+/etc/exim4/dkim/rokct.ai/:
+total 20
+drwxr-xr-x 2 Debian-exim root        4096 Dec  7 22:26 .
+drwxr-xr-x 7         108         112 4096 Dec  7 22:26 ..
+-rw------- 1 Debian-exim root         443 Dec 11 17:21 dns_record.txt
+-rw-r----- 1 root        Debian-exim 1704 May  5  2026 mail.private
+-rw-r--r-- 1 Debian-exim root         451 May  5  2026 mail.public
+
+/etc/exim4/dkim/supacharge.school/:
+total 20
+drwx------ 2 Debian-exim root        4096 Dec  7 22:26 .
+drwxr-xr-x 7         108         112 4096 Dec  7 22:26 ..
+-rw------- 1 Debian-exim root         452 Dec 11 17:21 dns_record.txt
+-rw-r----- 1 root        Debian-exim 1704 Dec  7 22:26 mail.private
+-rw-r--r-- 1 Debian-exim root         451 Dec  7 22:26 mail.public
+
+/etc/exim4/dkim/usesticks.com/:
+total 20
+drwx------ 2 Debian-exim root        4096 Dec  7 22:26 .
+drwxr-xr-x 7         108         112 4096 Dec  7 22:26 ..
+-rw------- 1 Debian-exim root         448 Dec 11 17:21 dns_record.txt
+-rw-r----- 1 root        Debian-exim 1704 Dec  7 22:26 mail.private
+-rw-r--r-- 1 Debian-exim root         451 Dec  7 22:26 mail.public
+== PUBKEYS
+PUB cortexagency.co mail.private MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2NHt4I9b+aP8jhx2beTYSNHce51vHGm1p64lJ/8Ggvqf0LgaU1q9/vGdWvG3UAuwPJg43dQgDxKIapRcEV884L2IES51cuwHQO3+KmYzd3zlkEIMiwSw6BdpcVgbSZTXHZvg2yOcB5rwwRGSu3wLJt8xgHgG4izQquRUHiTKRnxJqMqxeW3J8ehUjPNvP9exssAlGqxRuF08TGXcyAn7F1byB2yghV8Nci19dgCGrrj3jMxde2IfjXTLrFRWyuW5b6rvWWG3rNPw3SR05yxZJurRclwR4tgmShNcBelpqGGfD6qi9SuGdEJzYCoLto0pu//DMWKG0pdXjsDlC0QKGwIDAQAB
+PUB juvo.app mail.private MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAndhmp27OqYoK+X2juuvWxmyVo6TkFQ8SsSUiWruk2oC+nWLj5M5JKpa1ogZqR/RTh2JMZRzfzUCdUCD5sdRRkFs9+WHq/a5o8MrlItVnJCs8xURWyIIfWsslWLnRK8N+jbfnND+hRXG9UIYZRjwwIZ5C04WzdIvO8QMBua+U+mou9CCTIYkJhgneffjLZIdM4RFTb4kEyy/io+JziIKlPCeu+XGLric6EklD9rXBHBWqLqeKFTPqHiI7ZCKJyp6S4XwoS+jMEovQ+aXLz1i8Hlm6kElp8dphn8hMEBA+dprS62d1I+76EyGXxf3WCH0rMIBQyDheNrLFHp5ftb7fGwIDAQAB
+PUB rokct.ai mail.private MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmRYWU9kWzojHjQsJ2iiSJezspT0XlkBNr8tRqoCWZ6FhOLxJ3hVgvFdvL3hXGCyT1wTcSp38StVpvCpyBsu8BAO9Ko7hw3b0riq9TNqWs+urPVgu+cypqwNCcncwCSAa5oqw5WRJVTT24uLNA2fBTVZJZv4VIaKDwsKDOfPwtyhMk2ahN8wrK4sjnoH3PMH/JTZpllLEPhkFYAaLUE3649zDM3XImrWKLI4n5Q7dX33oJUsfwqgJn3c078zzeNiXvTDXOwtVS0eiK35Rz6IydP0ATl/odrDYwh6fjP3J6ouDOdvI5iwwUJvo34vv3/QLmx+2qeNDKZKvCTOsdtGcJwIDAQAB
+PUB supacharge.school mail.private MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnSd8qBCppnTir3Z3frH8BVFH3dFpc+0y5URerXaX/OKI6ZauxwjooW2295owgf3aIs5CaAGERM9LKNgHW6Y7dhDJkCyt2JZEoxr3xGE3S1v6/cRY4SiULyeBwxeTSVe0Zm+1qf9CoG/sny0K6CpcgskgA76l6aVkN2qcHQ6cJNOx9AREBOBOtcqRofx97mG9MEFMxCnZ4wxAYJlJeCRkR9qWBfFbUsXkyDKpoL2Qcp9lqznK6eH1Vr8JxPe7GZy9ean1X1Qv+GytkhKfMuYCwrVUkWsYM8e2XhYYUtL+cv4Y1opdwAP7+miZv0xA8rFqMj962qbMMryhKKfOFUxkvwIDAQAB
+PUB usesticks.com mail.private MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxT75e9I3gJcGXyCpXhOLtMAHEsMHWqFDSqdKBwbwf7S6uWZgSWss7iqXVDyD2p+24rA55cNjtJxJJhngfoNCH7muJd8/GtyEgB9L982gD8hinzL9ncp+umQgyRFARF33R8qJU31kTBhxurA/HB8I/8nyNO6xZb4Zpr3DmQsTjZlDC7WloTkqJNEpI2cszroAuyZgQ7ob56/1qY7f0r6zj0Qg/QGtFVoExmWIjAGsLhG8PnrjqkLW6JoVYYLvGH726L51qlVsSqGBtP9n/goY/gS9V+b/VjUFF93us4/bzchphBtNUohQwaL8lr67L+XYmG6s0+aQVsvdnK3qaI3ZiQIDAQAB
+== CAA/frontend
