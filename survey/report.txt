@@ -1,12 +1,10 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-2026-12-11 00:26:08,672 pulsar.ignition.runner migrated Pulsar site {"patches": [], "typed": {"columns": 0, "skipped": {"Support Settings": "child Support Search Source not loaded", "Task": "child Task Depends On not loaded"}, "tables": 0}}
-172.21.0.7 - - [11/Dec/2026 00:28:20] "GET /.env.production HTTP/1.0" 404 22
-172.21.0.7 - - [11/Dec/2026 00:28:20] "GET /.env HTTP/1.0" 404 22
-172.21.0.7 - - [11/Dec/2026 00:28:31] "GET /.git/config HTTP/1.0" 404 22
-172.21.0.7 - - [11/Dec/2026 00:28:44] "GET /favicon.ico HTTP/1.0" 404 22
-172.21.0.7 - - [11/Dec/2026 00:37:04] "GET /favicon.ico HTTP/1.0" 404 22
-172.21.0.7 - - [11/Dec/2026 00:37:49] "GET /favicon.ico HTTP/1.0" 404 22
-total 8
-drwxr-x--- 2 pulsar pulsar 4096 Dec  7 21:22 .
-drwxr-xr-x 7 pulsar pulsar 4096 Dec  8 22:21 ..
+ls: cannot open directory '/sticks-engine/secrets': Permission denied
+uid=999(pulsar) gid=999(pulsar) groups=999(pulsar)
+/opt/pulsar/framework/pulsar/ignition/pulsar_site.py:340:            from pulsar import hub_company_v16  # the hub's own company (HUB_COMPANY_NAME; tenants have none set)
+/opt/pulsar/framework/pulsar/ignition/pulsar_site.py:341:            hub_company_v16.ensure(reg.store, env or os.environ, reg=reg)
+/opt/pulsar/framework/pulsar/ignition/pulsar_site.py:434:        from pulsar import hub_company_v16
+/opt/pulsar/framework/pulsar/ignition/pulsar_site.py:435:        hub_company_v16.ensure(reg.store, env or os.environ, reg=reg)
+ModuleNotFoundError: No module named 'pulsar_erp'
+0
