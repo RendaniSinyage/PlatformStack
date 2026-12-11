@@ -49,13 +49,13 @@ jobs:
           n=1
           for target in 1 5 10 20 30 40 50; do
             secs=0
-            while [ $n -lt $target ]; do
+            while [ "$n" -lt "$target" ]; do
               n=$((n+1)); s=$(date +%s)
               docker exec app python -m pulsar.ignition --root /srv/pulsar new-site s$n.localhost --persona tenant --engine pulsar >/dev/null 2>&1 || echo "new-site s$n failed"
               secs=$(( $(date +%s) - s ))
             done
             fail=0
-            for i in $(seq 1 $n); do touch_site s$i.localhost || fail=$((fail+1)); done
+            for i in $(seq 1 "$n"); do touch_site s$i.localhost || fail=$((fail+1)); done
             sleep 5
             echo "| $n | $(mem app) | $(mem pg) | $(dbsize) | $(conns) | $secs | $fail |" | tee -a "$GITHUB_STEP_SUMMARY"
           done
