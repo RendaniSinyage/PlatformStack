@@ -149,15 +149,20 @@ fi
 # Per-domain certificates (SNI): a client that connects as mail.<domain> (e.g. Gmail "Send mail as"
 # set to mail.juvo.app) gets that host's certificate instead of the primary one. Copied like above.
 SNI_DIR=/etc/exim4/tls/sni
-rm -rf "${SNI_DIR}"; mkdir -p "${SNI_DIR}"
+rm -rf "${SNI_DIR}"
+mkdir -p "${SNI_DIR}"
 for d in /etc/letsencrypt/live/mail.*; do
   [ -f "$d/fullchain.pem" ] && [ -f "$d/privkey.pem" ] || continue
-  h=$(basename "$d"); [ "$h" = "${PRIMARY_HOSTNAME}" ] && continue
+  h=$(basename "$d")
+  [ "$h" = "${PRIMARY_HOSTNAME}" ] && continue
   mkdir -p "${SNI_DIR}/$h"
   cp -L "$d/fullchain.pem" "$d/privkey.pem" "${SNI_DIR}/$h/"
-  chgrp -R "${EXIM_USER}" "${SNI_DIR}/$h"; chmod 750 "${SNI_DIR}/$h"; chmod 640 "${SNI_DIR}/$h/privkey.pem"
+  chgrp -R "${EXIM_USER}" "${SNI_DIR}/$h"
+  chmod 750 "${SNI_DIR}/$h"
+  chmod 640 "${SNI_DIR}/$h/privkey.pem"
 done
-chgrp "${EXIM_USER}" "${SNI_DIR}"; chmod 750 "${SNI_DIR}"
+chgrp "${EXIM_USER}" "${SNI_DIR}"
+chmod 750 "${SNI_DIR}"
 
 # Only advertise STARTTLS when the certificate actually exists; otherwise the
 # handshake fails and AUTH (gated on tls_in_cipher) never becomes available.
