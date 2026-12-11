@@ -39,6 +39,8 @@ services:
       # Auto model router (cheapest first).
       STICKS_AUTO_MODELS: ${STICKS_AUTO_MODELS:-anthropic/claude-haiku-5-5,anthropic/claude-sonnet-5-5,anthropic/claude-opus-5-5}
       STICKS_GATEWAY_URL: ${STICKS_GATEWAY_URL:-http://model-gateway:8080}
+      # Backup models when the main model fails (sticks-server patch 0046).
+      STICKS_BACKUP_MODELS: ${STICKS_BACKUP_MODELS:-anthropic/claude-sonnet-5-5,anthropic/claude-haiku-5-5}
       STICKS_GATEWAY_KEY: ${STICKS_GATEWAY_KEY:?set STICKS_GATEWAY_KEY}
     # The Sticks GitHub App (optional; GitHub tools stay hidden without it): GITHUB_APP_ID, GITHUB_APP_SLUG,
     # GITHUB_APP_CLIENT_ID, GITHUB_APP_CLIENT_SECRET, GITHUB_APP_PRIVATE_KEY_B64. The deploy writes this file from
