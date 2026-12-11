@@ -317,14 +317,14 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: sticks-engine-out
-          key: sticks-engine-13f50390ee10104ce161d294bca7b7aeb0c246c1
+          key: sticks-engine-ca91f9abb88248a4ae4161f9bba32d3af6cf551d
 
       - name: Build Sticks engine (pinned)
         if: steps.sticks_cache.outputs.cache-hit != 'true'
         timeout-minutes: 20
         env:
           GIT_TOKEN: ${{ secrets.MONOREPO_PAT || github.token }}
-          STICKS_SERVER_REF: 13f50390ee10104ce161d294bca7b7aeb0c246c1
+          STICKS_SERVER_REF: ca91f9abb88248a4ae4161f9bba32d3af6cf551d
         run: |
           set -eu
           git init -q sticks-server
@@ -347,7 +347,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: sticks-engine-out
-          key: sticks-engine-13f50390ee10104ce161d294bca7b7aeb0c246c1
+          key: sticks-engine-ca91f9abb88248a4ae4161f9bba32d3af6cf551d
 
       # Layer cache in GitHub's cache: an image whose inputs did not change rebuilds from cache in seconds, so a
       # merge rebuilds only what changed. Needs the docker-container builder (the default driver can't export it).
@@ -715,7 +715,9 @@ jobs:
           fi
           # The hub owner's email for their Sticks profile (sticks-server #210): ADMIN_EMAIL -> engine-hub.env.
           if [ -f "$ENV_FILE" ]; then
-            printf 'HUB_ADMIN_EMAIL=%s\n' "$(grep -E '^ADMIN_EMAIL=' "$ENV_FILE" | tail -1 | cut -d= -f2- | sed 's/\r$//; s/^"\(.*\)"$/\1/')" \
+            { printf 'HUB_ADMIN_EMAIL=%s\n' "$(grep -E '^ADMIN_EMAIL=' "$ENV_FILE" | tail -1 | cut -d= -f2- | sed 's/\r$//; s/^"\(.*\)"$/\1/')"
+              # The hub's site for the Operator brief (sticks-server #220): PLATFORM_DOMAIN -> STICKS_HUB_SITE.
+              printf 'STICKS_HUB_SITE=%s\n' "$(grep -E '^PLATFORM_DOMAIN=' "$ENV_FILE" | tail -1 | cut -d= -f2- | sed 's/\r$//; s/^"\(.*\)"$/\1/')"; } \
               | RUN "umask 077; cat > /home/frappe/PlatformStack/platform/engine-hub.env"
             echo "✅ Hub admin email copied for the engine"
           fi
