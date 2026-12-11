@@ -1,4 +1,8 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-health healthy
-hub|http://hub-app:8001|2026-12-11 06:29:08.426638+00
+run.id=cmxilrnyb000201qje0hk6j6e run.id=cmxilrnyb000201qje0hk6j6e error=Error: No prompt definitions found run.id=cmxilrnyb000201qje0hk6j6e run.outcome=failed
+06:26:21.575 ERROR run.failed run.id=cmxilrnyb000201qje0hk6j6e run.outcome=failed error=Error: getaddrinfo ENOTFOUND 9b46ca6d9354 run.id=cmxilrnyb000201qje0hk6j6e run.id=cmxilrnyb000201qje0hk6j6e
+cmxilrnyb000201qje0hk6j6e|failed|2026-12-11 06:26:21.059
+cmxijzuhu000001qjexpirnpj|failed|2026-12-11 05:36:43.554
+cmxi6rmey000701ny7ziuqt4i|failed|2026-12-10 23:26:24.826
+cmxi6phqc000001nyk8lag161|failed|2026-12-10 23:24:45.444
