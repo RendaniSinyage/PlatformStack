@@ -2,6 +2,9 @@
 # /<provider>/. The engine sends its gateway key where the provider key would go; we check it and swap in the
 # real key, which only this container holds (Occultation production.env STICKS_GATEWAY_ANTHROPIC_KEY).
 # Reached only on the engine stack's private network; never published or routed by the ingress.
+# Groq pacing (Ray 2026-12-11): calls over the rate wait in line (up to 120, paced) instead of failing; past that 429.
+limit_req_zone $server_name zone=groq:1m rate=${GATEWAY_GROQ_RPM}r/m;
+
 server {
     listen 8080;
     client_max_body_size 50m;
@@ -22,11 +25,13 @@ server {
     }
 
     # Groq: the last backup, only for a full Anthropic outage (sticks-server patch 0046, Ray 2026-12-11). Off (503)
-    # while no key is set (Occultation production.env STICKS_GATEWAY_GROQ_KEY). OpenAI-shaped API; bearer auth.
+    # while no key is set (Occultation production.env GROQ_API_KEY, the key we already have). OpenAI-shaped API; bearer auth.
     location /groq/ {
         if ($http_authorization != "Bearer ${GATEWAY_KEY}") { return 401 '{"error":"unknown gateway key"}'; }
         set $groq_key "${GATEWAY_GROQ_KEY}";
         if ($groq_key = "") { return 503 '{"error":"no Groq key on the gateway"}'; }
+        limit_req zone=groq burst=120;
+        limit_req_status 429;
         proxy_pass https://api.groq.com/openai/v1/;
         proxy_ssl_server_name on;
         proxy_set_header Host api.groq.com;

@@ -67,6 +67,8 @@ services:
     restart: unless-stopped
     environment:
       GATEWAY_KEY: ${STICKS_GATEWAY_KEY:?set STICKS_GATEWAY_KEY}
+      # Groq requests per minute for the backup (set to the Groq account's limit for the model).
+      GATEWAY_GROQ_RPM: ${STICKS_GATEWAY_GROQ_RPM:-30}
       NGINX_ENVSUBST_FILTER: ^GATEWAY_
     env_file:
       - path: ./gateway.env
