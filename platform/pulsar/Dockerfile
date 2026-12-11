@@ -109,12 +109,13 @@ ENV PULSAR_ROLE=tenant PULSAR_PRODUCT=drone
 # seperately"). One engine serves every tenant on the server as its own organization; Pulsar dockers point their
 # sites' /sticks-engine/ at it. Postgres stays outside (STICKS_DB_*). No other image carries the engine.
 FROM node:24-bookworm-slim AS sticks-engine-docker
-# The Stick computer tools (sticks-server docker/Dockerfile base stage, no browser yet) and the sandbox user.
+# The Stick computer tools (sticks-server docker/Dockerfile base stage, no browser yet) and the sandbox user. Its ids
+# are fixed at 10001 so it never shares gid 999 with the hub's pulsar user, which reads secrets/engine_secret by group.
 # hadolint ignore=DL3008
 RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client \
       bash ca-certificates curl file git jq poppler-utils procps python3 python3-openpyxl ripgrep sqlite3 unzip \
     && rm -rf /var/lib/apt/lists/* \
-    && groupadd --system sticks && useradd --system --gid sticks --home-dir /data/home/sticks --shell /bin/bash sticks \
+    && groupadd --system --gid 10001 sticks && useradd --system --uid 10001 --gid sticks --home-dir /data/home/sticks --shell /bin/bash sticks \
     && mkdir -p /data && chown node:node /data
 COPY --from=sticks-engine --chown=root:root /opt/sticks /opt/sticks
 COPY --chmod=0755 sticks-engine-entrypoint.sh /usr/local/bin/sticks-engine-entrypoint
