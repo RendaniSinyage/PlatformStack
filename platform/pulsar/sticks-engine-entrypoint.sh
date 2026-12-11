@@ -42,7 +42,10 @@ if [ "$(id -u)" = 0 ]; then
       for net in 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 169.254.0.0/16; do
         if ! iptables -C OUTPUT -m owner --uid-owner 200000-299999 -d "$net" -j REJECT 2>/dev/null; then
           iptables -A OUTPUT -m owner --uid-owner 200000-299999 -d "$net" -j REJECT 2>/dev/null ||
-            { echo "could not install the Stick network rules (needs NET_ADMIN and iptables): private networks are reachable from Stick commands" >&2; break; }
+            {
+              echo "could not install the Stick network rules (needs NET_ADMIN and iptables): private networks are reachable from Stick commands" >&2
+              break
+            }
         fi
       done
     else
