@@ -1,10 +1,5 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-PP=/opt/pulsar/framework
-ls: cannot access '/opt/pulsar/apps': No such file or directory
-/opt/pulsar:
-framework
-plugins
-sdk
-sh: 1: ign: not found
-/opt/pulsar/sdk/pay/erp/pulsar/src/pulsar_erp/setup/install_v16.py
+{'company_name': 'Sticks Platforms', 'company_abbr': 'SP', 'currency': 'ZAR', 'country': 'South Africa', 'chart_of_accounts': 'Standard with Numbers', 'fy_start_date': '2026-03-01', 'fy_end_date': '2027-02-28'}
+get: {'abbr': 'SP', 'chart_of_accounts': 'Standard with Numbers', 'company_name': 'Sticks Platforms', 'cost_center': 'Main - SP', 'country': 'South Africa', 'country_change': False, 'create_chart_of_accounts_based_on': 'Standard Template', 'currency_changed': False, 'default_currency': 'ZAR', 'default_employee_advance_account': None, 'default_payroll_payable_account': None, 'default_warehouse': 'S
+rows: 1
