@@ -81,7 +81,8 @@ h1{font-family:Montserrat,sans-serif;font-weight:900;font-size:40px;letter-spaci
  <div class="row"><span class="k">Version</span><span class="v" id="ver">–</span></div>
  <div class="row"><span class="k">Up for</span><span class="v" id="up">–</span></div>
  <div class="row" id="errrow" hidden><span class="k">Errors, last 24 hours</span><span class="v" id="err">–</span></div>
- <div class="row" id="fixrow" hidden><span class="k">Fixed this week</span><span class="v ok" id="fix">–</span></div>
+ <div class="row" id="weekrow" hidden><span class="k">Errors, last 7 days</span><span class="v" id="week">–</span></div>
+ <div class="row" id="fixrow" hidden><span class="k">Fixed, last 7 days</span><span class="v ok" id="fix">–</span></div>
  <div class="row" id="lastrow" hidden><span class="k">Last start</span><span class="v" id="last">–</span></div>
  <div class="row" id="prevrow" hidden><span class="k">Previous version</span><span class="v" id="prev">–</span></div>
 </div>
@@ -103,7 +104,9 @@ function show(s){
   // Only a count (Ray 2026-12-11): never what the errors are; the details stay in the hub's Error Log.
   var E=s.errors;document.getElementById("errrow").hidden=!E;
   if(E){var ee=document.getElementById("err");ee.className="v"+(E.last_24h?" bad":"");
-    ee.textContent=E.last_24h+(E.last_7d!=null?" · "+E.last_7d+" this week":"");
+    ee.textContent=E.last_24h;
+    // Each number in its own row with its own period (Ray 2026-12-11: "4 · 579 this week" read as a 24-hour number).
+    var wr=document.getElementById("weekrow");wr.hidden=E.last_7d==null;document.getElementById("week").textContent=E.last_7d;
     var fr=document.getElementById("fixrow");fr.hidden=E.fixed_7d==null;document.getElementById("fix").textContent=E.fixed_7d+(E.fixed_7d===1?" bug":" bugs");}
   var L=s.last_start,R={redeploy:"Redeploy",restart:"Restart",failure:"After a failure"};
   document.getElementById("lastrow").hidden=!L;document.getElementById("prevrow").hidden=!(L&&L.previous_version);
