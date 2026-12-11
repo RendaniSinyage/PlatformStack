@@ -1,13 +1,6 @@
 #!/usr/bin/env bash
 set +e
-A=$(docker ps --format '{{.Names}}' | grep -E "^platform-app-[0-9]+$" | head -1)
-docker exec -e PYTHONPATH=/opt/pulsar/framework $A python3 -c '
-import os
-from pulsar.ignition import pulsar_site
-from pulsar.ignition.layout import Layout
-url=pulsar_site.site_db_url(Layout("/srv/pulsar"), os.environ["PULSAR_SITE"])
-d,reg=pulsar_site._registry(url, pulsar_site.db.connect)
-rows=[r for r in reg.store.rows_of("Error Log") if "brain" in str(r.get("method",""))+str(r.get("error",""))]
-for r in rows[-5:]: print(r.get("creation"), str(r.get("method"))[:80], str(r.get("error"))[:300].replace("\n"," | "))
-d.close()
-' 2>&1 | tail -8
+Q(){ docker exec sticks-engine-postgres-1 psql -U postgres -d sticks_shared -Atc "$1" 2>&1; }
+Q "select column_name from information_schema.columns where table_name='runs' and (column_name ilike '%token%' or column_name ilike '%usage%' or column_name ilike '%cost%')" | paste -sd' '
+Q "select id, status, \"createdAt\" from runs where \"createdAt\" > now() - interval '30 minutes' order by \"createdAt\""
+docker logs --since 20m rokct-sticks-engine 2>&1 | grep -iE "token|usage|context" | grep -v "Bearer" | tail -8 | cut -c1-400
