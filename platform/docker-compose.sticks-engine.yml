@@ -26,6 +26,9 @@ services:
     container_name: rokct-sticks-engine
     image: ${STICKS_ENGINE_IMAGE:-ghcr.io/rokctai/occultation/sticks-engine:latest}
     restart: unless-stopped
+    # The entrypoint (as root) adds the firewall rules that keep Stick commands off the private networks. The engine
+    # itself runs as node, which drops every capability.
+    cap_add: [NET_ADMIN]
     environment:
       STICKS_DB_HOST: postgres
       STICKS_DB_PASSWORD: ${STICKS_DB_PASSWORD:?set STICKS_DB_PASSWORD}

@@ -11,23 +11,23 @@
 #   STICKS_ENGINE_URL                   default http://sticks-engine:3100 (how Pulsar dockers reach it)
 # Secrets are made once and kept on the volume at /data/secrets.
 set -eu
-# Stick computers (sticks-server brief task 15/16, 2026-12-10: runs failed "Bot has no computer"). Started as root:
-# the sandbox helper runs as its own user `sticks` in /data/home/sticks, its socket is handed to the engine's user
-# (node), then this script runs again as node. Commands from Sticks never run as the engine's user, so they cannot
-# read /data/secrets. Without the helper bundle (an older engine pin) the engine starts as before, with no computers.
+# Stick computers (sticks-server brief task 15/16). Started as root: the sandbox helper runs as root and gives each
+# Stick its own uid (sticks-server sandbox/uids.ts, range 200000-299999), so one Stick's commands cannot read another
+# Stick's folder, signal the helper, or replace its socket. /run/sticks and /data/home are root-owned and not writable
+# by any Stick uid. Without the helper bundle (an older engine pin) the engine starts as before, with no computers.
 if [ "$(id -u)" = 0 ]; then
   data="${STICKS_DATA:-/data}"
   helper="$(dirname "${STICKS_ENGINE:-/nonexistent}")/sticks-sandbox.mjs"
   mkdir -p "$data/secrets" "$data/home/sticks" /run/sticks
   # The secrets folder: the engine (node) owns it; the hub's pulsar user (gid HUB_GID, 999) may read engine_secret
-  # only (the hub mounts this volume read-only to link itself). The sandbox user (10001) gets nothing.
+  # only (the hub mounts this volume read-only to link itself). No Stick uid gets anything here.
   chown node:"${HUB_GID:-999}" "$data/secrets" && chown node:node "$data" && chmod 755 "$data" && chmod 2750 "$data/secrets"
   # setgid on the folder: files made in it get the hub's group; fix a secret made before this rule.
   if [ -f "$data/secrets/engine_secret" ]; then chgrp "${HUB_GID:-999}" "$data/secrets/engine_secret"; fi
-  chown -R sticks:sticks "$data/home/sticks" && chown sticks:sticks /run/sticks && chmod 711 /run/sticks
+  chown root:root "$data/home" "$data/home/sticks" /run/sticks && chmod 755 "$data/home" /run/sticks && chmod 711 "$data/home/sticks"
   if [ -f "$helper" ]; then
-    setpriv --reuid=sticks --regid=sticks --clear-groups --reset-env \
-      env SANDBOX_HOME_ROOT="$data/home/sticks" SANDBOX_SOCKET=/run/sticks/sandbox.sock node "$helper" &
+    env -i PATH=/usr/local/bin:/usr/bin:/bin SANDBOX_HOME_ROOT="$data/home/sticks" SANDBOX_SOCKET=/run/sticks/sandbox.sock \
+      node "$helper" &
     i=0
     while [ ! -S /run/sticks/sandbox.sock ] && [ "$i" -lt 50 ]; do
       sleep 0.2
@@ -36,6 +36,15 @@ if [ "$(id -u)" = 0 ]; then
     if [ -S /run/sticks/sandbox.sock ]; then
       chown node:node /run/sticks/sandbox.sock
       export STICKS_COMPUTER=helper STICKS_SANDBOX_SOCKET=/run/sticks/sandbox.sock
+      # A Stick's commands must not reach the server's private networks (the Postgres address, other containers,
+      # the metadata address). Rules for the Stick uid range; needs NET_ADMIN (docker-compose.sticks-engine.yml). A
+      # failure is reported, not fatal: sandbox-selftest checks the result.
+      for net in 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 169.254.0.0/16; do
+        if ! iptables -C OUTPUT -m owner --uid-owner 200000-299999 -d "$net" -j REJECT 2>/dev/null; then
+          iptables -A OUTPUT -m owner --uid-owner 200000-299999 -d "$net" -j REJECT 2>/dev/null ||
+            { echo "could not install the Stick network rules (needs NET_ADMIN and iptables): private networks are reachable from Stick commands" >&2; break; }
+        fi
+      done
     else
       echo "sandbox helper did not start: Sticks have no computers" >&2
     fi
