@@ -1,10 +1,10 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-ls: cannot open directory '/sticks-engine/secrets': Permission denied
-uid=999(pulsar) gid=999(pulsar) groups=999(pulsar)
-/opt/pulsar/framework/pulsar/ignition/pulsar_site.py:340:            from pulsar import hub_company_v16  # the hub's own company (HUB_COMPANY_NAME; tenants have none set)
-/opt/pulsar/framework/pulsar/ignition/pulsar_site.py:341:            hub_company_v16.ensure(reg.store, env or os.environ, reg=reg)
-/opt/pulsar/framework/pulsar/ignition/pulsar_site.py:434:        from pulsar import hub_company_v16
-/opt/pulsar/framework/pulsar/ignition/pulsar_site.py:435:        hub_company_v16.ensure(reg.store, env or os.environ, reg=reg)
-ModuleNotFoundError: No module named 'pulsar_erp'
-0
+PP=/opt/pulsar/framework
+ls: cannot access '/opt/pulsar/apps': No such file or directory
+/opt/pulsar:
+framework
+plugins
+sdk
+sh: 1: ign: not found
+/opt/pulsar/sdk/pay/erp/pulsar/src/pulsar_erp/setup/install_v16.py
