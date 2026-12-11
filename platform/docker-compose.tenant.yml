@@ -13,6 +13,9 @@ services:
     image: ghcr.io/rokctai/occultation/rpanel-db:latest
     logging: *default-logging
     restart: unless-stopped
+    # Measured (PlatformStack #557): each site holds ~2 connections and ~21 MiB of Postgres memory, so 50 sites need
+    # ~105 connections (default max is 100) and ~1.1 GiB.
+    command: ["postgres", "-c", "max_connections=200"]
     environment:
       - POSTGRES_PASSWORD=${DB_PASSWORD}
       - POSTGRES_USER=postgres
@@ -21,7 +24,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 512M # DB limit for the trial/shared phase
+          memory: 1536M # 50 sites measured at ~1.1 GiB (PlatformStack #557)
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U postgres" ]
       interval: 10s
