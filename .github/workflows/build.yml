@@ -317,14 +317,14 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: sticks-engine-out
-          key: sticks-engine-1900d85c40fa90cb5668907887000aa257cc26d3
+          key: sticks-engine-fb872197c5d54aa6189b94b596b4a055c19c35aa
 
       - name: Build Sticks engine (pinned)
         if: steps.sticks_cache.outputs.cache-hit != 'true'
         timeout-minutes: 20
         env:
           GIT_TOKEN: ${{ secrets.MONOREPO_PAT || github.token }}
-          STICKS_SERVER_REF: 1900d85c40fa90cb5668907887000aa257cc26d3
+          STICKS_SERVER_REF: fb872197c5d54aa6189b94b596b4a055c19c35aa
         run: |
           set -eu
           git init -q sticks-server
@@ -347,7 +347,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: sticks-engine-out
-          key: sticks-engine-1900d85c40fa90cb5668907887000aa257cc26d3
+          key: sticks-engine-fb872197c5d54aa6189b94b596b4a055c19c35aa
 
       # Layer cache in GitHub's cache: an image whose inputs did not change rebuilds from cache in seconds, so a
       # merge rebuilds only what changed. Needs the docker-container builder (the default driver can't export it).
@@ -818,8 +818,8 @@ jobs:
             (test -s sticks-engine.env || printf 'STICKS_DB_PASSWORD=%s\\n' \$(openssl rand -hex 24) > sticks-engine.env) &&
             chmod 600 sticks-engine.env &&
             (grep -q '^STICKS_GATEWAY_KEY=' sticks-engine.env || printf 'STICKS_GATEWAY_KEY=%s\\n' \$(openssl rand -hex 32) >> sticks-engine.env) &&
-            docker compose -f docker-compose.sticks-engine.yml --env-file sticks-engine.env pull &&
-            docker compose -f docker-compose.sticks-engine.yml --env-file sticks-engine.env up -d &&
+            # Drain, switch, health-check and roll back the shared engine (scripts/engine_switch.sh).
+            bash scripts/engine_switch.sh &&
             # No-downtime hub switch (Ray 2026-12-08): start the new hub beside the old one, wait until it is
             # healthy, then remove the old one. The ingress resolves app by DNS per request (valid=1s), so it sends
             # traffic to whichever is up. If the new one never gets healthy it is removed and the old one keeps serving.
