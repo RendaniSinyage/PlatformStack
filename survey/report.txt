@@ -1,7 +1,6 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
 id threadId seq role blocks runId createdAt botId replyToMessageId clientNonce replyQuote searchTokens authorUserId toolHistory nativeCalendarSessionId nativeCalendarDeviceDigest
-ERROR:  column "content" does not exist
-LINE 1: ...ect id, "createdAt", left(regexp_replace(coalesce(content::t...
-                                                             ^
-SSH_EXIT=1
+cmxilrny1o58q9fkzz8dod8si|2026-12-11 06:26:21.053|[{"kind": "text", "$sealed": "rkz1:cmxg178qc22nj6l2ljk0kd7tl:ncJ_eVLNFtzswKiehumPkoGqSnvLj
+cmxim6a49o58w9fkz4qx0vwtr|2026-12-11 06:37:42.983|[{"kind": "text", "$sealed": "rkz1:cmxg178qc22nj6l2ljk0kd7tl:9haVK6sS7d2QfCGDRtQXy_g-IQF2c
+cmxim72o3o59j9fkzssgb1zcb|2026-12-11 06:38:19.977|[{"kind": "text", "$sealed": "rkz1:cmxg178qc22nj6l2ljk0kd7tl:ZQzeRau9MokAS8YoqX5JWMh-H5J5a
