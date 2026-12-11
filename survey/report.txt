@@ -1,5 +1,12 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-hub|http://9b46ca6d9354:8001|2026-12-10 23:04:52.785397+00
---co
---runs
+platform-app-11
+HUB_COMPANY_ABBR=SP
+STICKS_TENANT=hub
+HUB_COMPANY_COUNTRY=South Africa
+HUB_COMPANY_CURRENCY=ZAR
+STICKS_PULSAR_ADVERTISE=http://hub-app:8001
+STICKS_TENANT_COMPANY=Sticks Platforms
+STICKS_TENANT_SITE=platform.usesticks.com
+HUB_COMPANY_NAME=Sticks Platforms
+ghcr.io/rokctai/occultation/pulsar-hub:latest sha256:dfe830a8e684095e735e301b908c463107c788e8134a45ae1ca4839aadc11b53 2026-12-11T00:25:59.469595825Z
