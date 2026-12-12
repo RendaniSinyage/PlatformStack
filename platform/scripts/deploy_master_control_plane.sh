@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Control-plane deploy on the Master VPS: the hub, the engine, the ingress, mail and the ports they own.
-# Run as root by rokct-deploy-run from /home/frappe/PlatformStack/platform, after the tree is shipped.
-# Installed root-owned at /usr/local/lib/rokct-deploy/control-plane.sh by rokct_deploy_bootstrap.sh.
+# Run as root by pulsar-deploy-run from /home/frappe/PlatformStack/platform, after the tree is shipped.
+# Installed root-owned at /usr/local/lib/pulsar-deploy/control-plane.sh by pulsar_deploy_bootstrap.sh.
 # Steps are chained with && as before: the first failing step ends the deploy with its exit status.
 mkdir -p /etc/nginx/conf.d /etc/letsencrypt /var/www/acme /etc/rokct &&
 printf '%s\n' '# managed by PlatformStack deploy-master; rokct-ingress owns 80/443' \

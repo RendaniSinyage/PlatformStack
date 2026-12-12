@@ -1,14 +1,14 @@
 # Sourced by deploy jobs (build.yml deploy-master, deploy-site.yml). Needs SECRET_SSH_KEY, SECRET_SSH_HOST and
 # Occultation checked out at overrides/occultation. Sets ENV_FILE, SSH_HOST, SSH_MODE and defines:
 #   RUN <action> [args...]  one deploy action on the Master VPS, as root, through the restricted wrapper
-#                           /usr/local/sbin/rokct-deploy-run (stdin passed through). Never prints a secret.
+#                           /usr/local/sbin/pulsar-deploy-run (stdin passed through). Never prints a secret.
 #   ADMIN_RUN "<command>"   a shell command as root over the admin login. Only the bootstrap uses it.
-# Two logins. The deploy login is user rokct-deploy with MASTER_VPS_DEPLOY_KEY_B64 (key only, no password). It is
+# Two logins. The deploy login is user pulsar with MASTER_VPS_DEPLOY_KEY_B64 (key only, no password). It is
 # tried first, and must run the wrapper whose hash matches the repo. If it cannot be used, the admin login
-# (MASTER_VPS_USER + MASTER_VPS_PASSWORD, or the admin key) is used with a warning, and the rokct-deploy account
+# (MASTER_VPS_USER + MASTER_VPS_PASSWORD, or the admin key) is used with a warning, and the pulsar account
 # is bootstrapped over it. Without a deploy key, the admin login is used as before.
-DEPLOY_USER=rokct-deploy
-WRAPPER=/usr/local/sbin/rokct-deploy-run
+DEPLOY_USER=pulsar
+WRAPPER=/usr/local/sbin/pulsar-deploy-run
 SSH_KEY="$SECRET_SSH_KEY"
 SSH_USER=root
 SSHPASS=""
@@ -48,7 +48,7 @@ if [ -f "$ENV_FILE" ]; then
   SSHPASS=$(grep -E "^MASTER_VPS_PASSWORD=" "$ENV_FILE" | head -1 | cut -d'=' -f2- | sed "s/\r$//; s/^'\(.*\)'$/\1/; s/^\"\(.*\)\"$/\1/")
   export SSHPASS
   [ -n "$SSHPASS" ] && echo "::add-mask::$SSHPASS"
-  # Deploy login: the private key for rokct-deploy, one line of base64 (base64 -w0 <keyfile>).
+  # Deploy login: the private key for pulsar, one line of base64 (base64 -w0 <keyfile>).
   DEPLOY_KEY_B64=$(grep -E "^MASTER_VPS_DEPLOY_KEY_B64=" "$ENV_FILE" | head -1 | cut -d'=' -f2- | tr -d "'\"\r ")
 fi
 
@@ -85,7 +85,7 @@ ADMIN_SSH=""
 admin_login() {
   [ -n "$ADMIN_SSH" ] && return 0
   if [ -z "$SSH_KEY" ] && [ -z "$SSHPASS" ]; then
-    echo "::error title=Master VPS admin login::No admin key or MASTER_VPS_PASSWORD is set, and the deploy key login is not usable. Set MASTER_VPS_PASSWORD or the admin key so the rokct-deploy account can be set up."
+    echo "::error title=Master VPS admin login::No admin key or MASTER_VPS_PASSWORD is set, and the deploy key login is not usable. Set MASTER_VPS_PASSWORD or the admin key so the pulsar account can be set up."
     exit 1
   fi
   if [ -n "$SSH_KEY" ]; then
@@ -146,8 +146,8 @@ if [ -n "$DEPLOY_KEY_B64" ]; then
 fi
 if [ -n "$DEPLOY_KEY_FILE" ]; then
   EXPECTED_VERSION=""
-  if [ -f platform/scripts/rokct_deploy_run.sh ] && [ -f platform/scripts/deploy_master_control_plane.sh ]; then
-    EXPECTED_VERSION=$(cat platform/scripts/rokct_deploy_run.sh platform/scripts/deploy_master_control_plane.sh | sha256sum | cut -d' ' -f1)
+  if [ -f platform/scripts/pulsar_deploy_run.sh ] && [ -f platform/scripts/deploy_master_control_plane.sh ]; then
+    EXPECTED_VERSION=$(cat platform/scripts/pulsar_deploy_run.sh platform/scripts/deploy_master_control_plane.sh | sha256sum | cut -d' ' -f1)
   fi
   GOT_VERSION=$(ssh -i "$DEPLOY_KEY_FILE" -o IdentitiesOnly=yes -o BatchMode=yes -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no $HOST_OPTS \
     "$DEPLOY_USER@$SSH_HOST" "sudo -n $WRAPPER version" 2>/dev/null) || GOT_VERSION=""
@@ -164,7 +164,7 @@ if [ "$SSH_MODE" = deploy ]; then
 else
   admin_login
   # Bootstrap over the admin login, every time it is used (idempotent): the wrapper, control-plane script,
-  # sudoers line and the rokct-deploy account, all from the repo. Deploys then run through the wrapper.
-  tar -C platform/scripts -cz rokct_deploy_bootstrap.sh rokct_deploy_run.sh deploy_master_control_plane.sh rokct_deploy.pub |
-    ADMIN_RUN 'd=$(mktemp -d) && tar -xz -C "$d" && bash "$d/rokct_deploy_bootstrap.sh" "$d"'
+  # sudoers line and the pulsar account, all from the repo. Deploys then run through the wrapper.
+  tar -C platform/scripts -cz pulsar_deploy_bootstrap.sh pulsar_deploy_run.sh deploy_master_control_plane.sh pulsar_deploy.pub |
+    ADMIN_RUN 'd=$(mktemp -d) && tar -xz -C "$d" && bash "$d/pulsar_deploy_bootstrap.sh" "$d"'
 fi

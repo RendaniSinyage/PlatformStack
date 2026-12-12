@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
-# rokct-deploy-run: the only root entry point the deploy account uses on the Master VPS.
-# Installed as /usr/local/sbin/rokct-deploy-run (root, 0755) by rokct_deploy_bootstrap.sh and reached only as
-#   sudo -n /usr/local/sbin/rokct-deploy-run <action> [args]
-# (see the sudoers line in rokct_deploy_bootstrap.sh). Each action is fixed and checks its arguments; an unknown
+# pulsar-deploy-run: the only root entry point the deploy account uses on the Master VPS.
+# Installed as /usr/local/sbin/pulsar-deploy-run (root, 0755) by pulsar_deploy_bootstrap.sh and reached only as
+#   sudo -n /usr/local/sbin/pulsar-deploy-run <action> [args]
+# (see the sudoers line in pulsar_deploy_bootstrap.sh). Each action is fixed and checks its arguments; an unknown
 # action exits 2 before anything runs. Stdin is passed through to actions that take a file or a secret.
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 umask 022
 
-WRAPPER=/usr/local/sbin/rokct-deploy-run
-CONTROL_PLANE=/usr/local/lib/rokct-deploy/control-plane.sh
+WRAPPER=/usr/local/sbin/pulsar-deploy-run
+CONTROL_PLANE=/usr/local/lib/pulsar-deploy/control-plane.sh
 ROOT_DIR=/home/frappe/PlatformStack/platform
 
 die() {
-  echo "rokct-deploy-run: $*" >&2
+  echo "pulsar-deploy-run: $*" >&2
   exit 2
 }
 
 [ "$(id -u)" -eq 0 ] || {
-  echo "rokct-deploy-run: must run as root (through sudo)" >&2
+  echo "pulsar-deploy-run: must run as root (through sudo)" >&2
   exit 1
 }
 
