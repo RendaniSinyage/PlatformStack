@@ -805,7 +805,18 @@ jobs:
               echo 'Host mail server found: stopping it, hub-mail owns ports 25 and 587' &&
               (systemctl disable --now exim4 2>/dev/null || true) && (systemctl disable --now postfix 2>/dev/null || true)
             fi &&
-            (docker compose rm -sf hub-mail >/dev/null 2>&1 || true) &&
+            # Leave a running hub-mail alone unless its image or compose config changed: removing it on every
+            # deploy took mail down each time (Ray 2026-12-12: a deploy that takes mail down needs his yes).
+            docker compose build hub-mail &&
+            mail_id=\$(docker compose ps -q hub-mail 2>/dev/null || true) &&
+            mail_keep=no &&
+            if [ -n \"\$mail_id\" ] &&
+              [ \"\$(docker inspect -f '{{.State.Running}}' \$mail_id 2>/dev/null)\" = true ] &&
+              [ \"\$(docker inspect -f '{{.Image}}' \$mail_id)\" = \"\$(docker image inspect -f '{{.Id}}' rokct/hub-mail:local)\" ] &&
+              [ \"\$(docker inspect -f '{{index .Config.Labels \"com.docker.compose.config-hash\"}}' \$mail_id)\" = \"\$(docker compose config --hash hub-mail | awk '{print \$2}')\" ]; then
+              mail_keep=yes && echo 'hub-mail unchanged: left running (mail stays up)'
+            fi &&
+            if [ \"\$mail_keep\" = no ]; then (docker compose rm -sf hub-mail >/dev/null 2>&1 || true); fi &&
             if systemctl list-unit-files caddy.service nginx.service apache2.service 2>/dev/null | grep -qE '^(caddy|nginx|apache2)'; then
               echo 'Host web server found: stopping it, rokct-ingress owns ports 80 and 443' &&
               (systemctl disable --now caddy 2>/dev/null || true) && (systemctl disable --now nginx 2>/dev/null || true) && (systemctl disable --now apache2 2>/dev/null || true)
@@ -817,13 +828,14 @@ jobs:
             fi &&
             # First hub-mail start on a host that ran its own Exim: carry over the DKIM keys already published in
             # DNS and the SMTP login, so the hub does not mint new keys. Only when the volume has none yet.
-            docker compose build hub-mail &&
+            if [ \"\$mail_keep\" = no ]; then
             docker compose run --rm --no-deps -v /etc/exim4:/host-exim4:ro --entrypoint sh hub-mail -c \
               'if [ ! -e /etc/exim4/dkim ] && [ -d /host-exim4/dkim ]; then cp -a /host-exim4/dkim /etc/exim4/dkim; [ -f /host-exim4/passwd ] && cp -a /host-exim4/passwd /etc/exim4/passwd; echo DKIM keys carried over from the host Exim; fi' &&
             held=\$(ss -Hltnp 'sport = :25 or sport = :587' 2>/dev/null) &&
             if [ -n \"\$held\" ]; then
               echo '::error title=Mail ports busy::Host ports 25/587 are held by another process; hub-mail cannot start:' &&
               echo \"\$held\" && exit 1
+            fi
             fi &&
             docker compose up -d db &&
             for i in \$(seq 60); do docker compose exec -T db pg_isready -U postgres >/dev/null 2>&1 && break; sleep 2; done &&
