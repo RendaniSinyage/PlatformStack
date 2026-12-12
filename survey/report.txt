@@ -1,48 +1,15 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== ENV
-IGNITION_ADMIN_PASSWORD=S***(set)
-IGNITION_ADMIN_EMAIL=a***(set)
-== LOG
-172.21.0.8 - - [12/Dec/2026 06:37:51] "POST /api/method/login HTTP/1.0" 401 26
-172.21.0.8 - - [12/Dec/2026 06:38:00] "POST /api/method/login HTTP/1.0" 401 26
-172.21.0.8 - - [12/Dec/2026 06:38:17] "POST /api/method/login HTTP/1.0" 401 26
-172.21.0.8 - - [12/Dec/2026 06:38:26] "POST /api/method/login HTTP/1.0" 401 26
-172.21.0.8 - - [12/Dec/2026 06:40:24] "POST /api/method/login HTTP/1.0" 401 26
-172.21.0.8 - - [12/Dec/2026 06:40:50] "POST /api/method/login HTTP/1.0" 429 52
-172.21.0.8 - - [12/Dec/2026 06:40:50] "POST /api/method/api.errors.report_app HTTP/1.0" 200 25
-172.21.0.8 - - [12/Dec/2026 06:40:53] "POST /api/method/login HTTP/1.0" 429 52
-172.21.0.8 - - [12/Dec/2026 06:41:26] "POST /api/method/login HTTP/1.0" 429 52
-172.21.0.8 - - [12/Dec/2026 06:41:30] "POST /api/method/login HTTP/1.0" 429 52
-172.21.0.8 - - [12/Dec/2026 06:41:56] "POST /api/method/login HTTP/1.0" 429 52
-== ENGINE
-06:34:45.814 INFO  http.request.completed service.name=rakazo-api request.id=fef2f176-1de8-4a59-bd09-1afff8d88882 trace.id=04864105411df5799c24985f15315074 span.id=ceee3645a25dfdf2 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=2
-06:35:01.077 INFO  http.request.completed service.name=rakazo-api request.id=7408743b-292b-476e-9f8c-66364af5e09f trace.id=b99ffdac14e204beb338ba18cd7b358c span.id=6e977612669340e3 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=2
-06:35:16.335 INFO  http.request.completed service.name=rakazo-api request.id=4651dd3b-40ee-45d9-8d24-014e0f700bfa trace.id=a104e94f19a02c25c98a0bc6c4014208 span.id=c263a5bad237f774 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=2
-06:35:31.584 INFO  http.request.completed service.name=rakazo-api request.id=cff709e4-d17c-42d2-8fa6-5412fae1eddd trace.id=83e4a2cc67cf5aac0bcc5727ebb8bb9b span.id=8481cd9b7dc5ad53 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:35:46.863 INFO  http.request.completed service.name=rakazo-api request.id=9c84fa13-ae6b-4a7c-b927-d16a97217f9b trace.id=811ca5401877dd1d498bb9e6dc2cda79 span.id=80eb3cfbf751d9dd error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:36:02.116 INFO  http.request.completed service.name=rakazo-api request.id=8cd48751-8ccf-4551-b246-1750a963a1bb trace.id=596783f615a81121e0c124cf46c8ea7d span.id=501d3157c1eb8bf6 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:36:17.364 INFO  http.request.completed service.name=rakazo-api request.id=26e54343-aaff-40f1-9a15-02791a234f9f trace.id=551b30a800af93bb7fa60380d859ae2b span.id=a93a857970a39a42 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:36:32.693 INFO  http.request.completed service.name=rakazo-api request.id=31338b95-6cbc-4967-9d3b-0c09bef9d338 trace.id=0c477def31577b964e43b9f93e912572 span.id=3a4e163038bec025 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:36:47.929 INFO  http.request.completed service.name=rakazo-api request.id=f27eb173-362c-4fc6-a33a-e2c56bf7db06 trace.id=6f1502ebb554082f0ca0dc5425dd507b span.id=90811461c7cd4684 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:37:03.217 INFO  http.request.completed service.name=rakazo-api request.id=4251f512-4fa6-4499-9120-b3226fb1ec59 trace.id=ed9ef20543f67e5a05c6749b9a6aa3d6 span.id=24a8c5e53f507f0b error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:37:18.477 INFO  http.request.completed service.name=rakazo-api request.id=73fbf424-fe67-4f51-9d3e-4b2a2860ed2d trace.id=60f72405ffb9772a7b0a884a467d0fd1 span.id=d32f348e1ca467f2 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=3
-06:37:33.759 INFO  http.request.completed service.name=rakazo-api request.id=b52bcb54-4a71-4947-9cfc-6c87845b998b trace.id=3edadd2ad0c8fdd2ee157226315b786c span.id=2ca16c2ff3aa5aac error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:37:49.006 INFO  http.request.completed service.name=rakazo-api request.id=ed00e69a-b2f7-46e3-8a69-8d188db1c1ec trace.id=f1a3398da7235bcc405832f4bcf5f4f7 span.id=4a35305c5ca824e1 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=2
-06:38:04.263 INFO  http.request.completed service.name=rakazo-api request.id=26f53c6a-26f9-40e9-bd8f-6e7385bc25fa trace.id=0427e8e9342d8fd4f9cd0e7e066fa37f span.id=2a2dcfa12730733d error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:38:19.493 INFO  http.request.completed service.name=rakazo-api request.id=e8e686df-c8f8-460d-bef4-767b5c07f7cf trace.id=dce7720d05bd738805aacae80122c4d6 span.id=6c3fceaeda7cd043 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:38:34.764 INFO  http.request.completed service.name=rakazo-api request.id=aedf9047-7f25-472d-b193-89835049bd2c trace.id=1c926ed32844eb0e9141852e6c412889 span.id=48886e25c9a24c3d error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:38:50.030 INFO  http.request.completed service.name=rakazo-api request.id=7b1d1294-85a1-4fde-a6bb-3da0c7298f14 trace.id=402a7737be938cc63dcc7c872d560629 span.id=c752203d8653ecb4 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=3
-06:39:05.288 INFO  http.request.completed service.name=rakazo-api request.id=a92195ef-7a26-4965-a436-63b7460df12a trace.id=213e70f8270d91e383a73ca56625ade1 span.id=cff4061203612f6c error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:39:20.515 INFO  http.request.completed service.name=rakazo-api request.id=58e75fe2-ee27-48e5-90b6-b30009973254 trace.id=2819a009fef9248cb071176871e99a79 span.id=969fe89a68dba488 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:39:35.744 INFO  http.request.completed service.name=rakazo-api request.id=142979e7-ada4-4b13-97b6-f95ffa316535 trace.id=7df8a2458085356bf5549f4550f365c0 span.id=f818062f839c6a66 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:39:50.993 INFO  http.request.completed service.name=rakazo-api request.id=e36906e3-0029-41ae-b06b-dc81fd281674 trace.id=fde8cad1136a6325fc5f6d7b8ec20779 span.id=5a5bf6c008a25392 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:40:06.218 INFO  http.request.completed service.name=rakazo-api request.id=10133b78-3f33-4b8f-99a3-109e0b0c1c73 trace.id=2122e187ed9a1fb4cfc4b9eb50ba0bac span.id=8a55466d2a247f39 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:40:21.454 INFO  http.request.completed service.name=rakazo-api request.id=a8627215-d834-4a38-b04a-a00952bdef75 trace.id=369359dcef47fd8aa5ad06d26769daa5 span.id=94a8233f03992314 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=2
-06:40:36.703 INFO  http.request.completed service.name=rakazo-api request.id=a77ee162-2ce5-49f5-bfdc-41361b95a84f trace.id=5609becb6ca6b452a20cc18a7df027c1 span.id=fd10d0c64b30e089 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:40:51.958 INFO  http.request.completed service.name=rakazo-api request.id=2c5fbfce-ed5a-4359-9221-8f9f069e2a8d trace.id=39c28c02a06b94da790134eec047f09d span.id=513919de32dd6eb3 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:41:07.203 INFO  http.request.completed service.name=rakazo-api request.id=cacf8364-1311-48cb-a65a-4426b8dddecb trace.id=577072f0e0f348bf00416d30d056229f span.id=5f05782cae793422 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:41:22.450 INFO  http.request.completed service.name=rakazo-api request.id=1ce1cdfd-7f1e-4df5-b90a-83ab558114a7 trace.id=78baec6f91fcc25891198693ee604d57 span.id=c4d1f01bd98c7330 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:41:37.720 INFO  http.request.completed service.name=rakazo-api request.id=94eaf426-fdd0-4489-a649-caee76513210 trace.id=fdb31d1e653bd08359f5a34ef46ada47 span.id=70817ddafb8521db error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:41:52.915 INFO  http.request.completed service.name=rakazo-api request.id=389ee094-70fc-488e-8840-1cc854f9fb08 trace.id=744add996df1e348eb59e7617600d59a span.id=954b28c488d28316 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
-06:42:08.244 INFO  http.request.completed service.name=rakazo-api request.id=73bd375b-e344-454e-9737-9b80a990b153 trace.id=731c538f754459b0ed1423f95f9ec51f span.id=522773e5c348780a error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+email_is_admin_usesticks: yes
+pw_len 14
+/opt/pulsar/framework/pulsar/http_api.py:426:        # an email a user may also sign in with ({email: user}): the hub's IGNITION_ADMIN_EMAIL signs in as
+/opt/pulsar/framework/pulsar/ignition/pulsar_api.py:69:    email = (env.get(C.ENV_ADMIN_EMAIL) or "").strip()
+/opt/pulsar/framework/pulsar/ignition/constants.py:52:ENV_ADMIN_EMAIL = "IGNITION_ADMIN_EMAIL"  # an email Administrator may also sign in with (apps sign in by email)
+/opt/pulsar/framework/pulsar/error_watch.py:9:    (IGNITION_ADMIN_EMAIL) and sent to the hub's engine (POST {STICKS_ENGINE_URL}/internal/bugs/new), which wakes the
+/opt/pulsar/framework/pulsar/error_watch.py:87:    to = (os.environ.get("IGNITION_ADMIN_EMAIL") or "").strip()
+450:    def _persist(self):
+453:    def _throttle_keys(self, user, addr):
+457:    def _blocked(self, keys, now):
+536:        if self._persist():
+580:        if self._persist():
+599:        if self._persist():
