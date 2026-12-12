@@ -1,12 +1,39 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
- table_schema |     table_name     
---------------+--------------------
- public       | tabPulsar Document
+                 Table "public.tabPulsar Document"
+ Column  |          Type          | Collation | Nullable | Default 
+---------+------------------------+-----------+----------+---------
+ doctype | character varying(140) |           | not null | 
+ name    | character varying(140) |           | not null | 
+ data    | text                   |           | not null | 
+Indexes:
+    "tabPulsar Document_pkey" PRIMARY KEY, btree (doctype, name)
+    "idx_pulsar_doc_company" btree (doctype, (data::json ->> 'company'::text))
+    "idx_pulsar_doc_docker" btree (doctype, (data::json ->> 'docker'::text))
+    "idx_pulsar_doc_docstatus" btree (doctype, (data::json ->> 'docstatus'::text))
+    "idx_pulsar_doc_for_user" btree (doctype, (data::json ->> 'for_user'::text))
+    "idx_pulsar_doc_owner" btree (doctype, (data::json ->> 'owner'::text))
+    "idx_pulsar_doc_parent" btree (doctype, (data::json ->> 'parent'::text))
+    "idx_pulsar_doc_state" btree (doctype, (data::json ->> 'state'::text))
+    "idx_pulsar_doc_status" btree (doctype, (data::json ->> 'status'::text))
+    "idx_pulsar_doc_user" btree (doctype, (data::json ->> 'user'::text))
+
+ doctype | count 
+---------+-------
+ Company |     1
+ User    |     2
+(2 rows)
+
+       name       
+------------------
+ Sticks Platforms
 (1 row)
 
- count 
--------
-     6
-(1 row)
+ name | data 
+------+------
+(0 rows)
+
+ name | left 
+------+------
+(0 rows)
 
