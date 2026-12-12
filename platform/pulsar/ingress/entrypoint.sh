@@ -41,8 +41,6 @@ render() {
   proxy="    resolver 127.0.0.11 valid=1s;
     set \$hub_up $UPSTREAM;
     set \$engine_up $ENGINE_UPSTREAM;
-    # The engine's internal routes are for the stack's own containers, never for the public hub.
-    location ^~ /sticks-engine/internal { return 404; }
     location /sticks-engine/ {
         rewrite ^/sticks-engine/(.*)\$ /\$1 break;
         proxy_pass \$engine_up;

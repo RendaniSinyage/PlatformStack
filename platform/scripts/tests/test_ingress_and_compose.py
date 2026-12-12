@@ -75,9 +75,11 @@ class IngressRenderTest(unittest.TestCase):
         self.assertRegex(sites, r"add_header X-Site-Cache[^\n]*\n\s+include [^;]*/security_headers\.conf;\n\s+include [^;]*/hsts\.conf;")
         self.assertNotRegex(render(False)["sites"], r"hsts\.conf")
 
-    def test_engine_internal_routes_are_not_public(self):
+    def test_app_sign_in_route_reaches_the_engine(self):
+        # The app signs in through /sticks-engine/internal/pulsar/sign-in and the GitHub App
+        # setup lands on /sticks-engine/internal/github/setup; the engine authenticates these itself.
         hub = render(False)["hub"]
-        self.assertIn("location ^~ /sticks-engine/internal { return 404; }", hub)
+        self.assertNotIn("/sticks-engine/internal { return 404; }", hub)
 
     def test_sign_in_paths_are_rate_limited(self):
         hub = render(False)["hub"]
