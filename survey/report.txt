@@ -1,6 +1,130 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-drwxr-sr-x+ 4 root systemd-journal 4096 Apr 16  2026 /var/log/journal
-Archived and active journals take up 107.8M in the file system.
-/etc/systemd/journald.conf:[Journal]
-/dev/sda1        72G   34G   38G  48% /
+== INGRESS
+[12/Dec/2026:11:34:50 "POST /sticks-engine/api/v1/method/rokct.platform.api 400 39
+[12/Dec/2026:11:34:50 "POST /sticks-engine/api/v1/method/rokct.platform.api 400 39
+[12/Dec/2026:11:34:51 "GET /sticks-engine/internal/updating? 200 44
+[12/Dec/2026:11:34:51 "GET /sticks-engine/internal/storage? 200 96
+[12/Dec/2026:11:34:51 "GET /sticks-engine/internal/credits? 200 24
+[12/Dec/2026:11:34:51 "GET /funding?equity=114&grants=138&tenders=954 200 1388545
+[12/Dec/2026:11:34:51 "POST /sticks-engine/rpc/mcp/servers/list 200 21
+[12/Dec/2026:11:34:51 "POST /sticks-engine/rpc/usage/summary 200 302
+[12/Dec/2026:11:34:51 "POST /sticks-engine/rpc/capabilities/list 200 21
+[12/Dec/2026:11:34:51 "POST /sticks-engine/rpc/tickets/list 200 34
+[12/Dec/2026:11:34:51 "POST /sticks-engine/rpc/tickets/list 200 34
+[12/Dec/2026:11:34:51 "POST /sticks-engine/api/v1/method/rokct.platform.api 400 39
+[12/Dec/2026:11:34:52 "POST /sticks-engine/rpc/connections/list 200 21
+[12/Dec/2026:11:34:52 "POST /sticks-engine/rpc/usage/summary 200 302
+[12/Dec/2026:11:34:52 "POST /sticks-engine/rpc/agentSkills/list 200 386
+[12/Dec/2026:11:34:52 "GET /sticks-engine/internal/github/status? 200 63
+[12/Dec/2026:11:34:52 "POST /sticks-engine/rpc/connections/catalog 200 21
+[12/Dec/2026:11:34:53 "GET /sticks-engine/internal/updating? 200 44
+[12/Dec/2026:11:34:53 "GET /sticks-engine/internal/credits? 200 24
+[12/Dec/2026:11:34:53 "POST /sticks-engine/rpc/tickets/list 200 34
+[12/Dec/2026:11:34:53 "POST /sticks-engine/rpc/tickets/list 200 34
+[12/Dec/2026:11:34:53 "GET /sticks-engine/internal/storage? 200 96
+[12/Dec/2026:11:34:53 "POST /sticks-engine/rpc/bots/list 200 17106
+[12/Dec/2026:11:34:54 "POST /sticks-engine/api/v1/method/rokct.platform.api 400 39
+[12/Dec/2026:11:34:54 "POST /sticks-engine/api/v1/method/rokct.platform.api 400 39
+[12/Dec/2026:11:34:55 "POST /sticks-engine/api/v1/method/rokct.platform.api 400 39
+[12/Dec/2026:11:34:55 "GET / 400 650
+[12/Dec/2026:11:34:55 "POST /sticks-engine/rpc/bots/get 200 12968
+[12/Dec/2026:11:34:55 "GET /boaform/adminformLogout//boaform/admin/login.asp 444 0
+[12/Dec/2026:11:34:57 "GET /funding?equity=522&grants=462&tenders=486 200 1161442
+[12/Dec/2026:11:34:59 "POST /sticks-engine/rpc/bots/list 200 17106
+[12/Dec/2026:11:35:01 "POST /sticks-engine/rpc/bots/get 200 12968
+[12/Dec/2026:11:35:01 "GET /funding?equity=642&grants=174&tenders=342 200 1102202
+[12/Dec/2026:11:35:06 "GET /funding?equity=642&grants=162&tenders=210 200 938985
+[12/Dec/2026:11:35:11 "GET /funding?equity=582&grants=282&tenders=210 200 886408
+[12/Dec/2026:11:35:16 "GET /funding?equity=714&grants=114&tenders=330 200 1150126
+[12/Dec/2026:11:35:20 "POST /sticks-engine/rpc/bots/list 200 17106
+[12/Dec/2026:11:35:21 "GET /funding?equity=282&grants=210&tenders=582 200 1076302
+[12/Dec/2026:11:35:26 "GET /funding?equity=210&grants=282&tenders=582 200 1013496
+[12/Dec/2026:11:35:29 "GET / 200 161938
+[12/Dec/2026:11:35:29 "GET / 200 495657
+[12/Dec/2026:11:35:29 "GET /funding 200 134567
+[12/Dec/2026:11:35:29 "GET /funding 200 134567
+[12/Dec/2026:11:35:29 "GET / 307 24288
+[12/Dec/2026:11:35:29 "GET /landing 200 59755
+[12/Dec/2026:11:35:29 "GET / 200 111654
+[12/Dec/2026:11:35:30 "GET / 307 24288
+[12/Dec/2026:11:35:30 "GET /landing 200 14269
+[12/Dec/2026:11:35:30 "GET / 200 111654
+[12/Dec/2026:11:35:30 "GET / 444 0
+[12/Dec/2026:11:35:32 "GET /funding?equity=954&grants=774&tenders=414 200 1458710
+[12/Dec/2026:11:35:32 "GET /api/method/status 200 661
+[12/Dec/2026:11:35:32 "GET /api/method/status 200 661
+[12/Dec/2026:11:35:36 "GET /funding?equity=774&grants=954&tenders=414 200 1302346
+[12/Dec/2026:11:35:41 "GET /funding?equity=402&grants=930&tenders=666 200 1285602
+[12/Dec/2026:11:35:46 "GET /funding?equity=402&grants=882&tenders=702 200 1328040
+[12/Dec/2026:11:35:51 "GET /funding?equity=606&grants=474&tenders=30 200 691160
+[12/Dec/2026:11:35:52 "POST /sticks-engine/rpc/bots/list 200 17106
+[12/Dec/2026:11:35:53 "GET /sticks-engine/internal/updating? 200 44
+[12/Dec/2026:11:35:56 "GET /funding?equity=282&grants=78&tenders=810 200 1332894
+== HUB platform-app-33
+172.21.0.8 - - [12/Dec/2026 11:33:31] "GET /api/method/status HTTP/1.1" 200 661
+172.21.0.8 - - [12/Dec/2026 11:33:32] "GET /api/method/status HTTP/1.1" 200 661
+127.0.0.1 - - [12/Dec/2026 11:33:38] "GET /api/method/ping HTTP/1.1" 200 19
+172.20.0.12 - - [12/Dec/2026 11:33:42] "POST /api/v1/method/rokct.platform.api HTTP/1.1" 400 28
+172.20.0.12 - - [12/Dec/2026 11:33:43] "POST /api/v1/method/rokct.platform.api HTTP/1.1" 400 28
+127.0.0.1 - - [12/Dec/2026 11:33:54] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [12/Dec/2026 11:34:09] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [12/Dec/2026 11:34:25] "GET /api/method/ping HTTP/1.1" 200 19
+172.21.0.8 - - [12/Dec/2026 11:34:31] "GET /api/method/status HTTP/1.1" 200 661
+172.21.0.8 - - [12/Dec/2026 11:34:31] "GET /api/method/status HTTP/1.1" 200 661
+127.0.0.1 - - [12/Dec/2026 11:34:40] "GET /api/method/ping HTTP/1.1" 200 19
+172.20.0.12 - - [12/Dec/2026 11:34:50] "POST /api/v1/method/rokct.platform.api HTTP/1.1" 400 28
+172.20.0.12 - - [12/Dec/2026 11:34:50] "POST /api/v1/method/rokct.platform.api HTTP/1.1" 400 28
+172.20.0.12 - - [12/Dec/2026 11:34:51] "POST /api/v1/method/rokct.platform.api HTTP/1.1" 400 28
+172.20.0.12 - - [12/Dec/2026 11:34:54] "POST /api/v1/method/rokct.platform.api HTTP/1.1" 400 28
+172.20.0.12 - - [12/Dec/2026 11:34:54] "POST /api/v1/method/rokct.platform.api HTTP/1.1" 400 28
+172.20.0.12 - - [12/Dec/2026 11:34:55] "POST /api/v1/method/rokct.platform.api HTTP/1.1" 400 28
+127.0.0.1 - - [12/Dec/2026 11:34:56] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [12/Dec/2026 11:35:12] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [12/Dec/2026 11:35:27] "GET /api/method/ping HTTP/1.1" 200 19
+172.21.0.8 - - [12/Dec/2026 11:35:32] "GET /api/method/status HTTP/1.1" 200 661
+172.21.0.8 - - [12/Dec/2026 11:35:32] "GET /api/method/status HTTP/1.1" 200 661
+127.0.0.1 - - [12/Dec/2026 11:35:43] "GET /api/method/ping HTTP/1.1" 200 19
+127.0.0.1 - - [12/Dec/2026 11:35:58] "GET /api/method/ping HTTP/1.1" 200 19
+== ENGINE
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=42
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=60
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=12
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=25
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=23
+INFO  http.request.completed service.name=rakazo-api error.report=true http.method=GET http.route=/internal/github/status http.status=200 http.duration_ms=6
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=15
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=20
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=24
+WARN  http.request.completed service.name=rakazo-api error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=400 http.duration_ms=15
+WARN  http.request.completed service.name=rakazo-api error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=400 http.duration_ms=14
+INFO  http.request.completed service.name=rakazo-api error.report=true http.method=GET http.route=/internal/updating http.status=200 http.duration_ms=5
+INFO  http.request.completed service.name=rakazo-api error.report=true http.method=GET http.route=/internal/storage http.status=200 http.duration_ms=25
+INFO  http.request.completed service.name=rakazo-api error.report=true http.method=GET http.route=/internal/credits http.status=200 http.duration_ms=27
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=11
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=16
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=11
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=19
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=20
+WARN  http.request.completed service.name=rakazo-api error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=400 http.duration_ms=12
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=19
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=12
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=11
+INFO  http.request.completed service.name=rakazo-api error.report=true http.method=GET http.route=/internal/github/status http.status=200 http.duration_ms=4
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=10
+INFO  http.request.completed service.name=rakazo-api error.report=true http.method=GET http.route=/internal/updating http.status=200 http.duration_ms=6
+INFO  http.request.completed service.name=rakazo-api error.report=true http.method=GET http.route=/internal/credits http.status=200 http.duration_ms=48
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=33
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=35
+INFO  http.request.completed service.name=rakazo-api error.report=true http.method=GET http.route=/internal/storage http.status=200 http.duration_ms=57
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=44
+WARN  http.request.completed service.name=rakazo-api error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=400 http.duration_ms=10
+WARN  http.request.completed service.name=rakazo-api error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=400 http.duration_ms=13
+WARN  http.request.completed service.name=rakazo-api error.report=true http.method=POST http.route=/api/v1/method/rokct.platform.api http.status=400 http.duration_ms=10
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=24
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=27
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=40
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=31
+INFO  http.request.completed service.name=rakazo-api user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.report=true http.method=POST http.route=/rpc/* http.status=200 http.duration_ms=27
+INFO  http.request.completed service.name=rakazo-api error.report=true http.method=GET http.route=/internal/updating http.status=200 http.duration_ms=4
+== ERRLOG
