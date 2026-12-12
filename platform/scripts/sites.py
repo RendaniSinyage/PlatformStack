@@ -87,7 +87,15 @@ def render_compose(sites):
     if not sites:
         out.append("services: {}")
         return "\n".join(out) + "\n"
-    out.append("services:")
+    out += [
+        "# Container logs rotate at 10 MB x 3 files (scale review 2026-12-11): without it a chatty container fills the disk",
+        "# between daily_clean.sh runs.",
+        "x-default-logging: &default-logging",
+        "  driver: json-file",
+        "  options: {max-size: \"10m\", max-file: \"3\"}",
+        "",
+        "services:",
+    ]
     for s in sites:
         n, ref = s["name"], s.get("ref", "main")
         url = "https://" + s["domains"][0]
@@ -96,6 +104,7 @@ def render_compose(sites):
             # Built in GitHub CI (deploy-site.yml, platform/scripts/site_image.sh) and pushed to GHCR; the VPS
             # only pulls it (Ray 2026-12-08). Runtime env comes from sites/<name>.env.
             f"    image: {json.dumps(f'ghcr.io/rokctai/site-{n}:latest')}",
+            "    logging: *default-logging",
             "    # Pulled and started by deploy-master after the hub; a failed site never fails the hub.",
             "    profiles: [\"sites\"]",
             "    restart: unless-stopped",
