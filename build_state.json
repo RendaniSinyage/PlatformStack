@@ -1,7 +1,15 @@
 {
-    "Frappenize/frappe": "441a49ab164ca185576d9397dc59140ec3623324",
-    "RokctAI/rcore": "v1.5.0",
+    "Frappenize/frappe": "5cba016e86b54b57f34a3864282b92300ef20fb0",
+    "Frappenize/erpnext": "11e0ba0a1c45f217e2e73e885f699102d06da325",
+    "Frappenize/hrms": "74d81739875f3c6fec9368a77ff1ce50cf720067",
+    "Frappenize/crm": "7297339e7c4d1e858af48784f807869d3d4c6fca",
+    "Frappenize/lms": "b0fe804168cf7e132128fb104336a3f50bd5ea4c",
+    "Frappenize/lending": "69310c92d13c4da3620980c6bdfedcd7e159c33a",
+    "Frappenize/raven": "74ec47f0c3563c942d6b7579d031df8f50457cf2",
+    "Frappenize/gameplan": "6e460704a09a0681423e623b30c5abb644f7ea17",
+    "Frappenize/helpdesk": "a1ae37cc99e9faad42098f09dc75d9483d8f8914",
+    "RokctAI/rpaas": "v1.4.3-rc",
     "RokctAI/rpanel": "v1.2.1-rc2",
-    "RokctAI/PlatformStack": "c661207c381fd18675f69c3cfa36d086f27efba0",
-    "RokctAI/control": "271db8c794cdec743ec83000c9f531d9794e4c47"
+    "RokctAI/PlatformStack": "c953de333abbbf6884b6b1501a71a77d3e1c9a71",
+    "RokctAI/control": "9428224b29aef196de24d248ba1007d22f8b7495"
 }

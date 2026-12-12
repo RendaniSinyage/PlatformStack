@@ -3,6 +3,13 @@
 # Run as root by pulsar-deploy-run from /home/frappe/PlatformStack/platform, after the tree is shipped.
 # Installed root-owned at /usr/local/lib/pulsar-deploy/control-plane.sh by pulsar_deploy_bootstrap.sh.
 # Steps are chained with && as before: the first failing step ends the deploy with its exit status.
+# Private GHCR images: no persistent login on the VPS. Each pull logs in with its own temporary DOCKER_CONFIG,
+# pulls, then logs out and deletes that config. The wrapper passes the token in GHCR_TOKEN (read from stdin,
+# never argv, never printed) and the GitHub actor in GHCR_ACTOR, and defines ghcr_compose.
+type ghcr_compose >/dev/null 2>&1 || {
+  echo "control-plane: run through pulsar-deploy-run" >&2
+  exit 2
+}
 mkdir -p /etc/nginx/conf.d /etc/letsencrypt /var/www/acme /etc/rokct &&
   printf '%s\n' '# managed by PlatformStack deploy-master; rokct-ingress owns 80/443' \
     'SERVER_AGENT_NGINX=docker exec rokct-ingress nginx' \
@@ -16,14 +23,25 @@ mkdir -p /etc/nginx/conf.d /etc/letsencrypt /var/www/acme /etc/rokct &&
   (docker volume create sticks-engine_sticks-engine-data >/dev/null) &&
   # Keep the hub's current images as :previous for at least a day, for rollback (Ray 2026-12-08);
   # daily_clean.sh removes them only once the stamp is a day old.
-  for img in $(docker compose config --images | grep ':latest$'); do docker tag "$img" "${img%:latest}:previous" 2>/dev/null || true; done &&
+  for img in $(docker compose config --images | grep ':latest$'); do docker tag $img ${img%:latest}:previous 2>/dev/null || true; done &&
   touch /etc/rokct/hub-previous.stamp &&
-  docker compose pull &&
+  ghcr_compose pull &&
   if systemctl list-unit-files exim4.service postfix.service 2>/dev/null | grep -qE '^(exim4|postfix)'; then
     echo 'Host mail server found: stopping it, hub-mail owns ports 25 and 587' &&
       (systemctl disable --now exim4 2>/dev/null || true) && (systemctl disable --now postfix 2>/dev/null || true)
   fi &&
-  (docker compose rm -sf hub-mail >/dev/null 2>&1 || true) &&
+  # Leave a running hub-mail alone unless its image or compose config changed: removing it on every
+  # deploy took mail down each time (Ray 2026-12-12: a deploy that takes mail down needs his yes).
+  docker compose build hub-mail &&
+  mail_id=$(docker compose ps -q hub-mail 2>/dev/null || true) &&
+  mail_keep=no &&
+  if [ -n "$mail_id" ] &&
+    [ "$(docker inspect -f '{{.State.Running}}' $mail_id 2>/dev/null)" = true ] &&
+    [ "$(docker inspect -f '{{.Image}}' $mail_id)" = "$(docker image inspect -f '{{.Id}}' rokct/hub-mail:local)" ] &&
+    [ "$(docker inspect -f '{{index .Config.Labels "com.docker.compose.config-hash"}}' $mail_id)" = "$(docker compose config --hash hub-mail | awk '{print $2}')" ]; then
+    mail_keep=yes && echo 'hub-mail unchanged: left running (mail stays up)'
+  fi &&
+  if [ "$mail_keep" = no ]; then (docker compose rm -sf hub-mail >/dev/null 2>&1 || true); fi &&
   if systemctl list-unit-files caddy.service nginx.service apache2.service 2>/dev/null | grep -qE '^(caddy|nginx|apache2)'; then
     echo 'Host web server found: stopping it, rokct-ingress owns ports 80 and 443' &&
       (systemctl disable --now caddy 2>/dev/null || true) && (systemctl disable --now nginx 2>/dev/null || true) && (systemctl disable --now apache2 2>/dev/null || true)
@@ -35,13 +53,14 @@ mkdir -p /etc/nginx/conf.d /etc/letsencrypt /var/www/acme /etc/rokct &&
   fi &&
   # First hub-mail start on a host that ran its own Exim: carry over the DKIM keys already published in
   # DNS and the SMTP login, so the hub does not mint new keys. Only when the volume has none yet.
-  docker compose build hub-mail &&
-  docker compose run --rm --no-deps -v /etc/exim4:/host-exim4:ro --entrypoint sh hub-mail -c \
-    'if [ ! -e /etc/exim4/dkim ] && [ -d /host-exim4/dkim ]; then cp -a /host-exim4/dkim /etc/exim4/dkim; [ -f /host-exim4/passwd ] && cp -a /host-exim4/passwd /etc/exim4/passwd; echo DKIM keys carried over from the host Exim; fi' &&
-  held=$(ss -Hltnp 'sport = :25 or sport = :587' 2>/dev/null) &&
-  if [ -n "$held" ]; then
-    echo '::error title=Mail ports busy::Host ports 25/587 are held by another process; hub-mail cannot start:' &&
-      echo "$held" && exit 1
+  if [ "$mail_keep" = no ]; then
+    docker compose run --rm --no-deps -v /etc/exim4:/host-exim4:ro --entrypoint sh hub-mail -c \
+      'if [ ! -e /etc/exim4/dkim ] && [ -d /host-exim4/dkim ]; then cp -a /host-exim4/dkim /etc/exim4/dkim; [ -f /host-exim4/passwd ] && cp -a /host-exim4/passwd /etc/exim4/passwd; echo DKIM keys carried over from the host Exim; fi' &&
+      held=$(ss -Hltnp 'sport = :25 or sport = :587' 2>/dev/null) &&
+      if [ -n "$held" ]; then
+        echo '::error title=Mail ports busy::Host ports 25/587 are held by another process; hub-mail cannot start:' &&
+          echo "$held" && exit 1
+      fi
   fi &&
   docker compose up -d db &&
   for i in $(seq 60); do
@@ -53,10 +72,10 @@ mkdir -p /etc/nginx/conf.d /etc/letsencrypt /var/www/acme /etc/rokct &&
   echo 'Postgres password matches DB_PASSWORD (an existing volume keeps its old one otherwise)' &&
   # The shared engine first: a new hub links itself at start only when it can read the engine's
   # engine_secret, so the engine (which sets that file's permissions) must be up before the hub switch.
-  for n in rokct_tenants rokct_models; do docker network inspect "$n" >/dev/null 2>&1 || docker network create "$n" >/dev/null; done &&
-  (test -s sticks-engine.env || printf 'STICKS_DB_PASSWORD=%s\n' "$(openssl rand -hex 24)" >sticks-engine.env) &&
+  for n in rokct_tenants rokct_models; do docker network inspect $n >/dev/null 2>&1 || docker network create $n >/dev/null; done &&
+  (test -s sticks-engine.env || printf 'STICKS_DB_PASSWORD=%s\n' $(openssl rand -hex 24) >sticks-engine.env) &&
   chmod 600 sticks-engine.env &&
-  (grep -q '^STICKS_GATEWAY_KEY=' sticks-engine.env || printf 'STICKS_GATEWAY_KEY=%s\n' "$(openssl rand -hex 32)" >>sticks-engine.env) &&
+  (grep -q '^STICKS_GATEWAY_KEY=' sticks-engine.env || printf 'STICKS_GATEWAY_KEY=%s\n' $(openssl rand -hex 32) >>sticks-engine.env) &&
   # Drain, switch, health-check and roll back the shared engine (scripts/engine_switch.sh).
   bash scripts/engine_switch.sh &&
   # No-downtime hub switch (Ray 2026-12-08): start the new hub beside the old one, wait until it is

@@ -11,7 +11,8 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 COPY scripts/exim4_bootstrap.sh /usr/local/bin/exim4_bootstrap.sh
 COPY mail/entrypoint.sh /usr/local/bin/hub-mail-entrypoint.sh
-RUN chmod +x /usr/local/bin/exim4_bootstrap.sh /usr/local/bin/hub-mail-entrypoint.sh
+COPY mail/refresh_certs.sh /usr/local/bin/refresh_certs.sh
+RUN chmod +x /usr/local/bin/exim4_bootstrap.sh /usr/local/bin/hub-mail-entrypoint.sh /usr/local/bin/refresh_certs.sh
 VOLUME ["/etc/exim4", "/var/spool/exim4", "/var/log/exim4", "/var/mail"]
 EXPOSE 25 587
 ENTRYPOINT ["/usr/local/bin/hub-mail-entrypoint.sh"]

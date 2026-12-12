@@ -24,6 +24,30 @@ die() {
 action=${1:-}
 [ $# -gt 0 ] && shift
 
+# Registry login per pull: the GitHub actor as an argument, the token as the first line of stdin.
+read_ghcr() {
+  [ $# -eq 1 ] || die "$action needs the GitHub actor"
+  [[ "$1" =~ ^[A-Za-z0-9][A-Za-z0-9-]{0,38}$ ]] || die "bad GitHub actor name"
+  GHCR_ACTOR=$1
+  IFS= read -r GHCR_TOKEN || GHCR_TOKEN=
+  export GHCR_ACTOR GHCR_TOKEN
+}
+# docker compose with a login that lasts one call: its own DOCKER_CONFIG, logged out and deleted afterwards.
+ghcr_compose() {
+  gd=$(mktemp -d) || return 1
+  if [ -n "${GHCR_TOKEN:-}" ] && ! printf '%s\n' "$GHCR_TOKEN" | DOCKER_CONFIG="$gd" docker login ghcr.io -u "$GHCR_ACTOR" --password-stdin >/dev/null 2>&1; then
+    echo '::error title=Registry login::could not log in to ghcr.io on the Master VPS' >&2
+    gr=1
+  else
+    DOCKER_CONFIG="$gd" docker compose "$@"
+    gr=$?
+  fi
+  DOCKER_CONFIG="$gd" docker logout ghcr.io >/dev/null 2>&1
+  rm -rf "$gd"
+  return $gr
+}
+export -f ghcr_compose
+
 case "$action" in
 # Hash of this wrapper and the control-plane script; the deploy compares it with the repo copy.
 version)
@@ -86,10 +110,10 @@ auth-secrets)
     grep -q '^AUTH_SECRET=' "$f" || echo "AUTH_SECRET=$(cat ".auth_secret_$n")" >>"$f"
   done
   ;;
-ghcr-login)
-  [ $# -eq 1 ] || die "ghcr-login needs the GitHub actor"
-  [[ "$1" =~ ^[A-Za-z0-9][A-Za-z0-9-]{0,38}$ ]] || die "bad GitHub actor name"
-  docker login ghcr.io -u "$1" --password-stdin >/dev/null
+# The server agent's registry token, in its own file it can read (not the hub's whole .env). Token on stdin.
+write-ghcr-env)
+  mkdir -p /etc/rokct && (umask 077 && sed -n '1s/^/MONOREPO_PAT=/p' >/etc/rokct/ghcr.env) &&
+    if getent group rokct-agent >/dev/null; then chgrp rokct-agent /etc/rokct/ghcr.env && chmod 0640 /etc/rokct/ghcr.env; fi
   ;;
 # A static site: a tarball of the built out/ directory on stdin, swapped in as one move.
 static-install)
@@ -102,20 +126,21 @@ static-install)
   ;;
 # One Next.js site: pull its image and start it.
 site-up)
-  [ $# -eq 1 ] || die "site-up needs a site name"
+  [ $# -eq 2 ] || die "site-up needs a site name and the GitHub actor"
   [[ "$1" =~ ^[a-z0-9][a-z0-9-]{0,62}$ ]] || die "bad site name"
-  cd "$ROOT_DIR" && docker compose --profile sites pull -q "site-$1" && docker compose --profile sites up -d "site-$1" && docker image prune -f >/dev/null
+  site=$1 && read_ghcr "$2" &&
+    cd "$ROOT_DIR" && ghcr_compose --profile sites pull -q "site-$site" && docker compose --profile sites up -d "site-$site" && docker image prune -f >/dev/null
   ;;
 # Every Next.js site service: pull and start, a failed one is reported and the rest continue.
 sites-up)
-  cd "$ROOT_DIR" && for svc in $(docker compose --profile sites config --services | grep '^site-'); do
-    (docker compose --profile sites pull -q "$svc" && docker compose --profile sites up -d "$svc") || echo "::warning title=Sites runner::$svc failed to pull or start"
+  read_ghcr "$@" && cd "$ROOT_DIR" && for svc in $(docker compose --profile sites config --services | grep '^site-'); do
+    (ghcr_compose --profile sites pull -q "$svc" && docker compose --profile sites up -d "$svc") || echo "::warning title=Sites runner::$svc failed to pull or start"
   done
   docker image prune -f >/dev/null
   ;;
 # The hub and engine deploy: the root-owned copy installed from the repo, run from the shipped tree.
 control-plane)
-  cd "$ROOT_DIR" && bash "$CONTROL_PLANE"
+  read_ghcr "$@" && cd "$ROOT_DIR" && bash "$CONTROL_PLANE"
   ;;
 *) die "unknown action: ${action:-(none)}" ;;
 esac

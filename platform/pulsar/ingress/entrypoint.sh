@@ -32,6 +32,9 @@ mkdir -p "$WEBROOT" /etc/nginx/conf.d /var/cache/nginx/sites
 
 render() {
   live="/etc/letsencrypt/live/$SITE_NAME"
+  # HSTS is sent only where the site is served over HTTPS (set $hsts is the include for the locations below).
+  hsts=""
+  if [ -f "$live/fullchain.pem" ] && [ -f "$live/privkey.pem" ]; then hsts="include /etc/nginx/hsts.conf;"; fi
   # Docker DNS at request time (valid=1s: a 30s cache kept sending traffic to a restarted container's old IP
   # for ~20s after each deploy). A recreated app or engine container gets a new IP, and a name resolved once at
   # start would keep pointing at the old one (502 after each deploy).
@@ -51,7 +54,16 @@ render() {
         client_max_body_size 50m;
     }
     # The hub's front page: a public status page (status/index.html) reading /api/method/status.
-    location = / { root /rokct/status; try_files /index.html =404; add_header Cache-Control no-store; include /etc/nginx/security_headers.conf; }
+    location = / { root /rokct/status; try_files /index.html =404; add_header Cache-Control no-store; include /etc/nginx/security_headers.conf; $hsts }
+    # Sign-in and sign-up: rate limited per client address (zone auth, 01-security.conf).
+    location ~ ^/api/method/(login|sign_up|register_user|verify_phone_code|verify_email_code|send_phone_verification_code)\$ {
+        limit_req zone=auth burst=20 nodelay;
+        proxy_pass \$hub_up;
+        proxy_set_header Host \$host;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        client_max_body_size 50m;
+    }
     location / {
         proxy_pass \$hub_up;
         proxy_set_header Host \$host;
@@ -73,6 +85,7 @@ $acme
     ssl_certificate $live/fullchain.pem;
     ssl_certificate_key $live/privkey.pem;
     include /etc/nginx/security_headers.conf;
+    include /etc/nginx/hsts.conf;
 $proxy
 }"
   else
@@ -100,6 +113,8 @@ render_sites() {
   grep -v '^#' "$ROUTES" | while read -r dom up; do
     [ -n "$dom" ] && [ -n "$up" ] || continue
     live="/etc/letsencrypt/live/$dom"
+    hsts=""
+    if [ -f "$live/fullchain.pem" ] && [ -f "$live/privkey.pem" ]; then hsts="include /etc/nginx/hsts.conf;"; fi
     # Docker DNS at request time, so a stopped or missing site never stops nginx from starting.
     case "$up" in
     static:*)
@@ -135,6 +150,7 @@ render_sites() {
         proxy_cache_lock on;
         add_header X-Site-Cache \$upstream_cache_status always;
         include /etc/nginx/security_headers.conf;
+        $hsts
         client_max_body_size 50m;
     }"
       ;;
@@ -148,6 +164,7 @@ $acme
     ssl_certificate $live/fullchain.pem;
     ssl_certificate_key $live/privkey.pem;
     include /etc/nginx/security_headers.conf;
+    include /etc/nginx/hsts.conf;
 $proxy
 }"
     else
@@ -179,16 +196,28 @@ write() {
 # Security (public check 2026-12-11): hide versions, modern TLS only, and the standard security headers.
 # add_header is not inherited into a location that has its own add_header, so those locations include the snippet too.
 cat >/etc/nginx/security_headers.conf <<'SEC'
-add_header Strict-Transport-Security "max-age=31536000" always;
 add_header X-Frame-Options SAMEORIGIN always;
 add_header X-Content-Type-Options nosniff always;
 add_header Referrer-Policy strict-origin-when-cross-origin always;
 add_header Permissions-Policy "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)" always;
-add_header Content-Security-Policy-Report-Only "default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'" always;
+add_header Content-Security-Policy $csp_policy always;
+SEC
+# HSTS on its own snippet: included only in the HTTPS server blocks and in the HTTPS locations (see $hsts above).
+cat >/etc/nginx/hsts.conf <<'SEC'
+add_header Strict-Transport-Security "max-age=31536000" always;
 SEC
 cat >/etc/nginx/conf.d/01-security.conf <<'SEC'
 server_tokens off;
 proxy_hide_header X-Powered-By;
+# Content-Security-Policy, enforced on every host. Scripts are same-origin plus inline (Next.js bootstrap);
+# the only exception is 'unsafe-eval' for rokct.ai, whose validation library probes for eval at load time.
+# Checked with a browser crawl of the public pages (2026-12-11): zero violations under this policy.
+map $host $csp_policy {
+    default "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; media-src 'self' https: blob:; frame-src 'self' https:; worker-src 'self' blob:; form-action 'self' https:; frame-ancestors 'self'; object-src 'none'; base-uri 'self'";
+    rokct.ai "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https: wss:; media-src 'self' https: blob:; frame-src 'self' https:; worker-src 'self' blob:; form-action 'self' https:; frame-ancestors 'self'; object-src 'none'; base-uri 'self'";
+}
+limit_req_zone $binary_remote_addr zone=auth:10m rate=20r/m;
+limit_req_status 429;
 ssl_protocols TLSv1.2 TLSv1.3;
 ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305;
 ssl_prefer_server_ciphers on;

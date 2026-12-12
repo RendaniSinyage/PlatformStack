@@ -6,9 +6,16 @@
 include:
   - docker-compose.sites.yml
 
-# Container logs rotate at 10 MB x 3 files (scale review 2026-12-11): without it a chatty container fills the disk
-# between daily_clean.sh runs.
+# Container logs go to the host's journald (2026-12-12): json-file logs vanished every time a deploy recreated a
+# container, which lost the trace of an app failure. journald keeps them across recreates, caps them by size
+# (SystemMaxUse) so a chatty container cannot fill the disk, and `docker logs` still reads them.
+# Older lines: journalctl CONTAINER_NAME=<name> --since ...
 x-default-logging: &default-logging
+  driver: journald
+  options: {tag: "{{.Name}}"}
+# db, redis and hub-mail keep the old rotated json-file logs on purpose: changing a container's log driver recreates
+# it, and recreating hub-mail takes email down (Ray 2026-12-12: such a deploy needs his yes first).
+x-json-logging: &json-logging
   driver: json-file
   options: {max-size: "10m", max-file: "3"}
 
@@ -16,10 +23,10 @@ services:
   db:
     # Shared Database for Trial Tenants & Control Logic
     image: ghcr.io/rokctai/occultation/rpanel-db:latest
-    logging: *default-logging
+    logging: *json-logging
     restart: unless-stopped
     environment:
-      - POSTGRES_PASSWORD=${DB_PASSWORD:-admin}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:?set DB_PASSWORD}
       - POSTGRES_USER=postgres
     volumes:
       - control-db-data:/var/lib/postgresql/data
@@ -35,7 +42,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    logging: *default-logging
+    logging: *json-logging
     restart: unless-stopped
     deploy:
       resources:
@@ -60,8 +67,8 @@ services:
       IGNITION_DB_HOST: db
       IGNITION_DB_PORT: "5432"
       IGNITION_DB_ROOT_USER: postgres
-      IGNITION_DB_ROOT_PASSWORD: ${DB_PASSWORD:-admin}
-      IGNITION_ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
+      IGNITION_DB_ROOT_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      IGNITION_ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
       # The email the hub admin signs in with (Sticks app signs in by email; core #1862, control #308).
       IGNITION_ADMIN_EMAIL: ${ADMIN_EMAIL:-}
       # The hub is its own Sticks tenant, so its admin can sign in to the Sticks app (core registers it at start).
@@ -191,7 +198,7 @@ services:
     # The one owner of public 80/443 (platform/pulsar/ingress/entrypoint.sh). Serves the hub domain, and every
     # tenant / custom-domain vhost the server agent writes into the host's /etc/nginx/conf.d (the agent reloads it
     # with SERVER_AGENT_NGINX="docker exec rokct-ingress nginx"). On rokct_tenants, so <site>-app:8000 resolves.
-    image: nginx:1.27.3-alpine
+    image: nginx:1.30.9-alpine
     logging: *default-logging
     deploy:
       resources:
@@ -257,7 +264,7 @@ services:
       context: .
       dockerfile: mail/Dockerfile
     image: rokct/hub-mail:local
-    logging: *default-logging
+    logging: *json-logging
     deploy:
       resources:
         limits:

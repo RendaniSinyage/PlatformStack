@@ -17,4 +17,6 @@ SKIP_EXIM=1 SKIP_FAIL2BAN=1 /usr/local/bin/exim4_bootstrap.sh || {
   exit 1
 }
 chown -R Debian-exim:Debian-exim /var/spool/exim4 /var/log/exim4 2>/dev/null || true
+# Deploys leave hub-mail running, so pick up certbot renewals every 6 hours without a restart.
+(while sleep 21600; do /usr/local/bin/refresh_certs.sh || true; done) &
 exec exim -bdf -q30m

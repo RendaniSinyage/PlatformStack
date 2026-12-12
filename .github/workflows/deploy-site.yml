@@ -76,6 +76,6 @@ jobs:
             # No env or secrets go into the image (Ray 2026-12-08); the VPS adds them at run time via env_file.
             GIT_TOKEN="$MONOREPO_PAT" FALLBACK_TOKEN="${{ github.token }}" bash platform/scripts/site_image.sh "$S_NAME" "https://github.com/$SITE_REPO" "$SHA" "$S_URL"
             # The VPS pulls the image CI just built; new container first, then the replaced image is cleared.
-            RUN site-up "$S_NAME"
+            printf '%s\n' "$MONOREPO_PAT" | RUN site-up "$S_NAME" "${{ github.actor }}"
           fi
           echo "✅ $S_NAME deployed from $SITE_REPO"

@@ -22,6 +22,7 @@ placeholders:
                    sites.json (STICKS, SUPACHARGE, ...). ${APP_NAME} also tries
                    <APP>_APP_NAME. A site without "app" gets an empty value.
   ${APP_SITE_URL} -> https://<first domain of the site>
+                   AUTH_URL and NEXTAUTH_URL default to the same address when the block leaves them out.
   ${OTHER}      -> OTHER from the env file (shared value).
 
 Placeholders read only the Flutter section (above ##########END_FLUTTER##########),
@@ -44,6 +45,7 @@ END = "##########END_NEXTJS##########"
 FLUTTER_END = "##########END_FLUTTER##########"
 REF = re.compile(r"\$\{([A-Z][A-Z0-9_]*)\}")
 LINE = re.compile(r"^([A-Z][A-Z0-9_]*)=(.*)$")
+AUTH_BASE_KEYS = ("AUTH_URL", "NEXTAUTH_URL")
 
 
 def parse(text):
@@ -93,6 +95,12 @@ def render(site, values, block):
         val = REF.sub(lambda m: look(m.group(1)), raw).strip()
         if val:
             out.append(f"{key}={val}")
+    # Auth.js builds its callback URLs from its base URL. Without it the sign-in cookie falls back to
+    # localhost, so every site gets its own public address unless the block already sets one.
+    set_keys = {line.split("=", 1)[0] for line in out}
+    for key in AUTH_BASE_KEYS:
+        if key not in set_keys:
+            out.append(f"{key}={local['APP_SITE_URL']}")
     return "\n".join(out) + ("\n" if out else "")
 
 

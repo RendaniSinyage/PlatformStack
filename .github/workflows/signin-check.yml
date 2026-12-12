@@ -1,0 +1,69 @@
+name: Sign-in check
+# Ray 2026-12-12: "we're breaking sign-in ourselves. Stabilize that."
+# Runs on this public repo's free minutes (private repos have none until January).
+#  - code: the whole Sticks sign-in path in Pulsar core (core pulsar/tests/test_signin_path.py: admin by email,
+#    tenant person, two companies, failed-login limiter, engine token) against core main, plus the smoke script's
+#    own tests. Runs on PlatformStack PRs, every 6 hours (catches core/control/sticks-server merges, whose private
+#    CI cannot run), and on demand.
+#  - live: signs in to the live hub exactly as the app does (platform/scripts/signin_smoke.py). Fails red and
+#    files a hub Error Log row naming the broken step. Every 6 hours and on demand; build.yml also runs it after
+#    each hub deploy.
+on:
+  pull_request:
+    paths: [".github/workflows/signin-check.yml", "platform/scripts/signin_smoke.py",
+            "platform/scripts/tests/test_signin_smoke.py", "platform/docker-compose.yml", "platform/pulsar/**"]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      core_ref:
+        description: "core branch or SHA to test (default main)"
+        required: false
+  repository_dispatch:
+    types: [signin-check]
+permissions:
+  contents: read
+concurrency:
+  group: signin-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: python3 platform/scripts/tests/test_signin_smoke.py
+      - name: Check out Pulsar core and the SDKs its tests import
+        env:
+          GH_TOKEN: ${{ secrets.MONOREPO_PAT }}
+          CORE_REF: ${{ github.event.inputs.core_ref || github.event.client_payload.core_ref || 'main' }}
+        run: |
+          auth="http.extraheader=Authorization: Basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          for r in core pay zones productivity; do
+            git -c "$auth" clone -q --depth 1 "https://github.com/RokctAI/$r" "deps/$r"
+          done
+          if [ "$CORE_REF" != main ]; then
+            git -C deps/core -c "$auth" fetch -q --depth 1 origin "$CORE_REF" && git -C deps/core checkout -q FETCH_HEAD
+          fi
+          echo "core at $(git -C deps/core rev-parse --short HEAD)"
+      - name: Sticks sign-in path (Pulsar core)
+        working-directory: deps/core/pulsar
+        run: |
+          pip install -q pypika pytest
+          S=$GITHUB_WORKSPACE/deps
+          export PYTHONPATH=$S/pay/erp/pulsar/src:$S/pay/hrms/pulsar/src:$S/zones/map/pulsar/src:$S/productivity/crm/pulsar/src:$S/productivity/projects/pulsar/src:$S/productivity/support/pulsar/src
+          python -m pytest -q tests/test_signin_path.py tests/test_admin_login_email.py tests/test_engine_token.py tests/test_http_api_users.py tests/test_rate_limit_v16.py tests/test_row_scope.py
+
+  live:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: RokctAI/Occultation
+          path: overrides/occultation
+          token: ${{ secrets.MONOREPO_PAT }}
+      - name: Sign in to the live hub as the app does
+        run: python3 platform/scripts/signin_smoke.py --env-file overrides/occultation/.env/production.env
