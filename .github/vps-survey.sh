@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 set +e
-echo "started: $(sudo docker inspect -f '{{.State.StartedAt}}' rokct-sticks-engine)"
-sudo docker logs rokct-sticks-engine 2>&1 | grep -i "firecracker" | tail -3 | cut -c1-200
-echo "== errors"; sudo docker logs rokct-sticks-engine 2>&1 | grep -E " ERROR " | grep -v runAsTenant | sed -E 's/request.id=\S+ trace.id=\S+ span.id=\S+ //' | cut -c1-250 | tail -8
-J='const n=require("net");const s=n.connect(process.env.STICKS_SANDBOX_SOCKET||"/run/sticks/sandbox.sock");let b="";s.on("data",d=>{b+=d;if(b.includes("\n")){console.log(b.trim().slice(0,600));process.exit(0)}});s.on("error",e=>{console.log("sockerr",e.message);process.exit(1)});s.write(JSON.stringify({id:"t1",op:"exec",stickId:"789f287e-8954-427d-baba-7a3d6bb5d8a8",command:"curl -sS -m 15 -o /dev/null -w %{http_code} https://example.com; echo; getent hosts example.com | head -1",timeoutMs:30000})+"\n");setTimeout(()=>{console.log("timeout");process.exit(1)},40000)'
-echo "== vm curl"; sudo docker exec rokct-sticks-engine node -e "$J" 2>&1 | cut -c1-700
-echo "== tun"; sudo docker exec rokct-sticks-engine ls -l /dev/net/tun 2>&1
-sudo docker inspect rokct-sticks-engine --format 'Devices={{.HostConfig.Devices}} CapAdd={{.HostConfig.CapAdd}}'
+E=rokct-sticks-engine
+echo "started: $(sudo docker inspect -f '{{.State.StartedAt}} {{.Config.Image}}' $E)"
+sudo docker inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' $E
+S=$(sudo docker inspect -f '{{.State.StartedAt}}' $E | cut -c1-19 | tr T ' ')
+echo "== errors since start"; sudo journalctl CONTAINER_NAME=$E --since "$S" -o cat | grep -E '"level":"?(error|50)|ERROR' | grep -v runAsTenant | cut -c1-300 | tail -10
+echo "== noticed/tender requests"; sudo journalctl CONTAINER_NAME=$E --since "$S" -o cat | grep -iE 'notic|tender' | cut -c1-260 | tail -15
+echo "== hub ping"; curl -s -o /dev/null -w '%{http_code}\n' https://platform.usesticks.com/api/method/ping
+echo "== engine health"; curl -s -o /dev/null -w '%{http_code}\n' https://platform.usesticks.com/sticks-engine/health
+echo "== hub sign-in errors since start"; sudo journalctl --since "$S" -o cat CONTAINER_NAME=rokct-ingress | grep -E 'login|signin|sign-in|auth' | awk '{print $9, $7}' | sort | uniq -c | sort -rn | head -8
