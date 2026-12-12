@@ -1,54 +1,53 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-juvo.app: /etc/exim4/dkim/juvo.app/mail.private
-rokct.ai: /etc/exim4/dkim/rokct.ai/mail.private
-supacharge.school: /etc/exim4/dkim/supacharge.school/mail.private
-usesticks.com: /etc/exim4/dkim/usesticks.com/mail.private
-cortexagency.co: /etc/exim4/dkim/cortexagency.co/mail.private
-/etc/exim4/dkim/cortexagency.co/:
-total 20
-drwx------ 2 Debian-exim root        4096 Dec  7 22:26 .
-drwxr-xr-x 7         108         112 4096 Dec  7 22:26 ..
--rw------- 1 Debian-exim root         450 Dec 11 17:21 dns_record.txt
--rw-r----- 1 root        Debian-exim 1704 Dec  7 22:26 mail.private
--rw-r--r-- 1 Debian-exim root         451 Dec  7 22:26 mail.public
-
-/etc/exim4/dkim/juvo.app/:
-total 24
-drwxr-xr-x 2 Debian-exim         112 4096 Dec  7 22:26 .
-drwxr-xr-x 7         108         112 4096 Dec  7 22:26 ..
--rw------- 1 Debian-exim root         443 Dec 11 17:21 dns_record.txt
--rw-r--r-- 1 Debian-exim root           9 May  5  2026 juvo.app
--rw-r----- 1 root        Debian-exim 1704 May  5  2026 mail.private
--rw-r--r-- 1 Debian-exim         112  451 May  5  2026 mail.public
-
-/etc/exim4/dkim/rokct.ai/:
-total 20
-drwxr-xr-x 2 Debian-exim root        4096 Dec  7 22:26 .
-drwxr-xr-x 7         108         112 4096 Dec  7 22:26 ..
--rw------- 1 Debian-exim root         443 Dec 11 17:21 dns_record.txt
--rw-r----- 1 root        Debian-exim 1704 May  5  2026 mail.private
--rw-r--r-- 1 Debian-exim root         451 May  5  2026 mail.public
-
-/etc/exim4/dkim/supacharge.school/:
-total 20
-drwx------ 2 Debian-exim root        4096 Dec  7 22:26 .
-drwxr-xr-x 7         108         112 4096 Dec  7 22:26 ..
--rw------- 1 Debian-exim root         452 Dec 11 17:21 dns_record.txt
--rw-r----- 1 root        Debian-exim 1704 Dec  7 22:26 mail.private
--rw-r--r-- 1 Debian-exim root         451 Dec  7 22:26 mail.public
-
-/etc/exim4/dkim/usesticks.com/:
-total 20
-drwx------ 2 Debian-exim root        4096 Dec  7 22:26 .
-drwxr-xr-x 7         108         112 4096 Dec  7 22:26 ..
--rw------- 1 Debian-exim root         448 Dec 11 17:21 dns_record.txt
--rw-r----- 1 root        Debian-exim 1704 Dec  7 22:26 mail.private
--rw-r--r-- 1 Debian-exim root         451 Dec  7 22:26 mail.public
-== PUBKEYS
-PUB cortexagency.co mail.private MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2NHt4I9b+aP8jhx2beTYSNHce51vHGm1p64lJ/8Ggvqf0LgaU1q9/vGdWvG3UAuwPJg43dQgDxKIapRcEV884L2IES51cuwHQO3+KmYzd3zlkEIMiwSw6BdpcVgbSZTXHZvg2yOcB5rwwRGSu3wLJt8xgHgG4izQquRUHiTKRnxJqMqxeW3J8ehUjPNvP9exssAlGqxRuF08TGXcyAn7F1byB2yghV8Nci19dgCGrrj3jMxde2IfjXTLrFRWyuW5b6rvWWG3rNPw3SR05yxZJurRclwR4tgmShNcBelpqGGfD6qi9SuGdEJzYCoLto0pu//DMWKG0pdXjsDlC0QKGwIDAQAB
-PUB juvo.app mail.private MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAndhmp27OqYoK+X2juuvWxmyVo6TkFQ8SsSUiWruk2oC+nWLj5M5JKpa1ogZqR/RTh2JMZRzfzUCdUCD5sdRRkFs9+WHq/a5o8MrlItVnJCs8xURWyIIfWsslWLnRK8N+jbfnND+hRXG9UIYZRjwwIZ5C04WzdIvO8QMBua+U+mou9CCTIYkJhgneffjLZIdM4RFTb4kEyy/io+JziIKlPCeu+XGLric6EklD9rXBHBWqLqeKFTPqHiI7ZCKJyp6S4XwoS+jMEovQ+aXLz1i8Hlm6kElp8dphn8hMEBA+dprS62d1I+76EyGXxf3WCH0rMIBQyDheNrLFHp5ftb7fGwIDAQAB
-PUB rokct.ai mail.private MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmRYWU9kWzojHjQsJ2iiSJezspT0XlkBNr8tRqoCWZ6FhOLxJ3hVgvFdvL3hXGCyT1wTcSp38StVpvCpyBsu8BAO9Ko7hw3b0riq9TNqWs+urPVgu+cypqwNCcncwCSAa5oqw5WRJVTT24uLNA2fBTVZJZv4VIaKDwsKDOfPwtyhMk2ahN8wrK4sjnoH3PMH/JTZpllLEPhkFYAaLUE3649zDM3XImrWKLI4n5Q7dX33oJUsfwqgJn3c078zzeNiXvTDXOwtVS0eiK35Rz6IydP0ATl/odrDYwh6fjP3J6ouDOdvI5iwwUJvo34vv3/QLmx+2qeNDKZKvCTOsdtGcJwIDAQAB
-PUB supacharge.school mail.private MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnSd8qBCppnTir3Z3frH8BVFH3dFpc+0y5URerXaX/OKI6ZauxwjooW2295owgf3aIs5CaAGERM9LKNgHW6Y7dhDJkCyt2JZEoxr3xGE3S1v6/cRY4SiULyeBwxeTSVe0Zm+1qf9CoG/sny0K6CpcgskgA76l6aVkN2qcHQ6cJNOx9AREBOBOtcqRofx97mG9MEFMxCnZ4wxAYJlJeCRkR9qWBfFbUsXkyDKpoL2Qcp9lqznK6eH1Vr8JxPe7GZy9ean1X1Qv+GytkhKfMuYCwrVUkWsYM8e2XhYYUtL+cv4Y1opdwAP7+miZv0xA8rFqMj962qbMMryhKKfOFUxkvwIDAQAB
-PUB usesticks.com mail.private MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxT75e9I3gJcGXyCpXhOLtMAHEsMHWqFDSqdKBwbwf7S6uWZgSWss7iqXVDyD2p+24rA55cNjtJxJJhngfoNCH7muJd8/GtyEgB9L982gD8hinzL9ncp+umQgyRFARF33R8qJU31kTBhxurA/HB8I/8nyNO6xZb4Zpr3DmQsTjZlDC7WloTkqJNEpI2cszroAuyZgQ7ob56/1qY7f0r6zj0Qg/QGtFVoExmWIjAGsLhG8PnrjqkLW6JoVYYLvGH726L51qlVsSqGBtP9n/goY/gS9V+b/VjUFF93us4/bzchphBtNUohQwaL8lr67L+XYmG6s0+aQVsvdnK3qaI3ZiQIDAQAB
-== CAA/frontend
+== PS
+platform-site-rokctai-1 | Up 12 minutes
+platform-site-polaris-1 | Up 12 minutes
+platform-site-hosting-1 | Up 12 minutes
+platform-site-telephony-1 | Up 12 minutes
+platform-site-sticks-1 | Up 12 minutes
+platform-site-juvo-platforms-1 | Up 12 minutes
+platform-site-supacharge-1 | Up 12 minutes
+platform-hub-cert-1 | Up 13 minutes
+rokct-ingress | Up 13 minutes
+platform-app-worker-1 | Up 13 minutes
+platform-ocr-1 | Up 13 minutes (healthy)
+platform-app-scheduler-1 | Up 13 minutes
+platform-juvo-shell-1 | Up 13 minutes
+platform-hub-mail-1 | Up 13 minutes
+platform-redis-1 | Up 13 minutes
+platform-app-25 | Up 14 minutes (healthy)
+rokct-sticks-engine | Up 14 minutes (healthy)
+sticks-engine-model-gateway-1 | Up 14 minutes
+sticks-engine-postgres-1 | Up 14 minutes (healthy)
+platform-db-1 | Up 14 minutes (healthy)
+rakazo-worker-1 | Up 21 minutes (healthy)
+rakazo-api-1 | Up 21 minutes (healthy)
+rakazo-web-1 | Up 21 minutes
+rakazo-supervisor-1 | Up 21 minutes (healthy)
+rakazo-postgres-1 | Up 21 minutes (healthy)
+== FREE
+               total        used        free      shared  buff/cache   available
+Mem:            7750        3257         167          80        4743        4493
+Swap:           4095           0        4095
+ 06:40:09 up 21 min,  2 users,  load average: 2.16, 2.22, 1.77
+HUBS: platform-hub-cert-1
+== ENV platform-hub-cert-1
+== LOG platform-hub-cert-1
+== MAILQ
+11
+2026-12-12 06:27:10 1xbcNw-0000KN-2Z H=gmail-smtp-in.l.google.com [192.178.223.27] TLS error on connection (recv): The TLS connection was non-properly terminated.
+2026-12-12 06:27:10 1xbcNw-0000KN-2Z H=gmail-smtp-in.l.google.com [192.178.223.27] TLS error on connection (recv): The specified session has been invalidated for some reason.
+2026-12-12 06:27:10 1xbcNw-0000KN-2Z H=alt4.gmail-smtp-in.l.google.com [192.178.228.26]: SMTP error from remote mail server after pipelined end of data: 421-4.7.28 Gmail has detected an unusual rate o
+2026-12-12 06:27:10 1xbcNw-0000KN-2Z H=alt4.gmail-smtp-in.l.google.com [192.178.228.26] TLS error on connection (recv): The TLS connection was non-properly terminated.
+2026-12-12 06:27:10 1xbcNw-0000KN-2Z H=alt4.gmail-smtp-in.l.google.com [192.178.228.26] TLS error on connection (recv): The specified session has been invalidated for some reason.
+2026-12-12 06:27:10 1xbcNw-0000KN-2Z == sinyage@gmail.com <admin@rokct.ai> R=dnslookup T=remote_smtp_dkim defer (-46) H=alt4.gmail-smtp-in.l.google.com [192.178.228.26]: SMTP error from remote mail se
+2026-12-12 06:27:11 1xbdF6-0000LC-1t H=gmail-smtp-in.l.google.com [192.178.223.27]: SMTP error from remote mail server after pipelined end of data: 421-4.7.28 Gmail has detected an unusual rate of uns
+2026-12-12 06:27:11 1xbdF6-0000LC-1t H=gmail-smtp-in.l.google.com [192.178.223.27] TLS error on connection (recv): The TLS connection was non-properly terminated.
+2026-12-12 06:27:11 1xbdF6-0000LC-1t H=gmail-smtp-in.l.google.com [192.178.223.27] TLS error on connection (recv): The specified session has been invalidated for some reason.
+2026-12-12 06:27:11 1xbdF6-0000LC-1t H=alt4.gmail-smtp-in.l.google.com [192.178.228.26]: SMTP error from remote mail server after pipelined end of data: 421-4.7.28 Gmail has detected an unusual rate o
+2026-12-12 06:27:11 1xbdF6-0000LC-1t H=alt4.gmail-smtp-in.l.google.com [192.178.228.26] TLS error on connection (recv): The TLS connection was non-properly terminated.
+2026-12-12 06:27:11 1xbdF6-0000LC-1t H=alt4.gmail-smtp-in.l.google.com [192.178.228.26] TLS error on connection (recv): The specified session has been invalidated for some reason.
+2026-12-12 06:27:11 1xbdF6-0000LC-1t == sinyage@gmail.com <admin@rokct.ai> R=dnslookup T=remote_smtp_dkim defer (-46) H=alt4.gmail-smtp-in.l.google.com [192.178.228.26]: SMTP error from remote mail se
+2026-12-12 06:27:11 1xbzGB-00008X-0Z Message is frozen
+2026-12-12 06:27:11 End queue run: pid=514
