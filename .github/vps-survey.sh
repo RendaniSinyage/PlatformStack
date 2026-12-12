@@ -1,6 +1,2 @@
 #!/usr/bin/env bash
-set +e
-echo "== FC-CHECK4"
-c=rokct-sticks-engine
-sudo docker inspect -f '{{.State.StartedAt}}' $c
-sudo docker logs $c 2>&1 | grep -iE "firecracker|probe" | tail -4
+echo ok-main-branch

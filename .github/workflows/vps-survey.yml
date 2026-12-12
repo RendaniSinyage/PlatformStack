@@ -1,10 +1,15 @@
 name: VPS survey (read-only)
 on:
   push:
-    branches: [ vps-survey ]
+    # One branch per thread: vps-survey/<thread-name>, each with its own script and report, so threads never
+    # overwrite each other's results. The plain vps-survey branch still works for one-off use.
+    branches: [ vps-survey, 'vps-survey/**' ]
     paths: [ '.github/workflows/vps-survey.yml' ]
 permissions:
   contents: write
+concurrency:
+  group: vps-survey-${{ github.ref_name }}
+  cancel-in-progress: false
 jobs:
   survey:
     runs-on: ubuntu-latest
@@ -38,7 +43,8 @@ jobs:
           sshpass -e ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o PubkeyAuthentication=no "$U@$H" 'bash -s' < .github/vps-survey.sh >> $OUT 2>&1 || echo "SSH_EXIT=$?" >> $OUT
           sed -i "s/$(printf '%s' "$H" | sed 's/[.[\*^$/]/\\&/g')/<HOST>/g" $OUT || true
           git config user.name "vps-survey"; git config user.email "actions@github.com"
-          git add survey && git commit -qm "VPS survey result" && git push -q origin HEAD:vps-survey
+          git add survey && git commit -qm "VPS survey result"
+          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 3; done
 # run 2
 # run 3
 # run 4
@@ -234,3 +240,4 @@ jobs:
 # run fc6 1797089488
 # run 1797089499
 # run fc7 1797092537
+# run 1797092616
