@@ -1,9 +1,5 @@
 #!/usr/bin/env bash
 set +e
-H=platform-db-1; HU=$(sudo docker exec $H sh -c 'echo $POSTGRES_USER'); HD=p_platform_usesticks_com_a96ced1e
-hq(){ sudo docker exec $H psql -U "$HU" -d $HD -c "$1" 2>&1 | sed -E 's/"(password_hash|api_secret|token)": *"[^"]*"/"\1":"***"/g' | cut -c1-400; }
-hq '\d "tabPulsar Document"'
-hq 'SELECT doctype, count(*) FROM "tabPulsar Document" WHERE doctype IN ('"'"'Company'"'"','"'"'User Permission'"'"','"'"'User'"'"') GROUP BY 1'
-hq 'SELECT name FROM "tabPulsar Document" WHERE doctype='"'"'Company'"'"''
-hq 'SELECT name, data FROM "tabPulsar Document" WHERE doctype='"'"'User Permission'"'"' LIMIT 20'
-hq 'SELECT name, left(cast(data as text),250) FROM "tabPulsar Document" WHERE doctype='"'"'User'"'"' AND cast(data as text) ILIKE '"'"'%is_stick%'"'"' LIMIT 10'
+echo "== ENV"; sudo docker exec rokct-sticks-engine sh -c 'for v in STICKS_ENGINE_URL STICKS_PULSAR_URL; do eval "x=\$$v"; echo "$v=$x"; done; env | grep -iE "^STICKS_.*(SECRET|ENGINE_SECRET)" | sed -E "s/=.*/=(set)/"; ls /run/secrets 2>/dev/null'
+echo "== INGRESS rpc"; sudo docker logs --since 2026-12-12T06:30:00 rokct-ingress 2>&1 | grep -E "sticks-engine/(rpc|internal)/tickets|rpc/tickets" | sed -E 's/^([0-9.]+)/x.x.x.x/' | tail -15 | cut -c1-300
+echo "== INGRESS rpc any"; sudo docker logs --since 2026-12-12T06:30:00 rokct-ingress 2>&1 | grep -oE '"(GET|POST) /sticks-engine/[^ ?]*[^"]*" [0-9]{3}' | sed -E 's/ HTTP[^"]*"//' | sort | uniq -c | sort -rn | head -25
