@@ -1,2 +1,1 @@
-#!/usr/bin/env bash
-echo ok-main-branch
+echo ok-thread-branch
