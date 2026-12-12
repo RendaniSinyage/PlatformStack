@@ -1,8 +1,18 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== FC-CHECK2
-2026-12-12T13:29:36.889698624Z ghcr.io/rokctai/occultation/sticks-engine:latest
-Stick jobs run in Firecracker microVMs
-{"msg":"Firecracker probe VM did not boot: Stick jobs stay in the per-uid sandbox"}
-debugfs 1.47.0 (5-Feb-2023)
- 572  (12) .    2  (12) ..    573  (4060) job   
+== FC-DIAG2
+Creating regular file /run/sticks/vm/diag-ESC2/job.ext4
+-- as gid 199999:
+2026-12-12T13:49:36.142229247 [d1:main] RunWithoutApiError error: Failed to build MicroVM from Json: Could not Start MicroVM from one single json: Internal error while starting microVM: Vm error: Error creating KVM object: Permission denied (os error
+configured on the /dev/kvm file's ACL.
+Error: RunWithoutApiError(BuildMicroVMFromJson(StartMicroVM(Internal(Vm(Kvm(Error(13)))))))
+-- as gid kvm:
+[    0.080820] SELinux: CONFIG_SECURITY_SELINUX_CHECKREQPROT_VALUE is non-zero.  This is deprecated and will be rejected in a future kernel release.
+[    0.080820] SELinux: https://github.com/SELinuxProject/selinux-kernel/wiki/DEPRECATE-checkreqprot
+[    0.317062] sysrq: Resetting
+2026-12-12T13:49:36.618783824 [d2:main] Vmm is stopping.
+2026-12-12T13:49:36.619085018 [d2:main] Vmm is stopping.
+2026-12-12T13:49:36.650250670 [d2:main] Firecracker exiting successfully. exit_code=0
+ms=503
+ok
+0
