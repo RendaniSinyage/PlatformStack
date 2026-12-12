@@ -866,6 +866,11 @@ jobs:
           " || echo "::warning title=Sites runner::A Next.js site failed to start; the hub deploy is unaffected. See the deploy log."
           echo "✅ Control plane successfully deployed and restarted on Master VPS!"
 
+      # Sign in as the Sticks app does (login, engine token, engine session). A broken sign-in turns this deploy
+      # red and files a hub Error Log row naming the step (Ray 2026-12-12: "we're breaking sign-in ourselves").
+      - name: Sign-in smoke check
+        run: python3 platform/scripts/signin_smoke.py --env-file overrides/occultation/.env/production.env
+
       - name: Save Master VPS host key
         if: always() && hashFiles('.vps-known-hosts/master') != ''
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
