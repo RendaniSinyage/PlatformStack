@@ -1,8 +1,18 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-2026-12-12T12:25:15.158111906Z running
-queue 17
--rwxr-xr-x 1 root root 1530 Dec 12 12:22 /usr/local/bin/refresh_certs.sh
-sh: 1: ps: not found
-0
-SSH_EXIT=1
+boards: 4|4
+tokens:
+789f287e-8954-427d-baba-7a3d6bb5d8a8
+244d0438-acf3-4a47-9d77-3a988b35e350
+engine started: 2026-12-12T12:55:42.17273109Z
+== board errors
+12:57:23.443 ERROR boards pass failed service.name=rakazo-api error=TypeError: Cannot read properties of undefined (reading 'map')
+== errors
+12:55:53.307 ERROR database access without a tenant or system context service.name=rakazo-api model=Run operation=findMany error=Error: Run.findMany ran outside runAsTenant/runAsSystem
+12:55:53.328 ERROR database access without a tenant or system context service.name=rakazo-api model=Routine operation=findMany error=Error: Routine.findMany ran outside runAsTenant/runAsSystem
+12:55:53.346 ERROR database access without a tenant or system context service.name=rakazo-api model=Run operation=findFirst error=Error: Run.findFirst ran outside runAsTenant/runAsSystem
+12:55:53.350 ERROR database access without a tenant or system context service.name=rakazo-api model=Routine operation=findFirst error=Error: Routine.findFirst ran outside runAsTenant/runAsSystem
+12:55:53.398 ERROR credits boot settle failed; will retry next boot service.name=rakazo-api error=TypeError: Cannot read properties of undefined (reading 'map')
+12:55:53.434 ERROR database access without a tenant or system context service.name=rakazo-api model=Run operation=count error=Error: Run.count ran outside runAsTenant/runAsSystem
+12:57:23.443 ERROR boards pass failed service.name=rakazo-api error=TypeError: Cannot read properties of undefined (reading 'map')
+mail started: 2026-12-12T12:25:15.158111906Z
