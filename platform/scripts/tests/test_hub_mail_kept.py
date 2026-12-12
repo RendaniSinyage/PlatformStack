@@ -20,14 +20,14 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
-BUILD = (ROOT / ".github/workflows/build.yml").read_text()
+BUILD = (ROOT / "platform/scripts/deploy_master_control_plane.sh").read_text()  # the hub deploy steps
 REFRESH = ROOT / "platform/mail/refresh_certs.sh"
 
 
 class DeployKeepsMail(unittest.TestCase):
     def test_hub_mail_removed_only_when_changed(self):
-        self.assertIn('if [ \\"\\$mail_keep\\" = no ]; then (docker compose rm -sf hub-mail', BUILD)
-        self.assertNotIn("            (docker compose rm -sf hub-mail >/dev/null 2>&1 || true) &&", BUILD)
+        self.assertIn('if [ "$mail_keep" = no ]; then (docker compose rm -sf hub-mail', BUILD)
+        self.assertNotIn("\n  (docker compose rm -sf hub-mail >/dev/null 2>&1 || true) &&", BUILD)
         for check in ("{{.State.Running}}", "rokct/hub-mail:local", "com.docker.compose.config-hash",
                       "docker compose config --hash hub-mail"):
             self.assertIn(check, BUILD)
