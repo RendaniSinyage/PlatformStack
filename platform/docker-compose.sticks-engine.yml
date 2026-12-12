@@ -42,6 +42,9 @@ services:
         limits:
           memory: 3G  # scale review 2026-12-11: no cap let one service push the host into OOM
     restart: unless-stopped
+    # The entrypoint (as root) adds the firewall rules that keep Stick commands off the private networks. The engine
+    # itself runs as node, which drops every capability.
+    cap_add: [NET_ADMIN]
     environment:
       STICKS_DB_HOST: postgres
       STICKS_DB_PASSWORD: ${STICKS_DB_PASSWORD:?set STICKS_DB_PASSWORD}
