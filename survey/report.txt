@@ -1,55 +1,12 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-                  id                  | name  | archivedAt 
---------------------------------------+-------+------------
- 789f287e-8954-427d-baba-7a3d6bb5d8a8 | Mandy | 
+ table_schema |     table_name     
+--------------+--------------------
+ public       | tabPulsar Document
 (1 row)
-
- stick_id | pulsar_user | updated_at 
-----------+-------------+------------
-(0 rows)
 
  count 
 -------
-     0
+     6
 (1 row)
 
-                              Table "public.plugin_submissions"
-      Column      |              Type              | Collation | Nullable |      Default      
-------------------+--------------------------------+-----------+----------+-------------------
- id               | text                           |           | not null | 
- email            | text                           |           | not null | 
- name             | text                           |           | not null | 
- website          | text                           |           |          | 
- logo             | text                           |           |          | 
- source           | text                           |           |          | 
- description      | text                           |           | not null | 
- testing          | text                           |           |          | 
- status           | text                           |           | not null | 'pending'::text
- reason           | text                           |           |          | 
- pinnedSource     | text                           |           |          | 
- hasConnector     | boolean                        |           | not null | false
- skillCount       | integer                        |           | not null | 0
- reviewedAt       | timestamp(3) without time zone |           |          | 
- createdAt        | timestamp(3) without time zone |           | not null | CURRENT_TIMESTAMP
- updatedAt        | timestamp(3) without time zone |           | not null | 
- claim            | text                           |           |          | 
- confirmToken     | text                           |           |          | 
- confirmExpiresAt | timestamp(3) without time zone |           |          | 
-Indexes:
-    "plugin_submissions_pkey" PRIMARY KEY, btree (id)
-    "plugin_submissions_claim_status_idx" btree (claim, status)
-    "plugin_submissions_confirmToken_key" UNIQUE, btree ("confirmToken")
-    "plugin_submissions_source_idx" btree (source)
-    "plugin_submissions_status_createdAt_idx" btree (status, "createdAt")
-
- id | email | name | website | logo | source | description | testing | status | reason | pinnedSource | hasConnector | skillCount | reviewedAt | createdAt | updatedAt | claim | confirmToken | confirmExpiresAt 
-----+-------+------+---------+------+--------+-------------+---------+--------+--------+--------------+--------------+------------+------------+-----------+-----------+-------+--------------+------------------
-(0 rows)
-
- name | status | body | updated_at 
-------+--------+------+------------
-(0 rows)
-
-Did not find any relation named "*ermission*".
-Did not find any relation named "*ompany*".
