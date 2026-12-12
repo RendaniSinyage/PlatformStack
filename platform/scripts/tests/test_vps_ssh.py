@@ -10,6 +10,8 @@
 # GNU Affero General Public License for more details.
 #
 # You should have received a copy of the GNU Affero General Public License
+# along with this program. If not, see <https://www.gnu.org/licenses/>.
+
 # Tests for platform/scripts/vps_ssh.sh: which login a deploy uses, the fallback, and the one sudoers line.
 # ssh, ssh-keygen, ssh-keyscan and sshpass are stubs on PATH; the real vps_ssh.sh and the real repo files run.
 import base64

@@ -25,7 +25,7 @@ ssh-keygen -l -f "$SRC/pulsar_deploy.pub" >/dev/null
 id -u "$DEPLOY_USER" >/dev/null 2>&1 || useradd --create-home --shell /bin/bash "$DEPLOY_USER"
 usermod -p '!' "$DEPLOY_USER"
 case "$(getent passwd "$DEPLOY_USER" | cut -d: -f7)" in
-  ""|/bin/false|/usr/bin/false|/sbin/nologin|/usr/sbin/nologin) usermod -s /bin/bash "$DEPLOY_USER" ;;
+"" | /bin/false | /usr/bin/false | /sbin/nologin | /usr/sbin/nologin) usermod -s /bin/bash "$DEPLOY_USER" ;;
 esac
 HOME_DIR=$(getent passwd "$DEPLOY_USER" | cut -d: -f6)
 install -d -m 0700 -o "$DEPLOY_USER" -g "$DEPLOY_USER" "$HOME_DIR/.ssh"
@@ -35,14 +35,14 @@ AUTH="$HOME_DIR/.ssh/authorized_keys"
 {
   if [ -f "$AUTH" ]; then grep -vF -- "$KEY_BODY" "$AUTH" || true; fi
   printf 'restrict %s\n' "$(head -1 "$SRC/pulsar_deploy.pub")"
-} > "$SRC/authorized_keys"
+} >"$SRC/authorized_keys"
 install -m 0600 -o "$DEPLOY_USER" -g "$DEPLOY_USER" "$SRC/authorized_keys" "$AUTH"
 
 install -m 0755 -o root -g root "$SRC/pulsar_deploy_run.sh" "$WRAPPER"
 install -d -m 0755 -o root -g root "$LIB_DIR"
 install -m 0755 -o root -g root "$SRC/deploy_master_control_plane.sh" "$LIB_DIR/control-plane.sh"
 
-printf '%s\n' "$SUDOERS_LINE" > "$SRC/sudoers"
+printf '%s\n' "$SUDOERS_LINE" >"$SRC/sudoers"
 visudo -cf "$SRC/sudoers" >/dev/null
 install -m 0440 -o root -g root "$SRC/sudoers" /etc/sudoers.d/pulsar-deploy
 
