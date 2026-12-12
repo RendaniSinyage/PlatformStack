@@ -1,5 +1,7 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== FC-E2E
-{"id":"1","ok":true,"result":{"code":0,"stdout":"200\n6.1.102\n","stderr":"","truncated":false,"timedOut":false}}
-ms=1947
+== FC-E2E2
+undefined curl -sS -o /dev/null -w %{http_code} ht -> {"id":"1","ok":true,"result":{"code":0,"stdout":"200","stderr":"","truncated":false,"timedOut":false}} ms=913
+15000 curl -sS -o /dev/null -w %{http_code} ht -> {"id":"1","ok":true,"result":{"code":0,"stdout":"200","stderr":"","truncated":false,"timedOut":false}} ms=840
+5000 echo hi -> {"id":"1","ok":true,"result":{"code":0,"stdout":"hi\n","stderr":"","truncated":false,"timedOut":false}} ms=537
+30000 curl -s https://example.com | head -c 50 -> {"id":"1","ok":true,"result":{"code":0,"stdout":"<!doctype html><html lang=en><head><meta charset=u","stderr":"","truncated":false,"timedOut":false}} ms=879
