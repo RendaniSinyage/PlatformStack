@@ -1,14 +1,13 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
- id | draining |          updated_at          
-----+----------+------------------------------
-  1 | f        | 2026-12-12 08:41:51.71659+00
-(1 row)
+rokct-sticks-engine Up 16 minutes (healthy) 2026-12-12 09:55:22 +0000 UTC
+sticks-engine-model-gateway-1 Up 4 hours 2026-12-12 06:25:12 +0000 UTC
+sticks-engine-postgres-1 Up 4 hours (healthy) 2026-12-12 06:25:12 +0000 UTC
+sha256:88843c967fdbc698532e20a143e4320018ab3aa880adfe154c68cfde6046f9c7  
+               stick_id               |                    pulsar_user                    |          updated_at           
+--------------------------------------+---------------------------------------------------+-------------------------------
+ 789f287e-8954-427d-baba-7a3d6bb5d8a8 | 789f287e-8954-427d-baba-7a3d6bb5d8a8@sticks.local | 2026-12-12 09:55:35.211801+00
+ 244d0438-acf3-4a47-9d77-3a988b35e350 | 244d0438-acf3-4a47-9d77-3a988b35e350@sticks.local | 2026-12-12 09:55:35.248843+00
+(2 rows)
 
-platform-app-worker-1 ghcr.io/rokctai/occultation/pulsar-hub:latest Up 17 minutes
-platform-app-scheduler-1 ghcr.io/rokctai/occultation/pulsar-hub:latest Up 17 minutes
-platform-app-27 ghcr.io/rokctai/occultation/pulsar-hub:latest Up 18 minutes (healthy)
-rokct-sticks-engine ghcr.io/rokctai/occultation/sticks-engine:latest Up 18 minutes (healthy)
-sticks-engine-model-gateway-1 nginx:1.27-alpine Up 3 hours
-sticks-engine-postgres-1 ghcr.io/rokctai/occultation/rpanel-db:latest Up 3 hours (healthy)
-{"json":{"defined":false,"code":"UNAUTHORIZED","status":401,"message":"Unauthorized"}} 401
+{"error":"unauthorized"} 401
