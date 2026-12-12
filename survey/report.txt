@@ -1,8 +1,11 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-started: 2026-12-12T17:47:06.261755192Z
+started: 2026-12-12T18:34:43.902168112Z
 Stick jobs run in Firecracker microVMs
 {"msg":"Stick jobs run in Firecracker microVMs","max":4}
 == errors
 == vm curl
-{"id":"t1","ok":false,"error":"could not set up the job's network"}
+{"id":"t1","ok":true,"result":{"code":137,"stdout":"200\n","stderr":"Killed\n","truncated":false,"timedOut":true}}
+== tun
+crw-rw-rw- 1 root root 10, 200 Dec 12 18:34 /dev/net/tun
+Devices=[{/dev/kvm /dev/kvm rwm} {/dev/net/tun /dev/net/tun rwm}] CapAdd=[CAP_NET_ADMIN]
