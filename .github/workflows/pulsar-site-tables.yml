@@ -1,0 +1,66 @@
+name: Pulsar tables per site
+
+# Lists what a fresh tenant site creates in Postgres (tables, rows, size), to find tables a tenant never uses.
+# Read-only: pulls pulsar-tenant:latest, pushes nothing. Never run against the VPS.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/pulsar-site-tables.yml'
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  tables:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IMG: ghcr.io/rokctai/occultation/pulsar-tenant:latest
+      PGPW: tables-only-pw
+    steps:
+      - name: Login to GHCR
+        run: echo "${{ secrets.MONOREPO_PAT || github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Pull images
+        run: docker pull -q "$IMG" && docker pull -q postgres:16
+      - name: Fresh site tables
+        run: |
+          set -eu
+          docker network create tnet >/dev/null
+          docker run -d --name pg --network tnet -e POSTGRES_PASSWORD="$PGPW" postgres:16 >/dev/null
+          until docker exec pg pg_isready -U postgres >/dev/null 2>&1; do sleep 1; done
+          docker run -d --name app --network tnet -e IGNITION_DB_HOST=pg -e IGNITION_DB_ROOT_USER=postgres \
+            -e IGNITION_DB_ROOT_PASSWORD="$PGPW" -e IGNITION_ADMIN_PASSWORD=admin-t -e PULSAR_SITE=t1.localhost "$IMG" >/dev/null
+          for _ in $(seq 1 600); do
+            docker exec app python -c "import urllib.request; urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8000/api/method/ping', headers={'Host':'t1.localhost'}), timeout=3)" >/dev/null 2>&1 && break
+            sleep 1
+          done
+          db=$(docker exec pg psql -U postgres -tAc "select datname from pg_database where datname not in ('postgres','template0','template1') order by pg_database_size(datname) desc limit 1")
+          q() { docker exec pg psql -U postgres -d "$db" -tAF '|' -c "$1"; }
+          {
+            echo "## Database $db: $(q "select pg_size_pretty(pg_database_size(current_database()))")"
+            echo "Tables: $(q "select count(*) from pg_tables where schemaname not in ('pg_catalog','information_schema')")"
+            echo "Empty tables: $(q "select count(*) from pg_stat_user_tables where n_live_tup=0")"
+            echo "Indexes: $(q "select count(*) from pg_indexes where schemaname not in ('pg_catalog','information_schema')")"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          q "select relname, n_live_tup, pg_total_relation_size(relid) from pg_stat_user_tables order by pg_total_relation_size(relid) desc" > tables.txt
+          q "select doctype, count(*) from (select * from information_schema.columns limit 0) x group by 1" >/dev/null 2>&1 || true
+          # Pulsar's own row store, if it keeps doctypes as rows of one table
+          for t in $(q "select relname from pg_stat_user_tables where relname in ('pulsar_docs','pulsar_rows','docs','rows')"); do
+            q "select doctype, count(*) from $t group by 1 order by 2 desc" > "store_$t.txt" || true
+          done
+          docker exec app sh -c 'cd /srv/pulsar && ls; find . -maxdepth 3 -name "*.json" | head -20' > layout.txt 2>&1 || true
+          docker exec app python - > modules.txt 2>&1 <<'PY' || true
+          import json, os, glob
+          from pulsar import sdk_doctypes_v16 as sd
+          print([n for n in dir(sd) if not n.startswith('_')][:80])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-tables
+          path: |
+            tables.txt
+            store_*.txt
+            layout.txt
+            modules.txt
