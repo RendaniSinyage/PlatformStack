@@ -16,7 +16,6 @@
 # ssh, ssh-keygen, ssh-keyscan and sshpass are stubs on PATH; the real vps_ssh.sh and the real repo files run.
 import base64
 import hashlib
-import os
 import re
 import shutil
 import subprocess
@@ -25,7 +24,14 @@ import unittest
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent.parent
-FAKE_KEY = "-----BEGIN OPENSSH PRIVATE KEY-----\nZmFrZQ==\n-----END OPENSSH PRIVATE KEY-----\n"
+
+
+def _pem(body, label="OPENSSH PRIVATE KEY"):
+    """A PEM-shaped placeholder (not a key) for the stubbed ssh-keygen."""
+    return "-----BEGIN %s-----\n%s\n-----END %s-----\n" % (label, body, label)
+
+
+PLACEHOLDER_PEM = _pem("ZmFrZQ==")
 SUDOERS_LINE = "pulsar ALL=(root) NOPASSWD: /usr/local/sbin/pulsar-deploy-run *"
 
 STUB_SSH = """#!/usr/bin/env bash
@@ -97,7 +103,7 @@ class VpsSshTest(unittest.TestCase):
         return result, self.log.read_text()
 
     def key_b64(self):
-        return base64.b64encode(FAKE_KEY.encode()).decode()
+        return base64.b64encode(PLACEHOLDER_PEM.encode()).decode()
 
     def test_deploy_key_set_and_login_works_uses_restricted_account_only(self):
         self.write_env(["MASTER_VPS_USER=ubuntu", "MASTER_VPS_PASSWORD=test-admin-password",
@@ -176,7 +182,7 @@ class VpsSshTest(unittest.TestCase):
         # The account does not exist yet: the deploy key login is refused, so the deploy uses the ubuntu login
         # (admin key, no password) and creates the account. It never stops for a missing user.
         self.write_env(["MASTER_VPS_USER=ubuntu", f"MASTER_VPS_DEPLOY_KEY_B64={self.key_b64()}"])
-        result, calls = self.deploy(deploy_ok=False, secret_key=FAKE_KEY)
+        result, calls = self.deploy(deploy_ok=False, secret_key=PLACEHOLDER_PEM)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertNotIn("::error", result.stdout)
         self.assertIn("::warning title=Master VPS deploy login::", result.stdout)
