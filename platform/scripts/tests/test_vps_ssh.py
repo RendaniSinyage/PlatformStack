@@ -287,6 +287,14 @@ class VpsSshTest(unittest.TestCase):
             r = subprocess.run(["bash", "-n", str(SCRIPTS / name)], capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, f"{name}: {r.stderr}")
 
+    def test_wrapper_actor_check_accepts_bot_actors_only_in_the_bot_form(self):
+        src = (SCRIPTS / "pulsar_deploy_run.sh").read_text()
+        rule = re.search(r'\[\[ "\$1" =~ (\S+) \]\] \|\| die "bad GitHub actor name"', src).group(1)
+        for name, ok in [("github-actions[bot]", True), ("RendaniSinyage", True), ("x;rm", False),
+                         ("a[bot]x", False), ("[bot]", False)]:
+            r = subprocess.run(["bash", "-c", f'[[ "$1" =~ {rule} ]]', "_", name], check=False)
+            self.assertEqual(r.returncode == 0, ok, name)
+
     def test_wrapper_refuses_unknown_action(self):
         r = subprocess.run(["bash", str(SCRIPTS / "pulsar_deploy_run.sh"), "bogus"], capture_output=True, text=True)
         self.assertNotEqual(r.returncode, 0)
