@@ -112,7 +112,7 @@ ENV PULSAR_ROLE=tenant PULSAR_PRODUCT=drone
 FROM debian:bookworm-slim AS sticks-vm-rootfs
 # hadolint ignore=DL3008
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      bash ca-certificates coreutils file git jq poppler-utils procps python3 python3-openpyxl ripgrep sqlite3 unzip util-linux \
+      bash ca-certificates coreutils curl file git jq poppler-utils procps python3 python3-openpyxl python3-pip ripgrep sqlite3 unzip util-linux \
     && rm -rf /var/lib/apt/lists/* /usr/share/doc /usr/share/man \
     && useradd -l -u 1000 -M -d /mnt/job/work stick
 COPY --chmod=0755 sticks-init /sbin/sticks-init
@@ -142,7 +142,7 @@ FROM node:24-bookworm-slim AS sticks-engine-docker
 # iptables carries the rules that keep Stick commands off the private networks.
 # hadolint ignore=DL3008
 RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client \
-      bash ca-certificates curl e2fsprogs file git iptables jq poppler-utils procps python3 python3-openpyxl ripgrep sqlite3 unzip \
+      bash ca-certificates curl e2fsprogs file git iproute2 iptables jq poppler-utils procps python3 python3-openpyxl ripgrep sqlite3 unzip \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /data && chown node:node /data \
     && groupadd -f -g 990 kvm && useradd -l -u 199999 -g kvm -M -s /usr/sbin/nologin sticksvm
