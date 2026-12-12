@@ -114,7 +114,7 @@ FROM debian:bookworm-slim AS sticks-vm-rootfs
 RUN apt-get update && apt-get install -y --no-install-recommends \
       bash ca-certificates coreutils file git jq poppler-utils procps python3 python3-openpyxl ripgrep sqlite3 unzip util-linux \
     && rm -rf /var/lib/apt/lists/* /usr/share/doc /usr/share/man \
-    && useradd -u 1000 -M -d /mnt/job/work stick
+    && useradd -l -u 1000 -M -d /mnt/job/work stick
 COPY --chmod=0755 sticks-init /sbin/sticks-init
 
 FROM debian:bookworm-slim AS sticks-vm
@@ -145,7 +145,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends postgresql-clie
       bash ca-certificates curl e2fsprogs file git iptables jq poppler-utils procps python3 python3-openpyxl ripgrep sqlite3 unzip \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /data && chown node:node /data \
-    && groupadd -f -g 990 kvm && useradd -u 199999 -g kvm -M -s /usr/sbin/nologin sticksvm
+    && groupadd -f -g 990 kvm && useradd -l -u 199999 -g kvm -M -s /usr/sbin/nologin sticksvm
 COPY --from=sticks-engine --chown=root:root /opt/sticks /opt/sticks
 COPY --from=sticks-vm --chown=root:root /opt/sticks-vm /opt/sticks-vm
 COPY --chmod=0755 sticks-engine-entrypoint.sh /usr/local/bin/sticks-engine-entrypoint
