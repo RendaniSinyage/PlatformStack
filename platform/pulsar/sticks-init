@@ -1,0 +1,24 @@
+#!/bin/sh
+# Init of a Stick job microVM (sticks-server sandbox/microvm.ts). PID 1 in a throwaway Firecracker VM with no network
+# device. The job drive (/dev/vdb) holds job/command, job/timeout and work/ (a copy of the Stick's folder). The command
+# runs as uid 1000 with only PATH, HOME and LANG, under the time limit; its output and exit code go into job/, then the
+# VM powers off and the host reads the drive back.
+export PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev 2>/dev/null
+mount -t tmpfs -o size=256m,mode=1777 tmp /tmp
+mkdir -p /mnt/job
+if mount -t ext4 /dev/vdb /mnt/job; then
+  chown -R 1000:1000 /mnt/job/work
+  limit="$(cat /mnt/job/job/timeout 2>/dev/null || echo 60)"
+  cd /mnt/job/work
+  timeout -s KILL "$limit" setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs \
+    env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/mnt/job/work LANG=C.UTF-8 \
+    /bin/sh -c "$(cat /mnt/job/job/command)" </dev/null >/mnt/job/job/stdout 2>/mnt/job/job/stderr
+  echo $? >/mnt/job/job/code
+  cd /
+  sync
+  umount /mnt/job
+fi
+reboot -f
