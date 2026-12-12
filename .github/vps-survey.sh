@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set +e
-q(){ sudo docker exec sticks-engine-postgres-1 psql -U postgres -d sticks_shared -c "$1" 2>&1 | cut -c1-300; }
-q "SELECT * FROM sticks_drain"; q "SELECT * FROM sticks_drain_sites"
-grep -n "drain\|resume" /home/ubuntu/*/platform/scripts/engine_switch.sh 2>/dev/null | head; sudo find / -name engine_switch.sh -not -path "*/proc/*" 2>/dev/null | head -3
+sudo docker exec rokct-sticks-engine sh -c 'curl -sS -m 10 -X POST -H "Authorization: Bearer $(cat /data/secrets/engine_secret)" http://127.0.0.1:${PORT:-3100}/internal/resume -o /dev/null -w "resume %{http_code}"'
+echo
+sudo docker exec sticks-engine-postgres-1 psql -U postgres -d sticks_shared -c "SELECT * FROM sticks_drain"
+curl -s -m 10 -X POST -H "content-type: application/json" -d "{}" https://platform.usesticks.com/sticks-engine/rpc/me -w " %{http_code}\n" | cut -c1-200
