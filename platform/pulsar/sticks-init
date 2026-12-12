@@ -12,9 +12,12 @@ mkdir -p /mnt/job
 if mount -t ext4 /dev/vdb /mnt/job; then
   chown -R 1000:1000 /mnt/job/work
   limit="$(cat /mnt/job/job/timeout 2>/dev/null || echo 60)"
+  # Jobs with allowed sites get one tap and the host's per-job proxy (sticks-server sandbox/vm-proxy.ts); others none.
+  proxy="$(cat /mnt/job/job/proxy 2>/dev/null || true)"
   cd /mnt/job/work
   timeout -s KILL "$limit" setpriv --reuid=1000 --regid=1000 --clear-groups --no-new-privs \
     env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/mnt/job/work LANG=C.UTF-8 \
+      ${proxy:+HTTPS_PROXY=$proxy HTTP_PROXY=$proxy https_proxy=$proxy http_proxy=$proxy} \
     /bin/sh -c "$(cat /mnt/job/job/command)" </dev/null >/mnt/job/job/stdout 2>/mnt/job/job/stderr
   echo $? >/mnt/job/job/code
   cd /
