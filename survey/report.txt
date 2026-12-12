@@ -1,69 +1,8 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== FC-DIAG
-+ mktemp -d /run/sticks/vm/diag-XXXX
-+ d=/run/sticks/vm/diag-oJF2
-+ mkdir -p /run/sticks/vm/diag-oJF2/s/job /run/sticks/vm/diag-oJF2/s/work
-+ echo echo ok
-+ echo 20
-+ mkfs.ext4 -q -F -E root_owner=0:0 -d /run/sticks/vm/diag-oJF2/s /run/sticks/vm/diag-oJF2/job.ext4 64M
-Creating regular file /run/sticks/vm/diag-oJF2/job.ext4
-+ echo mkfs=0
-+ cat
-mkfs=0
-+ chown -R 199999:990 /run/sticks/vm/diag-oJF2
-+ id sticksvm
-uid=199999(sticksvm) gid=990(kvm) groups=990(kvm)
-+ timeout 40 setpriv --reuid=199999 --regid=990 --clear-groups /opt/sticks-vm/firecracker --no-api --config-file /run/sticks/vm/diag-oJF2/vm.json --id diag
-+ tail -40
-+ echo fc=0
-[    1.256940] VFS: Mounted root (ext4 filesystem) readonly on device 254:0.
-[    1.260213] devtmpfs: mounted
-[    1.273043] Freeing unused kernel image (initmem) memory: 2532K
-[    1.275887] Write protecting the kernel read-only data: 18432k
-[    1.296836] Freeing unused kernel image (text/rodata gap) memory: 2044K
-[    1.312081] Freeing unused kernel image (rodata/data gap) memory: 1980K
-[    1.315325] Run /sbin/sticks-init as init process
-mkdir: cannot create directory '/mnt/job': Read-only file system
-mount: /mnt/job: mount point does not exist.
-       dmesg(1) may have more information after failed mount system call.
-/sbin/sticks-init: 27: reboot: not found
-[    1.375927] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00007f00
-[    1.378111] CPU: 0 PID: 1 Comm: sticks-init Not tainted 6.1.102 #1
-[    1.378839] Call Trace:
-[    1.378839]  <TASK>
-[    1.378839]  show_stack+0x3d/0x43
-[    1.378839]  dump_stack_lvl+0x38/0x4d
-[    1.378839]  dump_stack+0x10/0x16
-[    1.378839]  panic+0x102/0x2a0
-[    1.378839]  ? vfs_read+0x209/0x2e0
-[    1.378839]  do_exit.cold+0x15/0x15
-[    1.378839]  do_group_exit+0x30/0x90
-[    1.378839]  __x64_sys_exit_group+0x13/0x20
-[    1.378839]  x64_sys_call+0xd84/0x1fd0
-[    1.378839]  do_syscall_64+0x35/0x80
-[    1.378839]  entry_SYSCALL_64_after_hwframe+0x6e/0xd8
-[    1.378839] RIP: 0033:0x7f6548ea0409
-[    1.378839] Code: 00 4c 8b 05 f9 e9 0f 00 be e7 00 00 00 ba 3c 00 00 00 eb 12 0f 1f 44 00 00 89 d0 0f 05 48 3d 00 f0 ff ff 77 1c f4 89 f0 0f 05 <48> 3d 00 f0 ff ff 76 e7 f7 d8 64 41 89 00 eb df 0f 1f 80 00 00 00
-[    1.378839] RSP: 002b:00007ffd247d5ce8 EFLAGS: 00000202 ORIG_RAX: 00000000000000e7
-[    1.378839] RAX: ffffffffffffffda RBX: 00007ffd247d5f38 RCX: 00007f6548ea0409
-[    1.378839] RDX: 000000000000003c RSI: 00000000000000e7 RDI: 000000000000007f
-[    1.378839] RBP: 0000000000000002 R08: ffffffffffffff80 R09: 000055caaa083410
-[    1.378839] R10: 47799764980709d0 R11: 0000000000000202 R12: 0000000000000000
-[    1.378839] R13: 00007ffd247d5f50 R14: 000055caa84b7e38 R15: 00007f6548fe6020
-[    1.378839]  </TASK>
-[    1.378839] Kernel Offset: disabled
-[    1.378839] Rebooting in 1 seconds..
-2026-12-12T13:10:22.290595822 [diag:main] Vmm is stopping.
-2026-12-12T13:10:22.291004420 [diag:main] Vmm is stopping.
-2026-12-12T13:10:22.316638162 [diag:main] Firecracker exiting successfully. exit_code=0
-fc=0
-+ debugfs -R cat /job/stdout /run/sticks/vm/diag-oJF2/job.ext4
-+ tail -3
+== FC-CHECK2
+2026-12-12T13:29:36.889698624Z ghcr.io/rokctai/occultation/sticks-engine:latest
+Stick jobs run in Firecracker microVMs
+{"msg":"Firecracker probe VM did not boot: Stick jobs stay in the per-uid sandbox"}
 debugfs 1.47.0 (5-Feb-2023)
-/job/stdout: File not found by ext2_lookup 
-+ debugfs -R cat /job/code /run/sticks/vm/diag-oJF2/job.ext4
-+ tail -3
-debugfs 1.47.0 (5-Feb-2023)
-/job/code: File not found by ext2_lookup 
-+ rm -rf /run/sticks/vm/diag-oJF2
+ 572  (12) .    2  (12) ..    573  (4060) job   
