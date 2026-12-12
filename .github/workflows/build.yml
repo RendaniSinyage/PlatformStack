@@ -317,14 +317,14 @@ jobs:
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: sticks-engine-out
-          key: sticks-engine-290d75b8e601a3ceb2a94abe0e602e78557fe510
+          key: sticks-engine-0c8afa823d2e0b66b0d2d36b333c870983c33b06
 
       - name: Build Sticks engine (pinned)
         if: steps.sticks_cache.outputs.cache-hit != 'true'
         timeout-minutes: 20
         env:
           GIT_TOKEN: ${{ secrets.MONOREPO_PAT || github.token }}
-          STICKS_SERVER_REF: 290d75b8e601a3ceb2a94abe0e602e78557fe510
+          STICKS_SERVER_REF: 0c8afa823d2e0b66b0d2d36b333c870983c33b06
         run: |
           set -eu
           git init -q sticks-server
@@ -347,7 +347,7 @@ jobs:
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: sticks-engine-out
-          key: sticks-engine-290d75b8e601a3ceb2a94abe0e602e78557fe510
+          key: sticks-engine-0c8afa823d2e0b66b0d2d36b333c870983c33b06
 
       # Layer cache in GitHub's cache: an image whose inputs did not change rebuilds from cache in seconds, so a
       # merge rebuilds only what changed. Needs the docker-container builder (the default driver can't export it).
@@ -667,6 +667,11 @@ jobs:
           # PLATFORM_DOMAIN (the shared platform every product uses, e.g. platform.usesticks.com) -> SITE_NAME, and
           # TENANT_DOMAIN: moving the platform to another domain is one change in production.env.
           HUB_ENV_KEYS='^(SMTP_(SERVER|PORT|USERNAME|PASSWORD)|DB_ROOT_PASSWORD|ADMIN_PASSWORD|ADMIN_EMAIL|PORTABILLING_(URL|USERNAME|PASSWORD)|EMAIL_ENCRYPTION_KEY|PLATFORM_DOMAIN|TENANT_DOMAIN)='
+          # The server agent's registry token, in its own file it can read (not the hub's whole .env).
+          if [ -n "${MONOREPO_PAT:-}" ]; then
+            printf 'MONOREPO_PAT=%s\n' "$MONOREPO_PAT" | RUN "mkdir -p /etc/rokct && umask 077 && cat > /etc/rokct/ghcr.env && \
+              (getent group rokct-agent >/dev/null && chgrp rokct-agent /etc/rokct/ghcr.env && chmod 0640 /etc/rokct/ghcr.env || true)"
+          fi
           if [ -f "$ENV_FILE" ] && grep -qE "$HUB_ENV_KEYS" "$ENV_FILE"; then
             { grep -E "$HUB_ENV_KEYS" "$ENV_FILE"; [ -n "${MONOREPO_PAT:-}" ] && printf 'MONOREPO_PAT=%s\n' "$MONOREPO_PAT"; true; } | sed 's/\r$//; s/^DB_ROOT_PASSWORD=/DB_PASSWORD=/; s/^PLATFORM_DOMAIN=/SITE_NAME=/' | RUN \
               "python3 -c 'import sys,os
@@ -764,9 +769,21 @@ jobs:
             [ -s .auth_secret_\$n ] || openssl rand -base64 32 > .auth_secret_\$n; \
             grep -q '^AUTH_SECRET=' \$f || echo AUTH_SECRET=\$(cat .auth_secret_\$n) >> \$f; done"
           echo "✅ Sites runner files copied ($(grep -vc '^#' platform/sites/routes/routes.list || true) domain(s))"
-          # Private GHCR images (sites): log the VPS in with MONOREPO_PAT over stdin, never printed.
-          printf '%s' "$MONOREPO_PAT" | RUN "docker login ghcr.io -u '$GITHUB_ACTOR' --password-stdin >/dev/null"
-          RUN "
+          # Private GHCR images: no persistent login on the VPS. Each compose pull below logs in with its own
+          # temporary DOCKER_CONFIG, pulls, then logs out and deletes that config. MONOREPO_PAT arrives on stdin
+          # (never argv, never printed); the RUN shell reads it once, before any compose call.
+          printf '%s\n' "$MONOREPO_PAT" | RUN "
+            ghcr_compose() {
+              gd=\$(mktemp -d) || return 1
+              if [ -n \"\$gt\" ] && ! printf '%s\\n' \"\$gt\" | DOCKER_CONFIG=\"\$gd\" docker login ghcr.io -u '$GITHUB_ACTOR' --password-stdin >/dev/null 2>&1; then
+                echo '::error title=Registry login::could not log in to ghcr.io on the Master VPS' >&2; gr=1
+              else
+                DOCKER_CONFIG=\"\$gd\" docker compose \"\$@\"; gr=\$?
+              fi
+              DOCKER_CONFIG=\"\$gd\" docker logout ghcr.io >/dev/null 2>&1
+              rm -rf \"\$gd\"; return \$gr
+            }
+            IFS= read -r gt || gt=
             cd /home/frappe/PlatformStack/platform &&
             mkdir -p /etc/nginx/conf.d /etc/letsencrypt /var/www/acme /etc/rokct &&
             printf '%s\\n' '# managed by PlatformStack deploy-master; rokct-ingress owns 80/443' \
@@ -783,7 +800,7 @@ jobs:
             # daily_clean.sh removes them only once the stamp is a day old.
             for img in \$(docker compose config --images | grep ':latest\$'); do docker tag \$img \${img%:latest}:previous 2>/dev/null || true; done &&
             touch /etc/rokct/hub-previous.stamp &&
-            docker compose pull &&
+            ghcr_compose pull &&
             if systemctl list-unit-files exim4.service postfix.service 2>/dev/null | grep -qE '^(exim4|postfix)'; then
               echo 'Host mail server found: stopping it, hub-mail owns ports 25 and 587' &&
               (systemctl disable --now exim4 2>/dev/null || true) && (systemctl disable --now postfix 2>/dev/null || true)
@@ -856,10 +873,21 @@ jobs:
               || echo "::warning title=Sites runner::site-$S_NAME failed to build"
           done < <(python3 platform/scripts/sites.py --image-list)
           rm -rf "$SITE_ENV_DIR"
-          RUN "
+          printf '%s\n' "$MONOREPO_PAT" | RUN "
+            ghcr_compose() {
+              gd=\$(mktemp -d) || return 1
+              if [ -n \"\$gt\" ] && ! printf '%s\\n' \"\$gt\" | DOCKER_CONFIG=\"\$gd\" docker login ghcr.io -u '$GITHUB_ACTOR' --password-stdin >/dev/null 2>&1; then
+                echo '::error title=Registry login::could not log in to ghcr.io on the Master VPS' >&2; gr=1
+              else
+                DOCKER_CONFIG=\"\$gd\" docker compose \"\$@\"; gr=\$?
+              fi
+              DOCKER_CONFIG=\"\$gd\" docker logout ghcr.io >/dev/null 2>&1
+              rm -rf \"\$gd\"; return \$gr
+            }
+            IFS= read -r gt || gt=
             cd /home/frappe/PlatformStack/platform &&
             for svc in \$(docker compose --profile sites config --services | grep '^site-'); do
-              (docker compose --profile sites pull -q \$svc && docker compose --profile sites up -d \$svc) || echo \"::warning title=Sites runner::\$svc failed to pull or start\"
+              (ghcr_compose --profile sites pull -q \$svc && docker compose --profile sites up -d \$svc) || echo \"::warning title=Sites runner::\$svc failed to pull or start\"
             done
             # The replaced site images are untagged now that the new containers run; clear them.
             docker image prune -f >/dev/null

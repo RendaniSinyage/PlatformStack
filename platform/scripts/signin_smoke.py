@@ -35,8 +35,12 @@ import os
 import sys
 import urllib.error
 import urllib.request
+import uuid
 
 TIMEOUT = 30
+# One id for the whole run, sent as X-Request-ID on every call, so the hub's and engine's logs tie the three
+# steps of one smoke run together.
+RUN_ID = uuid.uuid4().hex
 
 
 def read_env(path):
@@ -59,7 +63,7 @@ def post(url, body, headers=None):
     """(status, parsed JSON or {"raw": text})."""
     data = json.dumps(body).encode()
     req = urllib.request.Request(url, data=data, method="POST",
-                                 headers=dict({"content-type": "application/json",
+                                 headers=dict({"content-type": "application/json", "x-request-id": RUN_ID,
                                                "user-agent": "rokct-signin-smoke"}, **(headers or {})))
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:

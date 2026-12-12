@@ -4,6 +4,8 @@
 #  2. Wait until it is idle (GET /internal/idle -> idle:true), at most ENGINE_DRAIN_MAX seconds (default 600);
 #     after that switch anyway. The new engine's boot pass picks up held work.
 #  3. Start the new image and wait for its health check.
+#     The drain flag is kept in the engine database, so the new engine boots still draining: once it is healthy,
+#     POST /internal/resume lets work in again (without it every app write answers 503 "moving").
 #  4. If the new engine never gets healthy: put the old image back, start it again and POST /internal/resume, so
 #     the server ends where it began.
 # An older engine without the drain routes answers 404; the switch then goes ahead as before.
@@ -50,7 +52,8 @@ fi
 
 "${compose[@]}" up -d
 if wait_healthy 180; then
-  echo "New engine healthy"
+  engine_call POST /internal/resume >/dev/null
+  echo "New engine healthy and resumed"
   exit 0
 fi
 
