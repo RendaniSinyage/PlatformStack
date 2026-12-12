@@ -1,4 +1,4 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-STICKS_TENANT=hub
-STICKS_TENANT_SITE=platform.usesticks.com
+persist False
+ERR HttpError 401 invalid login
