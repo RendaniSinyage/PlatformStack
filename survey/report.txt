@@ -1,9 +1,5 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== FC-NET2
-2026-12-12T18:34:43.902168112Z
-crw-rw-rw- 1 root root 10, 200 Dec 12 18:34 /dev/net/tun
-tuntap=0
-0
-Stick jobs run in Firecracker microVMs
-{"msg":"Stick jobs run in Firecracker microVMs","max":4}
+== FC-E2E
+{"id":"1","ok":true,"result":{"code":0,"stdout":"200\n6.1.102\n","stderr":"","truncated":false,"timedOut":false}}
+ms=1947
