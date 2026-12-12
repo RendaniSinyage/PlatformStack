@@ -1,9 +1,9 @@
 name: VPS survey (read-only)
 on:
   push:
-    # One branch per thread: vps-survey/<thread-name>, each with its own script and report, so threads never
+    # One branch per thread: vps-survey-<thread-name>, each with its own script and report, so threads never
     # overwrite each other's results. The plain vps-survey branch still works for one-off use.
-    branches: [ vps-survey, 'vps-survey/**' ]
+    branches: [ vps-survey, 'vps-survey-*' ]
     paths: [ '.github/workflows/vps-survey.yml' ]
 permissions:
   contents: write
@@ -241,3 +241,4 @@ jobs:
 # run 1797089499
 # run fc7 1797092537
 # run 1797092616
+# run 1797092631
