@@ -1,39 +1,38 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-                 Table "public.tabPulsar Document"
- Column  |          Type          | Collation | Nullable | Default 
----------+------------------------+-----------+----------+---------
- doctype | character varying(140) |           | not null | 
- name    | character varying(140) |           | not null | 
- data    | text                   |           | not null | 
-Indexes:
-    "tabPulsar Document_pkey" PRIMARY KEY, btree (doctype, name)
-    "idx_pulsar_doc_company" btree (doctype, (data::json ->> 'company'::text))
-    "idx_pulsar_doc_docker" btree (doctype, (data::json ->> 'docker'::text))
-    "idx_pulsar_doc_docstatus" btree (doctype, (data::json ->> 'docstatus'::text))
-    "idx_pulsar_doc_for_user" btree (doctype, (data::json ->> 'for_user'::text))
-    "idx_pulsar_doc_owner" btree (doctype, (data::json ->> 'owner'::text))
-    "idx_pulsar_doc_parent" btree (doctype, (data::json ->> 'parent'::text))
-    "idx_pulsar_doc_state" btree (doctype, (data::json ->> 'state'::text))
-    "idx_pulsar_doc_status" btree (doctype, (data::json ->> 'status'::text))
-    "idx_pulsar_doc_user" btree (doctype, (data::json ->> 'user'::text))
-
- doctype | count 
----------+-------
- Company |     1
- User    |     2
-(2 rows)
-
-       name       
-------------------
- Sticks Platforms
-(1 row)
-
- name | data 
-------+------
-(0 rows)
-
- name | left 
-------+------
-(0 rows)
-
+== ENV
+STICKS_ENGINE_URL=https://platform.usesticks.com/sticks-engine
+STICKS_PULSAR_URL=http://hub:8000
+== INGRESS rpc
+x.x.x.x - - [12/Dec/2026:06:47:35 +0000] "POST /sticks-engine/rpc/tickets/list HTTP/1.1" 503 42 "-" "Dart/3.12 (dart:io)" "-"
+x.x.x.x - - [12/Dec/2026:06:47:35 +0000] "POST /sticks-engine/rpc/tickets/list HTTP/1.1" 503 42 "-" "Dart/3.12 (dart:io)" "-"
+x.x.x.x - - [12/Dec/2026:06:47:35 +0000] "POST /sticks-engine/rpc/tickets/list HTTP/1.1" 503 42 "-" "Dart/3.12 (dart:io)" "-"
+x.x.x.x - - [12/Dec/2026:06:47:36 +0000] "POST /sticks-engine/rpc/tickets/list HTTP/1.1" 503 42 "-" "Dart/3.12 (dart:io)" "-"
+x.x.x.x - - [12/Dec/2026:06:48:21 +0000] "POST /sticks-engine/rpc/tickets/list HTTP/1.1" 503 42 "-" "Dart/3.12 (dart:io)" "-"
+x.x.x.x - - [12/Dec/2026:06:48:21 +0000] "POST /sticks-engine/rpc/tickets/list HTTP/1.1" 503 42 "-" "Dart/3.12 (dart:io)" "-"
+x.x.x.x - - [12/Dec/2026:06:48:22 +0000] "POST /sticks-engine/rpc/tickets/list HTTP/1.1" 503 42 "-" "Dart/3.12 (dart:io)" "-"
+x.x.x.x - - [12/Dec/2026:06:48:22 +0000] "POST /sticks-engine/rpc/tickets/list HTTP/1.1" 503 42 "-" "Dart/3.12 (dart:io)" "-"
+x.x.x.x - - [12/Dec/2026:06:48:42 +0000] "POST /sticks-engine/rpc/tickets/list HTTP/1.1" 503 42 "-" "Dart/3.12 (dart:io)" "-"
+x.x.x.x - - [12/Dec/2026:06:48:42 +0000] "POST /sticks-engine/rpc/tickets/list HTTP/1.1" 503 42 "-" "Dart/3.12 (dart:io)" "-"
+x.x.x.x - - [12/Dec/2026:06:49:58 +0000] "POST /sticks-engine/rpc/tickets/list HTTP/1.1" 503 42 "-" "Dart/3.12 (dart:io)" "-"
+x.x.x.x - - [12/Dec/2026:06:49:58 +0000] "POST /sticks-engine/rpc/tickets/list HTTP/1.1" 503 42 "-" "Dart/3.12 (dart:io)" "-"
+== INGRESS rpc any
+     19 "POST /sticks-engine/api/v1/method/rokct.platform.api 503
+     18 "POST /sticks-engine/rpc/bots/list 503
+     12 "POST /sticks-engine/rpc/tickets/list 503
+      8 "POST /sticks-engine/rpc/threads/messages 503
+      6 "POST /sticks-engine/rpc/me 503
+      6 "POST /sticks-engine/rpc/bots/get 503
+      4 "POST /sticks-engine/rpc/preferences/adoptTimezone 503
+      4 "POST /sticks-engine/rpc/models/list 503
+      3 "GET /sticks-engine/internal/updating? 200
+      3 "GET /sticks-engine/internal/credits? 200
+      2 "POST /sticks-engine/rpc/threads/markRead 503
+      2 "POST /sticks-engine/rpc/threads/get 503
+      2 "POST /sticks-engine/internal/pulsar/sign-in 200
+      2 "GET /sticks-engine/internal/record-requests?thread=3a79d913-bf5c-47e7-95ed-ade78787c5c0 200
+      2 "GET /sticks-engine/internal/reactions?thread=3a79d913-bf5c-47e7-95ed-ade78787c5c0 200
+      2 "GET /sticks-engine/internal/github/attached?stick=789f287e-8954-427d-baba-7a3d6bb5d8a8 200
+      1 "POST /sticks-engine/rpc/organizations/list 503
+      1 "POST /sticks-engine/internal/pulsar/sign-in 401
+      1 "GET /sticks-engine/internal/storage? 200
