@@ -1,12 +1,9 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
- id | draining |          updated_at           
-----+----------+-------------------------------
-  1 | t        | 2026-12-11 20:46:12.728102+00
+resume 200
+ id | draining |          updated_at          
+----+----------+------------------------------
+  1 | f        | 2026-12-12 08:03:09.58805+00
 (1 row)
 
- site | org_id | updated_at 
-------+--------+------------
-(0 rows)
-
-/home/frappe/PlatformStack/platform/scripts/engine_switch.sh
+{"json":{"defined":false,"code":"UNAUTHORIZED","status":401,"message":"Unauthorized"}} 401
