@@ -1,17 +1,2 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== ENGINE
-APP platform-app-32
-== HUB
-== INGRESS
-== ERRLOG
- tenant |          site          | legacy 
---------+------------------------+--------
- hub    | platform.usesticks.com | f
-(1 row)
-
- tenant |         url         |          updated_at           
---------+---------------------+-------------------------------
- hub    | http://hub-app:8001 | 2026-12-12 10:46:53.666895+00
-(1 row)
-
