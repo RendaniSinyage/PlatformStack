@@ -1,13 +1,12 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== limit_req
-/etc/nginx/conf.d/00-hub.conf:14:    set $engine_up http://sticks-engine:3100;
-/etc/nginx/conf.d/00-hub.conf:15:    location /sticks-engine/ {
-/etc/nginx/conf.d/00-hub.conf:16:        rewrite ^/sticks-engine/(.*)$ /$1 break;
-== direct rpc
- 000wget: can't connect to remote host (172.20.0.13): Connection refused
-== public rpc
-{"error":"moving","retry":true} 503
-== engine rpc log
-== ports
-{"3100/tcp":{}} rokct_tenants sticks-engine_default 
+ id | draining |          updated_at           
+----+----------+-------------------------------
+  1 | t        | 2026-12-11 20:46:12.728102+00
+(1 row)
+
+ site | org_id | updated_at 
+------+--------+------------
+(0 rows)
+
+/home/frappe/PlatformStack/platform/scripts/engine_switch.sh
