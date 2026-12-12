@@ -9,16 +9,22 @@
 # has its engine already.
 name: sticks-engine
 
-# Container logs rotate at 10 MB x 3 files (scale review 2026-12-11): without it a chatty container fills the disk
-# between daily_clean.sh runs.
+# Container logs go to the host's journald (2026-12-12): json-file logs vanished every time a deploy recreated a
+# container, which lost the trace of an app failure. journald keeps them across recreates, caps them by size
+# (SystemMaxUse) so a chatty container cannot fill the disk, and `docker logs` still reads them.
+# Older lines: journalctl CONTAINER_NAME=<name> --since ...
 x-default-logging: &default-logging
+  driver: journald
+  options: {tag: "{{.Name}}"}
+# postgres keeps rotated json-file logs: changing the log driver recreates the container (a needless DB restart).
+x-json-logging: &json-logging
   driver: json-file
   options: {max-size: "10m", max-file: "3"}
 
 services:
   postgres:
     image: ${STICKS_DB_IMAGE:-ghcr.io/rokctai/occultation/rpanel-db:latest}
-    logging: *default-logging
+    logging: *json-logging
     deploy:
       resources:
         limits:
