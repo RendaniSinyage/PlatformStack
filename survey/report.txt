@@ -1,81 +1,55 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== ROUTES
-    123 http.route=/health http.status=200
-      3 http.route=/internal/updating http.status=200
-      3 http.route=/internal/credits http.status=200
-      2 http.route=/internal/record-requests http.status=200
-      2 http.route=/internal/reactions http.status=200
-      2 http.route=/internal/github/attached http.status=200
-      1 http.route=/internal/tenants http.status=200
-      1 http.route=/internal/storage http.status=200
-                List of relations
- Schema |         Name         | Type  |  Owner   
---------+----------------------+-------+----------
- public | sticks_pulsar_tokens | table | postgres
- public | sticks_tenant_pulsar | table | postgres
-(2 rows)
-
-              List of relations
- Schema |      Name       | Type  |  Owner   
---------+-----------------+-------+----------
- public | ticket_comments | table | postgres
- public | tickets         | table | postgres
-(2 rows)
-
-               List of relations
- Schema |        Name        | Type  |  Owner   
---------+--------------------+-------+----------
- public | plugin_draft       | table | postgres
- public | plugin_submissions | table | postgres
-(2 rows)
-
- tenant |         url         |          updated_at           
---------+---------------------+-------------------------------
- hub    | http://hub-app:8001 | 2026-12-12 06:26:21.254071+00
+                  id                  | name  | archivedAt 
+--------------------------------------+-------+------------
+ 789f287e-8954-427d-baba-7a3d6bb5d8a8 | Mandy | 
 (1 row)
 
-      table_name      |       column_name       
-----------------------+-------------------------
- bots                 | replyMode
- bots                 | crossSpaceCommunication
- bots                 | avatarSet
- bots                 | dailyCheckIns
- bots                 | avatarSetPinned
- bots                 | id
- bots                 | spaceId
- bots                 | userId
- bots                 | name
- bots                 | description
- bots                 | instructions
- bots                 | color
- bots                 | notifyOnFinish
- bots                 | createdAt
- bots                 | updatedAt
- bots                 | parentBotId
- bots                 | pinned
- bots                 | archivedAt
- bots                 | spawnKey
- bots                 | computerId
- bots                 | computerSwitching
- bots                 | voiceId
- bots                 | autoSpeak
- bots                 | sectionId
- bots                 | memoryScope
- bots                 | modelProvider
- bots                 | modelId
- bots                 | thinkingLevel
- bots                 | webhookSecretId
- bots                 | position
- bots                 | teamChatAmbientEnabled
- bots                 | teamChatRules
- bots                 | screenGeneration
- bots                 | disabledBuiltinTools
- bots                 | instructionHistory
- bots                 | fleetManagement
- sticks_pulsar_tokens | pulsar_user
- sticks_pulsar_tokens | sealed
- sticks_pulsar_tokens | updated_at
- sticks_pulsar_tokens | stick_id
-(40 rows)
+ stick_id | pulsar_user | updated_at 
+----------+-------------+------------
+(0 rows)
 
+ count 
+-------
+     0
+(1 row)
+
+                              Table "public.plugin_submissions"
+      Column      |              Type              | Collation | Nullable |      Default      
+------------------+--------------------------------+-----------+----------+-------------------
+ id               | text                           |           | not null | 
+ email            | text                           |           | not null | 
+ name             | text                           |           | not null | 
+ website          | text                           |           |          | 
+ logo             | text                           |           |          | 
+ source           | text                           |           |          | 
+ description      | text                           |           | not null | 
+ testing          | text                           |           |          | 
+ status           | text                           |           | not null | 'pending'::text
+ reason           | text                           |           |          | 
+ pinnedSource     | text                           |           |          | 
+ hasConnector     | boolean                        |           | not null | false
+ skillCount       | integer                        |           | not null | 0
+ reviewedAt       | timestamp(3) without time zone |           |          | 
+ createdAt        | timestamp(3) without time zone |           | not null | CURRENT_TIMESTAMP
+ updatedAt        | timestamp(3) without time zone |           | not null | 
+ claim            | text                           |           |          | 
+ confirmToken     | text                           |           |          | 
+ confirmExpiresAt | timestamp(3) without time zone |           |          | 
+Indexes:
+    "plugin_submissions_pkey" PRIMARY KEY, btree (id)
+    "plugin_submissions_claim_status_idx" btree (claim, status)
+    "plugin_submissions_confirmToken_key" UNIQUE, btree ("confirmToken")
+    "plugin_submissions_source_idx" btree (source)
+    "plugin_submissions_status_createdAt_idx" btree (status, "createdAt")
+
+ id | email | name | website | logo | source | description | testing | status | reason | pinnedSource | hasConnector | skillCount | reviewedAt | createdAt | updatedAt | claim | confirmToken | confirmExpiresAt 
+----+-------+------+---------+------+--------+-------------+---------+--------+--------+--------------+--------------+------------+------------+-----------+-----------+-------+--------------+------------------
+(0 rows)
+
+ name | status | body | updated_at 
+------+--------+------+------------
+(0 rows)
+
+Did not find any relation named "*ermission*".
+Did not find any relation named "*ompany*".
