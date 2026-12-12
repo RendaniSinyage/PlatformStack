@@ -1,15 +1,4 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-email_is_admin_usesticks: yes
-pw_len 14
-/opt/pulsar/framework/pulsar/http_api.py:426:        # an email a user may also sign in with ({email: user}): the hub's IGNITION_ADMIN_EMAIL signs in as
-/opt/pulsar/framework/pulsar/ignition/pulsar_api.py:69:    email = (env.get(C.ENV_ADMIN_EMAIL) or "").strip()
-/opt/pulsar/framework/pulsar/ignition/constants.py:52:ENV_ADMIN_EMAIL = "IGNITION_ADMIN_EMAIL"  # an email Administrator may also sign in with (apps sign in by email)
-/opt/pulsar/framework/pulsar/error_watch.py:9:    (IGNITION_ADMIN_EMAIL) and sent to the hub's engine (POST {STICKS_ENGINE_URL}/internal/bugs/new), which wakes the
-/opt/pulsar/framework/pulsar/error_watch.py:87:    to = (os.environ.get("IGNITION_ADMIN_EMAIL") or "").strip()
-450:    def _persist(self):
-453:    def _throttle_keys(self, user, addr):
-457:    def _blocked(self, keys, now):
-536:        if self._persist():
-580:        if self._persist():
-599:        if self._persist():
+STICKS_TENANT=hub
+STICKS_TENANT_SITE=platform.usesticks.com
