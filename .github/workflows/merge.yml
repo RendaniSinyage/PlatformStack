@@ -17,7 +17,7 @@ on:
 
 jobs:
   merge:
-    uses: RokctAI/shared-workflows/.github/workflows/universal-merge.yml@017822602e17e124bc6e8dafdf38a7693c791da0 # shared-workflows main @ 2026-11-27
+    uses: RokctAI/shared-workflows/.github/workflows/universal-merge.yml@9be21291105274550b9765b1d86d34cb774ebe4f # shared-workflows main @ 2026-12-12 (house rules gate)
     permissions: write-all
     with:
       allowed_users: 'RendaniSinyage, RendaniSinyage, rokctbot, rokctbot[bot]'
