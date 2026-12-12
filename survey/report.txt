@@ -1,10 +1,6 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-started: 2026-12-12T15:26:59.003835648Z
-== tender finds
-15:27:11.666 INFO  tender finds: fixed old card triggers service.name=rakazo-api runs=1
-table: runs
-tender_find rows: 0
-== validation 500s since 15:28
-0
-SSH_EXIT=1
+== FC-CHECK4
+2026-12-12T15:26:59.003835648Z
+Stick jobs run in Firecracker microVMs
+{"msg":"Stick jobs run in Firecracker microVMs","max":4}
