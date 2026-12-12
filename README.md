@@ -166,7 +166,8 @@ image is generic: any shell that follows that model can reuse it via the
 | `MODE` | `full` | `full` / `api` / `iot` — runtime profile |
 | `SITE_NAME` | `platform.usesticks.com` | Primary Frappe site name |
 | `DB_HOST` | `127.0.0.1` | PostgreSQL host address |
-| `DB_PASSWORD` | `admin` | Database password |
+| `DB_PASSWORD` | _(required)_ | Database password; compose refuses to start without it |
+| `ADMIN_PASSWORD` | _(required)_ | Hub Administrator password; compose refuses to start without it |
 | `DB_ROOT_PASS` | `admin` | PostgreSQL root credentials |
 | `REDIS_CACHE` | `redis://127.0.0.1:13000` | Redis cache instance |
 | `REDIS_QUEUE` | `redis://127.0.0.1:11000` | Redis queue instance |
@@ -202,4 +203,4 @@ The `exim4_bootstrap.sh` script configures a production-ready mail stack on the 
 
 (c) 2024-2026 Rokct Intelligence (pty) Ltd. All rights reserved.
 **Confidential - Internal Use Only**
-*Current Platform Version: 2.5.20*
+_Current Platform Version: 2.5.20_
