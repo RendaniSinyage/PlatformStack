@@ -1,18 +1,33 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-boards: 4|4
-tokens:
-789f287e-8954-427d-baba-7a3d6bb5d8a8
-244d0438-acf3-4a47-9d77-3a988b35e350
-engine started: 2026-12-12T12:55:42.17273109Z
-== board errors
-12:57:23.443 ERROR boards pass failed service.name=rakazo-api error=TypeError: Cannot read properties of undefined (reading 'map')
-== errors
-12:55:53.307 ERROR database access without a tenant or system context service.name=rakazo-api model=Run operation=findMany error=Error: Run.findMany ran outside runAsTenant/runAsSystem
-12:55:53.328 ERROR database access without a tenant or system context service.name=rakazo-api model=Routine operation=findMany error=Error: Routine.findMany ran outside runAsTenant/runAsSystem
-12:55:53.346 ERROR database access without a tenant or system context service.name=rakazo-api model=Run operation=findFirst error=Error: Run.findFirst ran outside runAsTenant/runAsSystem
-12:55:53.350 ERROR database access without a tenant or system context service.name=rakazo-api model=Routine operation=findFirst error=Error: Routine.findFirst ran outside runAsTenant/runAsSystem
+== STACKS
 12:55:53.398 ERROR credits boot settle failed; will retry next boot service.name=rakazo-api error=TypeError: Cannot read properties of undefined (reading 'map')
 12:55:53.434 ERROR database access without a tenant or system context service.name=rakazo-api model=Run operation=count error=Error: Run.count ran outside runAsTenant/runAsSystem
+{"msg":"sticks engine listening","port":3100,"host":"0.0.0.0"}
+12:55:58.172 INFO  http.request.completed service.name=rakazo-api request.id=4ec6b5d2-aea2-4310-8cd0-a3d0306c53ea trace.id=58a205377c07c0d9926989fdb2769bc4 span.id=225f3b182b7f7e6e error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=5
+12:56:00.946 INFO  http.request.completed service.name=rakazo-api request.id=002d0d25-adc8-4123-bcfa-42db78c9c1a8 trace.id=cb31b77063d3ae99a4e75a7b97eea16b span.id=b3b8523ae2e5ebe7 error.report=true http.method=POST http.route=/internal/resume http.status=200 http.duration_ms=15
+12:56:13.507 INFO  http.request.completed service.name=rakazo-api request.id=b02f459a-b19b-43b3-a350-7b6583de0070 trace.id=949778c06b774e530ba3f010455f5b7a span.id=00072cbfcd62e4e8 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=2
+12:56:16.111 INFO  http.request.completed service.name=rakazo-api request.id=8d8b3202-5e58-4c13-8547-a864238de936 trace.id=4c9fb32db006a0eee1d3c3789f76daf3 span.id=17af580fa65ac5bf error.report=true http.method=POST http.route=/internal/tenants http.status=200 http.duration_ms=10
+12:56:28.707 INFO  http.request.completed service.name=rakazo-api request.id=5b01134a-5495-4007-b0bd-13f4430fa3e8 trace.id=0719e3f9a25bfb524ef40f9a0fddf4a0 span.id=5941faa608c4d050 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+12:56:29.578 INFO  http.request.completed service.name=rakazo-api request.id=a37c4506-4483-4699-b014-cca2ff692c7c trace.id=a5aebf53bad4357eb59b3f9f5fec4d6f span.id=94ec7aeb44553da6 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+12:56:29.639 INFO  http.request.completed service.name=rakazo-api request.id=5b291b4e-c900-4686-bd88-881ffaa67983 trace.id=c8dfb855723ed95d6c9279c127899147 span.id=b14720e9afd42d85 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+12:56:43.950 INFO  http.request.completed service.name=rakazo-api request.id=8befb49b-14bb-484d-969d-bd00f1f0c2f8 trace.id=9c195affca6edac0c5eb84ce8797c8b8 span.id=c5571a62c9051883 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=9
+12:56:59.198 INFO  http.request.completed service.name=rakazo-api request.id=e502af72-b715-4fe1-b997-347d2a31516f trace.id=df7c86a2a07dc7504277dfa746062f35 span.id=9b185f052ff51c28 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=8
+12:57:14.448 INFO  http.request.completed service.name=rakazo-api request.id=7bef0b3f-14f0-4ef1-bf97-ad8d33721fae trace.id=08a15305acc94da77f3e7f586161e7aa span.id=115f17f206165450 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
 12:57:23.443 ERROR boards pass failed service.name=rakazo-api error=TypeError: Cannot read properties of undefined (reading 'map')
-mail started: 2026-12-12T12:25:15.158111906Z
+12:57:29.695 INFO  http.request.completed service.name=rakazo-api request.id=c3cf9984-0727-4de6-8e21-04422745c39c trace.id=e6a505d664385b4d1b0c759217fc360b span.id=694fd906e5067f96 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+12:57:30.120 INFO  http.request.completed service.name=rakazo-api request.id=13a6c468-fd01-47e1-a231-e13ce938aa28 trace.id=3637df65878ba1b83cb7b349f6cd319f span.id=bfee269c6559f276 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=0
+12:57:30.138 INFO  http.request.completed service.name=rakazo-api request.id=e961f227-c34e-4e7e-b8f1-65920e9b5344 trace.id=846076f89716dcc473307545042f5dd6 span.id=4a48fcc9722f23a1 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+12:57:44.964 INFO  http.request.completed service.name=rakazo-api request.id=734f9c91-69a1-4840-84d9-8e93e2612bcb trace.id=d8f3ee5474ccac9bebe184370a34f5c1 span.id=b24ee50daf5af712 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+12:58:00.228 INFO  http.request.completed service.name=rakazo-api request.id=78802f93-091c-4ac6-a48c-276cd3aceb10 trace.id=b33153ffe7e524ba466d17b28bab45d5 span.id=eb5e4975619dcae3 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+12:58:15.479 INFO  http.request.completed service.name=rakazo-api request.id=b2202441-7301-4de8-9c49-4011bf03e122 trace.id=5ea2b8a730d59186eb58feac4d2027d4 span.id=ded23809cf9a81f3 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=2
+12:58:29.579 INFO  http.request.completed service.name=rakazo-api request.id=d4edaab8-dd24-4dca-934c-a28c49db88a3 trace.id=710aa7cd1274bd6913c574a0325e367c span.id=419ca474501c9f52 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+12:58:29.885 INFO  http.request.completed service.name=rakazo-api request.id=cb36a3e5-0d6e-474b-a4d2-fbd8e569697b trace.id=488ec3f434daf3bf436815868898062d span.id=69dbe771c25e5dcd error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+12:58:30.704 INFO  http.request.completed service.name=rakazo-api request.id=b8bd28a8-1033-4d11-8e35-8358d689f929 trace.id=af5babbc28704a96649ba0002394812d span.id=dcccad892b6b16be error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=0
+12:58:45.898 INFO  http.request.completed service.name=rakazo-api request.id=87eb6349-cadc-4e67-923c-0e0527818d65 trace.id=36ca79fa2472adb4b01150ca81e13d45 span.id=f472710cab8f3db1 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+12:59:01.171 INFO  http.request.completed service.name=rakazo-api request.id=55d2e457-4efc-4e6a-8405-8ffe1a5d2671 trace.id=89ab10cfef61cdbc670fcaca9ddfd6d5 span.id=dbb627f384e077ed error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+12:59:16.431 INFO  http.request.completed service.name=rakazo-api request.id=90059655-f7a3-4d1e-9b57-261348ed699f trace.id=78a35888f91ed9ba31f406c4c34a5db3 span.id=bbfd4058dfbf0fe2 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=1
+12:59:29.549 INFO  http.request.completed service.name=rakazo-api request.id=567a0609-60bc-4cde-b6a0-4738666ee486 trace.id=4ee0d39e16d39a5c76b90cb7b2eda2a5 span.id=15dbc512f08c90a4 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=0
+12:59:29.581 INFO  http.request.completed service.name=rakazo-api request.id=573431cc-e047-49fb-99f1-4fa5b356522f trace.id=0eb502fc2f1e7546057027de5e18f789 span.id=1a99ed9f7804c864 error.report=true http.method=GET http.route=/health http.status=200 http.duration_ms=0
+== PREVIOUS (journal, before 12:55)
+journal earliest: 2026-12-12T11:26:33+00:00 mail
