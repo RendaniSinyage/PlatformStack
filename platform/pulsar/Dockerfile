@@ -105,22 +105,52 @@ ENV PULSAR_ROLE=tenant PULSAR_PRODUCT=${PULSAR_PRODUCT}
 FROM pulsar-base AS pulsar-drone
 ENV PULSAR_ROLE=tenant PULSAR_PRODUCT=drone
 
+# Stick job microVMs (Ray 2026-12-12: tenant Sticks' code and file jobs each run in a throwaway Firecracker VM; sticks-server
+# sandbox/microvm.ts). The guest root is a small Debian with the same Stick tools as the engine image and NO package
+# managers' network: the VM has no network device, so heavy installs (Android SDK, Docker, torch, model weights, DB
+# servers, ...) cannot happen there. It is read-only and shared by every VM; each job gets its own job drive.
+FROM debian:bookworm-slim AS sticks-vm-rootfs
+# hadolint ignore=DL3008
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      bash ca-certificates coreutils curl file git jq poppler-utils procps python3 python3-openpyxl python3-pip ripgrep sqlite3 unzip util-linux \
+    && rm -rf /var/lib/apt/lists/* /usr/share/doc /usr/share/man \
+    && useradd -l -u 1000 -M -d /mnt/job/work stick
+COPY --chmod=0755 sticks-init /sbin/sticks-init
+
+FROM debian:bookworm-slim AS sticks-vm
+ARG FIRECRACKER_VERSION=v1.10.1
+ARG VM_KERNEL_URL=https://s3.amazonaws.com/spec.ccfc.min/firecracker-ci/v1.10/x86_64/vmlinux-6.1.102
+# hadolint ignore=DL3008
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl e2fsprogs && rm -rf /var/lib/apt/lists/*
+COPY --from=sticks-vm-rootfs / /rootfs
+RUN mkdir -p /opt/sticks-vm \
+    && curl -fsSL "https://github.com/firecracker-microvm/firecracker/releases/download/${FIRECRACKER_VERSION}/firecracker-${FIRECRACKER_VERSION}-x86_64.tgz" \
+       | tar -xz -C /tmp \
+    && install -m 0755 "/tmp/release-${FIRECRACKER_VERSION}-x86_64/firecracker-${FIRECRACKER_VERSION}-x86_64" /opt/sticks-vm/firecracker \
+    && curl -fsSL -o /opt/sticks-vm/vmlinux "$VM_KERNEL_URL" \
+    && mkfs.ext4 -q -d /rootfs -L sticks-vm /opt/sticks-vm/rootfs.ext4 1G \
+    && { e2fsck -fy /opt/sticks-vm/rootfs.ext4 >/dev/null || [ $? -le 1 ]; } \
+    && resize2fs -M /opt/sticks-vm/rootfs.ext4 \
+    && rm -rf /rootfs /tmp/release-*
+
 # The shared Sticks engine docker, one per server (Ray 2026-12-07: "Let platformstack now build sticks docker
 # seperately"). One engine serves every tenant on the server as its own organization; Pulsar dockers point their
 # sites' /sticks-engine/ at it. Postgres stays outside (STICKS_DB_*). No other image carries the engine.
 FROM node:24-bookworm-slim AS sticks-engine-docker
-# The Stick computer tools (sticks-server docker/Dockerfile base stage, no browser yet) and the sandbox user. Its ids
-# are fixed at 10001 so it never shares gid 999 with the hub's pulsar user, which reads secrets/engine_secret by group.
+# The Stick computer tools (sticks-server docker/Dockerfile base stage, no browser yet). No sandbox user is created:
+# the helper runs as root and each Stick's commands run under a uid of their own (sticks-server sandbox/uids.ts).
+# iptables carries the rules that keep Stick commands off the private networks.
 # hadolint ignore=DL3008
 RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client \
-      bash ca-certificates curl file git jq poppler-utils procps python3 python3-openpyxl ripgrep sqlite3 unzip \
+      bash ca-certificates curl e2fsprogs file git iproute2 iptables jq poppler-utils procps python3 python3-openpyxl ripgrep sqlite3 unzip \
     && rm -rf /var/lib/apt/lists/* \
-    && groupadd --system --gid 10001 sticks && useradd --system --uid 10001 --gid sticks --home-dir /data/home/sticks --shell /bin/bash sticks \
-    && mkdir -p /data && chown node:node /data
+    && mkdir -p /data && chown node:node /data \
+    && groupadd -f -g 990 kvm && useradd -l -u 199999 -g kvm -M -s /usr/sbin/nologin sticksvm
 COPY --from=sticks-engine --chown=root:root /opt/sticks /opt/sticks
+COPY --from=sticks-vm --chown=root:root /opt/sticks-vm /opt/sticks-vm
 COPY --chmod=0755 sticks-engine-entrypoint.sh /usr/local/bin/sticks-engine-entrypoint
 ENV STICKS_ENGINE=/opt/sticks/build/up/apps/sticks-engine/dist/sticks-engine.mjs API_PORT=3100 STICKS_DATA=/data
-# Starts as root to launch the sandbox helper as `sticks`; the entrypoint then runs the engine as node.
+# Starts as root to launch the sandbox helper; the entrypoint then runs the engine as node.
 VOLUME ["/data"]
 EXPOSE 3100
 HEALTHCHECK --interval=15s --timeout=5s --start-period=60s --retries=5 \
