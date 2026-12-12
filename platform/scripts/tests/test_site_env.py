@@ -57,6 +57,19 @@ class SiteEnvTest(unittest.TestCase):
         self.assertNotIn("NEXT_PUBLIC_LEAK", out)
         self.assertIn("NEXT_PUBLIC_WEBSITE_URL=https://cortexagency.co\n", out)
 
+    def test_auth_base_url_is_set_per_site(self):
+        out = site_env.render({"name": "hosting", "domains": ["cortexagency.co", "www.cortexagency.co"]}, self.values, self.block)
+        self.assertIn("AUTH_URL=https://cortexagency.co\n", out)
+        self.assertIn("NEXTAUTH_URL=https://cortexagency.co\n", out)
+        self.assertNotIn("localhost", out)
+
+    def test_auth_base_url_from_the_block_wins(self):
+        block = self.block + [("AUTH_URL", "https://custom.example")]
+        out = site_env.render({"name": "rokctai", "domains": ["rokct.ai"]}, self.values, block)
+        self.assertEqual([l for l in out.splitlines() if l.startswith("AUTH_URL=")], ["AUTH_URL=https://custom.example"])
+        self.assertIn("AUTH_URL=https://custom.example\n", out)
+        self.assertIn("NEXTAUTH_URL=https://rokct.ai\n", out)
+
 
 if __name__ == "__main__":
     unittest.main()
