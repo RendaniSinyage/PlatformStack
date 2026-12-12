@@ -1,18 +1,19 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-== FC-DIAG2
-Creating regular file /run/sticks/vm/diag-ESC2/job.ext4
--- as gid 199999:
-2026-12-12T13:49:36.142229247 [d1:main] RunWithoutApiError error: Failed to build MicroVM from Json: Could not Start MicroVM from one single json: Internal error while starting microVM: Vm error: Error creating KVM object: Permission denied (os error
-configured on the /dev/kvm file's ACL.
-Error: RunWithoutApiError(BuildMicroVMFromJson(StartMicroVM(Internal(Vm(Kvm(Error(13)))))))
--- as gid kvm:
-[    0.080820] SELinux: CONFIG_SECURITY_SELINUX_CHECKREQPROT_VALUE is non-zero.  This is deprecated and will be rejected in a future kernel release.
-[    0.080820] SELinux: https://github.com/SELinuxProject/selinux-kernel/wiki/DEPRECATE-checkreqprot
-[    0.317062] sysrq: Resetting
-2026-12-12T13:49:36.618783824 [d2:main] Vmm is stopping.
-2026-12-12T13:49:36.619085018 [d2:main] Vmm is stopping.
-2026-12-12T13:49:36.650250670 [d2:main] Firecracker exiting successfully. exit_code=0
-ms=503
-ok
-0
+started: 2026-12-12T14:04:14.069049384Z
+== errors since start
+14:04:49.352 ERROR rpc threads/get failed service.name=rakazo-api request.id=dbb2254c-961a-422c-9ecf-951b4f0cc87e trace.id=e432067d2bf7096a7057086f0a49f46f span.id=7cb3386bf79db7cb user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 validation.issues=run.trigger: Invalid option: 
+14:04:49.355 ERROR http.request.completed service.name=rakazo-api request.id=dbb2254c-961a-422c-9ecf-951b4f0cc87e trace.id=e432067d2bf7096a7057086f0a49f46f span.id=7cb3386bf79db7cb user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.reported=true error.report=false http.met
+14:05:09.503 ERROR rpc threads/get failed service.name=rakazo-api request.id=a1e3b4b6-0055-49d9-904a-62ce15035d17 trace.id=9f845e185ffdce51b7d7fae9e46a1bac span.id=f8da8d06b010c877 user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 validation.issues=run.trigger: Invalid option: 
+14:05:09.505 ERROR http.request.completed service.name=rakazo-api request.id=a1e3b4b6-0055-49d9-904a-62ce15035d17 trace.id=9f845e185ffdce51b7d7fae9e46a1bac span.id=f8da8d06b010c877 user.id=hub/Administrator space.id=26b62b3b-8fc1-4fc0-8916-56d9a00f6dd9 error.reported=true error.report=false http.met
+ count 
+-------
+     0
+(1 row)
+
+                  id                  |         closed_at          | used_micros 
+--------------------------------------+----------------------------+-------------
+ 64c51a2c-91c9-48d7-9cf4-dc69b015cde3 | 2026-12-12 06:20:42.337+00 |            
+(1 row)
+
+mail started: 2026-12-12T12:25:15.158111906Z
