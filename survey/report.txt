@@ -1,29 +1,12 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-platform-site-supacharge-1 json-file 2026-12-12T11:28:31.887084752Z
-platform-site-rokctai-1 json-file 2026-12-12T11:28:29.561623627Z
-platform-site-telephony-1 json-file 2026-12-12T11:28:27.235444998Z
-platform-site-sticks-1 json-file 2026-12-12T11:28:25.127818711Z
-platform-site-juvo-platforms-1 json-file 2026-12-12T11:28:19.213565574Z
-platform-site-polaris-1 json-file 2026-12-12T11:28:16.948446443Z
-platform-site-hosting-1 json-file 2026-12-12T11:28:14.607578869Z
-platform-hub-cert-1 journald 2026-12-12T11:27:47.886431766Z
-rokct-ingress journald 2026-12-12T11:27:59.345821252Z
-platform-app-scheduler-1 journald 2026-12-12T11:27:47.903138374Z
-platform-app-worker-1 journald 2026-12-12T11:27:47.904628984Z
-platform-juvo-shell-1 journald 2026-12-12T11:27:47.393303767Z
-platform-hub-mail-1 json-file 2026-12-12T11:27:46.88951016Z
-platform-ocr-1 journald 2026-12-12T11:27:46.886020693Z
-platform-app-33 journald 2026-12-12T11:26:52.666087392Z
-sticks-engine-model-gateway-1 journald 2026-12-12T11:26:32.913974794Z
-rokct-sticks-engine journald 2026-12-12T11:26:33.415393543Z
-platform-redis-1 json-file 2026-12-12T06:26:58.327450525Z
-sticks-engine-postgres-1 json-file 2026-12-12T06:25:13.383711985Z
-platform-db-1 json-file 2026-12-12T06:25:10.200657276Z
-rakazo-worker-1 json-file 2026-12-12T06:18:35.93360927Z
-rakazo-api-1 json-file 2026-12-12T06:18:35.92887134Z
-rakazo-web-1 json-file 2026-12-12T06:18:35.895257742Z
-rakazo-supervisor-1 json-file 2026-12-12T06:18:35.926315722Z
-rakazo-postgres-1 json-file 2026-12-12T06:18:35.830887643Z
-Dec 12 11:51:41 mail.juvo.app rokct-sticks-engine[979]: 11:51:41.174 INFO  http.request.completed service.name=rakazo-api request.id=74927862-95e1-4f4
-Dec 12 11:51:56 mail.juvo.app rokct-sticks-engine[979]: 11:51:56.388 INFO  http.request.completed service.name=rakazo-api request.id=26514012-6e43-47f
+queue: 14
+4
+deliveries_after_restart: 0
+defers_or_bounces_after: 13
+2026-12-12 11:27:57 1xcKzn-00009E-38 == sinyage@gmail.com <hello@juvo.app> R=dnslookup T=remote_smtp_dkim defer (-46) H=alt3.gmail-smtp-in.l.google.com [142.251.127.26]: SMTP error from remote mail se
+2026-12-12 11:34:06 1xcLMa-00008r-12 == sinyage@gmail.com <admin@rokct.ai> R=dnslookup T=remote_smtp_dkim defer (-46) H=alt4.gmail-smtp-in.l.google.com [192.178.228.26]: SMTP error from remote mail se
+2026-12-12 11:36:25 1xcLOp-00008z-22 == sinyage@gmail.com <admin@rokct.ai> R=dnslookup T=remote_smtp_dkim defer (-46) H=alt4.gmail-smtp-in.l.google.com [192.178.228.26]: SMTP error from remote mail se
+2026-12-12 11:38:39 1xcLQz-00009A-0B == sinyage@gmail.com <hello@juvo.app> R=dnslookup T=remote_smtp_dkim defer (-46) H=alt4.gmail-smtp-in.l.google.com [192.178.228.26]: SMTP error from remote mail se
+2026-12-12 11:52:23 1xcLeH-00009Z-11 == sinyage@gmail.com <hello@juvo.app> R=dnslookup T=remote_smtp_dkim defer (-46) H=alt4.gmail-smtp-in.l.google.com [192.178.228.26]: SMTP error from remote mail se
+0
