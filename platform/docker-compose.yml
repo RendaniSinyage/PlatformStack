@@ -6,10 +6,17 @@
 include:
   - docker-compose.sites.yml
 
+# Container logs rotate at 10 MB x 3 files (scale review 2026-12-11): without it a chatty container fills the disk
+# between daily_clean.sh runs.
+x-default-logging: &default-logging
+  driver: json-file
+  options: {max-size: "10m", max-file: "3"}
+
 services:
   db:
     # Shared Database for Trial Tenants & Control Logic
     image: ghcr.io/rokctai/occultation/rpanel-db:latest
+    logging: *default-logging
     restart: unless-stopped
     environment:
       - POSTGRES_PASSWORD=${DB_PASSWORD:?set DB_PASSWORD}
@@ -28,6 +35,7 @@ services:
 
   redis:
     image: redis:7-alpine
+    logging: *default-logging
     restart: unless-stopped
     deploy:
       resources:
@@ -41,6 +49,7 @@ services:
     # On first start it makes its control site (PULSAR_SITE) with Pulsar's own new-site, then serves it on 8000.
     # Its Postgres database is p_<site>_<hash>, so it never touches a database an old Frappe hub left in db.
     image: ghcr.io/rokctai/occultation/pulsar-hub:latest
+    logging: *default-logging
     restart: unless-stopped
     # PULSAR_CONF_* (payment gateways, OVH) written by deploy-master from Occultation production.env;
     # the entrypoint puts them into the site config. Optional so a local `up` works without it.
@@ -122,6 +131,7 @@ services:
   # shared by the hub and every tenant docker the hub starts: it sits on rokct_tenants as rokct-ocr. No host port.
   ocr:
     image: ${PULSAR_OCR_IMAGE:-ghcr.io/rokctai/occultation/pulsar-ocr:latest}
+    logging: *default-logging
     restart: unless-stopped
     deploy:
       resources:
@@ -139,6 +149,11 @@ services:
 
   app-worker:
     image: ghcr.io/rokctai/occultation/pulsar-hub:latest
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          memory: 1G  # scale review 2026-12-11: no cap let one service push the host into OOM
     restart: unless-stopped
     env_file: *hub-conf
     command: ["worker"]
@@ -154,6 +169,11 @@ services:
 
   app-scheduler:
     image: ghcr.io/rokctai/occultation/pulsar-hub:latest
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          memory: 1G  # scale review 2026-12-11: no cap let one service push the host into OOM
     restart: unless-stopped
     env_file: *hub-conf
     command: ["scheduler"]
@@ -172,6 +192,11 @@ services:
     # tenant / custom-domain vhost the server agent writes into the host's /etc/nginx/conf.d (the agent reloads it
     # with SERVER_AGENT_NGINX="docker exec rokct-ingress nginx"). On rokct_tenants, so <site>-app:8000 resolves.
     image: nginx:1.30.9-alpine
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          memory: 256M  # scale review 2026-12-11: no cap let one service push the host into OOM
     container_name: rokct-ingress
     restart: unless-stopped
     entrypoint: ["/bin/sh", "/rokct/entrypoint.sh"]
@@ -203,6 +228,11 @@ services:
     # Let's Encrypt certificate of the hub domain (webroot through ingress), then renews twice a day. Tenant and
     # custom-domain certificates are the server agent's (issue_cert), in the same /etc/letsencrypt.
     image: certbot/certbot:v2.11.0
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          memory: 128M  # scale review 2026-12-11: no cap let one service push the host into OOM
     restart: unless-stopped
     entrypoint: ["/bin/sh", "/rokct/hub-cert.sh"]
     environment:
@@ -227,6 +257,11 @@ services:
       context: .
       dockerfile: mail/Dockerfile
     image: rokct/hub-mail:local
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          memory: 256M  # scale review 2026-12-11: no cap let one service push the host into OOM
     pull_policy: build
     restart: unless-stopped
     environment:
@@ -261,6 +296,7 @@ services:
         SHELL_REPO: ${JUVO_SHELL_REPO:-https://github.com/RokctAI/delivery-frontend.git}
         SHELL_REF: ${JUVO_SHELL_REF:-main}
     image: rokct/juvo-shell:${JUVO_SHELL_REF:-main}
+    logging: *default-logging
     # Locally built only (no registry image): stop `docker compose pull` from
     # trying to pull it; `up` builds it from ./juvo-shell instead.
     pull_policy: build
