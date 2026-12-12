@@ -114,7 +114,8 @@ FROM debian:bookworm-slim AS sticks-vm-rootfs
 RUN apt-get update && apt-get install -y --no-install-recommends \
       bash ca-certificates coreutils curl file git jq poppler-utils procps python3 python3-openpyxl python3-pip ripgrep sqlite3 unzip util-linux \
     && rm -rf /var/lib/apt/lists/* /usr/share/doc /usr/share/man \
-    && useradd -l -u 1000 -M -d /mnt/job/work stick
+    && useradd -l -u 1000 -M -d /mnt/job/work stick \
+    && mkdir -p /mnt/job /proc /sys /dev /tmp
 COPY --chmod=0755 sticks-init /sbin/sticks-init
 
 FROM debian:bookworm-slim AS sticks-vm
