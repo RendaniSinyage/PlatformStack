@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 set +e
-c=platform-hub-mail-1
-sudo docker exec $c sh -c 'cat /etc/exim4/dkim_keys; ls -la /etc/exim4/dkim/*/'
-echo "== PUBKEYS"
-sudo docker exec $c sh -c 'for d in /etc/exim4/dkim/*/; do for k in $d*; do case "$k" in *.pub|*.txt) continue;; esac; p=$(openssl rsa -in "$k" -pubout 2>/dev/null | grep -v -- "-----" | tr -d "\n"); [ -n "$p" ] && echo "PUB $(basename $d) $(basename $k) $p"; done; done'
-echo "== CAA/frontend"; 
+echo "== PS"; sudo docker ps --format '{{.Names}} | {{.Status}}'
+echo "== FREE"; free -m; uptime
+H=$(sudo docker ps --format '{{.Names}}' | grep -E 'hub' | grep -vE 'mail|db|redis' | head -3)
+echo "HUBS: $H"
+for c in $H; do echo "== ENV $c"; sudo docker exec $c sh -c 'env | grep -E "^(ADMIN_EMAIL|ADMIN_PASSWORD|PULSAR_ADMIN)" | sed -E "s/=(.).*/=\1***(set)/"'; done
+for c in $H; do echo "== LOG $c"; sudo docker logs --since 40m $c 2>&1 | grep -iE "login|auth|401|403|429|admin" | grep -viE "password=|pwd=|token" | tail -30; done
+echo "== MAILQ"; sudo docker exec platform-hub-mail-1 exim -bpc
+sudo docker exec platform-hub-mail-1 sh -c 'tail -15 /var/log/exim4/mainlog' 2>&1 | cut -c1-200
