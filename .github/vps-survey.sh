@@ -1,3 +1,6 @@
 #!/usr/bin/env bash
 set +e
-sudo docker logs rokct-sticks-engine 2>&1 | grep "threads/get failed" | tail -1 | grep -oE "validation.issues=.*" | cut -c1-600
+echo "== FC-CHECK3"
+c=rokct-sticks-engine
+sudo docker inspect -f '{{.State.StartedAt}}' $c
+sudo docker logs $c 2>&1 | grep -iE "firecracker|probe" | tail -4
