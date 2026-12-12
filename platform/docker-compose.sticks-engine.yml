@@ -40,14 +40,18 @@ services:
     deploy:
       resources:
         limits:
-          memory: 3G  # scale review 2026-12-11: no cap let one service push the host into OOM
+          memory: 4G  # 3G engine + room for Stick job microVMs (512 MiB each, lazily used; STICKS_VM_MAX caps them)
     restart: unless-stopped
     # The entrypoint (as root) adds the firewall rules that keep Stick commands off the private networks. The engine
     # itself runs as node, which drops every capability.
     cap_add: [NET_ADMIN]
+    # Stick job microVMs (Ray 2026-12-12): each code/file job boots its own Firecracker VM through KVM.
+    devices: ["/dev/kvm:/dev/kvm"]
     environment:
       STICKS_DB_HOST: postgres
       STICKS_DB_PASSWORD: ${STICKS_DB_PASSWORD:?set STICKS_DB_PASSWORD}
+      # Stick job microVMs at once on this server (also held to one per 0.5 GB spare RAM).
+      STICKS_VM_MAX: ${STICKS_VM_MAX:-4}
       # The engine's public https address (each site's vhost forwards https://<site>/sticks-engine/ here) comes from
       # engine-hub.env (STICKS_ENGINE_URL, written by the deploy from PLATFORM_DOMAIN). Without an https address the
       # engine turns off its Pulsar routes (the app's person gateway, plugin tools, Stick accounts), so the hub admin

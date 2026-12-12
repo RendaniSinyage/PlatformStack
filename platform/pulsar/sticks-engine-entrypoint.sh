@@ -26,10 +26,24 @@ if [ "$(id -u)" = 0 ]; then
   if [ -f "$data/secrets/engine_secret" ]; then chgrp "${HUB_GID:-999}" "$data/secrets/engine_secret"; fi
   chown root:root "$data/home" "$data/home/sticks" /run/sticks && chmod 755 "$data/home" /run/sticks && chmod 711 "$data/home/sticks"
   if [ -f "$helper" ]; then
-    env -i PATH=/usr/local/bin:/usr/bin:/bin SANDBOX_HOME_ROOT="$data/home/sticks" SANDBOX_SOCKET=/run/sticks/sandbox.sock \
+    # Stick job microVMs (Ray 2026-12-12; sticks-server sandbox/microvm.ts): with /dev/kvm passed in and the VM files in
+    # the image, every Stick command runs in its own throwaway Firecracker VM (no network, no secrets, capped CPU/RAM/
+    # disk). Firecracker runs as sticksvm (uid 199999, group kvm), never as root or a Stick uid. Without KVM the helper
+    # keeps today's per-uid sandbox and says so.
+    vm_env=""
+    if [ -c /dev/kvm ] && [ -x /opt/sticks-vm/firecracker ] && [ "${STICKS_VM:-firecracker}" = firecracker ]; then
+      chgrp kvm /dev/kvm && chmod 660 /dev/kvm
+      mkdir -p /run/sticks/vm && chown root:root /run/sticks/vm && chmod 711 /run/sticks/vm
+      vm_env="STICKS_VM=firecracker STICKS_VM_UID=199999 STICKS_VM_FIRECRACKER=/opt/sticks-vm/firecracker STICKS_VM_KERNEL=/opt/sticks-vm/vmlinux STICKS_VM_ROOTFS=/opt/sticks-vm/rootfs.ext4 STICKS_VM_WORK=/run/sticks/vm STICKS_VM_MAX=${STICKS_VM_MAX:-6}"
+      echo "Stick jobs run in Firecracker microVMs" >&2
+    else
+      echo "no /dev/kvm or no VM files: Stick jobs run in the per-uid sandbox" >&2
+    fi
+    # shellcheck disable=SC2086
+    env -i PATH=/usr/local/bin:/usr/bin:/bin SANDBOX_HOME_ROOT="$data/home/sticks" SANDBOX_SOCKET=/run/sticks/sandbox.sock $vm_env \
       node "$helper" &
     i=0
-    while [ ! -S /run/sticks/sandbox.sock ] && [ "$i" -lt 50 ]; do
+    while [ ! -S /run/sticks/sandbox.sock ] && [ "$i" -lt 200 ]; do
       sleep 0.2
       i=$((i + 1))
     done

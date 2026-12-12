@@ -90,7 +90,7 @@ if find "$STAGE" -type d -name frappe | grep -q . || ! no_frappe_imports "$STAGE
   echo "pulsar stage contains frappe/ or a frappe import: refusing to build" >&2
   exit 1
 fi
-cp "$HERE/pulsar/Dockerfile" "$HERE/pulsar/entrypoint.sh" "$HERE/pulsar/sticks-engine-entrypoint.sh" "$STAGE/"
+cp "$HERE/pulsar/Dockerfile" "$HERE/pulsar/entrypoint.sh" "$HERE/pulsar/sticks-engine-entrypoint.sh" "$HERE/pulsar/sticks-init" "$STAGE/"
 mkdir -p "$STAGE/wheels"
 if [ -n "${PULSAR_WHEELS:-}" ]; then cp "$PULSAR_WHEELS"/*.whl "$STAGE/wheels/"; fi
 if [ -n "${PULSAR_STAGE_ONLY:-}" ]; then
