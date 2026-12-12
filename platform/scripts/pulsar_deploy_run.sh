@@ -49,7 +49,8 @@ write-env)
   ;;
 # Hub mail, passwords and PLATFORM_DOMAIN/TENANT_DOMAIN into platform/.env, as KEY=VALUE lines on stdin.
 merge-hub-env)
-  PY=$(cat <<'PYEOF'
+  PY=$(
+    cat <<'PYEOF'
 import os, re, sys
 allowed = re.compile(r'^(SMTP_(SERVER|PORT|USERNAME|PASSWORD)|DB_PASSWORD|ADMIN_PASSWORD|ADMIN_EMAIL|PORTABILLING_(URL|USERNAME|PASSWORD)|EMAIL_ENCRYPTION_KEY|SITE_NAME|TENANT_DOMAIN|MONOREPO_PAT)$')
 p = "/home/frappe/PlatformStack/platform/.env"

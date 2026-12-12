@@ -67,15 +67,16 @@ mkdir -p /etc/nginx/conf.d /etc/letsencrypt /var/www/acme /etc/rokct &&
     docker compose up -d --no-deps --no-recreate --scale app=2 app &&
       new=$(docker compose ps -q app | grep -v "$old" | head -1) &&
       ok= && for i in $(seq 90); do
-        h=$(docker inspect -f '{{.State.Health.Status}}' "$new" 2>/dev/null || echo gone)
-        [ "$h" = healthy ] && ok=1 && break
-        [ "$h" = unhealthy ] || [ "$h" = gone ] && break
-        sleep 4
-      done &&
+      h=$(docker inspect -f '{{.State.Health.Status}}' "$new" 2>/dev/null || echo gone)
+      [ "$h" = healthy ] && ok=1 && break
+      [ "$h" = unhealthy ] || [ "$h" = gone ] && break
+      sleep 4
+    done &&
       if [ -z "$ok" ]; then
         echo '::error title=Hub not healthy::The new hub did not become healthy; the old one keeps serving' &&
           docker logs --tail 80 "$new" 2>&1 | tail -80
-        docker rm -f "$new" >/dev/null; exit 1
+        docker rm -f "$new" >/dev/null
+        exit 1
       fi &&
       docker stop -t 20 "$old" >/dev/null && docker rm "$old" >/dev/null &&
       docker compose up -d --no-deps --no-recreate --scale app=1 app
