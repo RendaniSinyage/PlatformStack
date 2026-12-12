@@ -1,3 +1,10 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-validation.issues=run.trigger: Invalid option: expected one of "user"|"routine"|"resume"|"follow_up"|"reaction"|"call_end"|"spawn"|"skill"|"bot_message"|"webhook"|"messaging"|"cloud_agent"|"purchase"|"media"|"created"|"tickets"|"helper"|"helper_result"; activeRuns.0.trigger: Invalid option: expected one of "user"|"routine"|"resume"|"follow_up"|"reaction"|"call_end"|"spawn"|"skill"|"bot_message"|"webhook"|"messaging"|"cloud_agent"|"purchase"|"media"|"created"|"tickets"|"helper"|"helper_result" error=Error: INTERNAL_SERVER_ERROR Output validation failed cause=Error: Output validation failed
+started: 2026-12-12T15:26:59.003835648Z
+== tender finds
+15:27:11.666 INFO  tender finds: fixed old card triggers service.name=rakazo-api runs=1
+table: runs
+tender_find rows: 0
+== validation 500s since 15:28
+0
+SSH_EXIT=1
