@@ -27,7 +27,7 @@ action=${1:-}
 # Registry login per pull: the GitHub actor as an argument, the token as the first line of stdin.
 read_ghcr() {
   [ $# -eq 1 ] || die "$action needs the GitHub actor"
-  [[ "$1" =~ ^[A-Za-z0-9][A-Za-z0-9-]{0,38}$ ]] || die "bad GitHub actor name"
+  [[ "$1" =~ ^[A-Za-z0-9][A-Za-z0-9-]{0,38}(\[bot\])?$ ]] || die "bad GitHub actor name"
   GHCR_ACTOR=$1
   IFS= read -r GHCR_TOKEN || GHCR_TOKEN=
   export GHCR_ACTOR GHCR_TOKEN
