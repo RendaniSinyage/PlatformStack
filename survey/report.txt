@@ -1,12 +1,8 @@
 creds_source=production.env host_set=y user_set=y pass_set=y
 Warning: Permanently added '<HOST>' (ED25519) to the list of known hosts.
-queue: 14
-4
-deliveries_after_restart: 0
-defers_or_bounces_after: 13
-2026-12-12 11:27:57 1xcKzn-00009E-38 == sinyage@gmail.com <hello@juvo.app> R=dnslookup T=remote_smtp_dkim defer (-46) H=alt3.gmail-smtp-in.l.google.com [142.251.127.26]: SMTP error from remote mail se
-2026-12-12 11:34:06 1xcLMa-00008r-12 == sinyage@gmail.com <admin@rokct.ai> R=dnslookup T=remote_smtp_dkim defer (-46) H=alt4.gmail-smtp-in.l.google.com [192.178.228.26]: SMTP error from remote mail se
-2026-12-12 11:36:25 1xcLOp-00008z-22 == sinyage@gmail.com <admin@rokct.ai> R=dnslookup T=remote_smtp_dkim defer (-46) H=alt4.gmail-smtp-in.l.google.com [192.178.228.26]: SMTP error from remote mail se
-2026-12-12 11:38:39 1xcLQz-00009A-0B == sinyage@gmail.com <hello@juvo.app> R=dnslookup T=remote_smtp_dkim defer (-46) H=alt4.gmail-smtp-in.l.google.com [192.178.228.26]: SMTP error from remote mail se
-2026-12-12 11:52:23 1xcLeH-00009Z-11 == sinyage@gmail.com <hello@juvo.app> R=dnslookup T=remote_smtp_dkim defer (-46) H=alt4.gmail-smtp-in.l.google.com [192.178.228.26]: SMTP error from remote mail se
+2026-12-12T12:25:15.158111906Z running
+queue 17
+-rwxr-xr-x 1 root root 1530 Dec 12 12:22 /usr/local/bin/refresh_certs.sh
+sh: 1: ps: not found
 0
+SSH_EXIT=1
